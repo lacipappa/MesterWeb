@@ -1,28 +1,48 @@
-const buttons=[...document.querySelectorAll(".lang")];
-const nav=document.querySelector(".header nav");
-const menu=document.querySelector(".menu");
-async function setLanguage(lang){
-  try{
-    const response=await fetch(`lang/${lang}.json`);
-    if(!response.ok) throw new Error("Language file not found");
-    const data=await response.json();
-    document.querySelectorAll("[data-i18n]").forEach(el=>{
-      const value=data[el.dataset.i18n];
-      if(value!==undefined) el.textContent=value;
+const languageButtons = [...document.querySelectorAll(".lang")];
+const supportedLanguages = ["es", "en", "hu"];
+
+async function setLanguage(lang) {
+  if (!supportedLanguages.includes(lang)) lang = "es";
+  try {
+    const response = await fetch(`lang/${lang}.json`);
+    if (!response.ok) throw new Error(`Language file unavailable: ${lang}`);
+    const dictionary = await response.json();
+
+    document.querySelectorAll("[data-i18n]").forEach((element) => {
+      const key = element.dataset.i18n;
+      if (Object.prototype.hasOwnProperty.call(dictionary, key)) {
+        element.textContent = dictionary[key];
+      }
     });
-    document.documentElement.lang=lang;
-    localStorage.setItem("alma-tierra-lang",lang);
-    buttons.forEach(button=>button.classList.toggle("active",button.dataset.lang===lang));
-  }catch(error){console.error("Could not load language:",error);}
+
+    document.documentElement.lang = lang;
+    languageButtons.forEach((button) => {
+      const active = button.dataset.lang === lang;
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
+
+    try {
+      localStorage.setItem("almaTierraHeroLanguage", lang);
+    } catch (storageError) {
+      // The selector remains usable even if local storage is unavailable.
+    }
+  } catch (error) {
+    console.error("Could not load the selected language:", error);
+  }
 }
-buttons.forEach(button=>button.addEventListener("click",()=>setLanguage(button.dataset.lang)));
-menu?.addEventListener("click",()=>{
-  const open=nav.classList.toggle("open");
-  menu.setAttribute("aria-expanded",String(open));
+
+languageButtons.forEach((button) => {
+  button.addEventListener("click", () => setLanguage(button.dataset.lang));
 });
-nav?.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{
-  nav.classList.remove("open");
-  menu?.setAttribute("aria-expanded","false");
-}));
-document.querySelector("#year").textContent=new Date().getFullYear();
-setLanguage(localStorage.getItem("alma-tierra-lang")||"es");
+
+let initialLanguage = "es";
+try {
+  initialLanguage = localStorage.getItem("almaTierraHeroLanguage") || "es";
+} catch (storageError) {
+  // Default to Spanish if local storage is unavailable.
+}
+setLanguage(initialLanguage);
+
+const year = document.getElementById("year");
+if (year) year.textContent = new Date().getFullYear();
