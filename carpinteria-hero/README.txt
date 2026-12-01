@@ -1,11 +1,11 @@
 ROBLE & ALMA – CARPINTERIA HERO
 
-Nueva versión HERO compacta y adaptable a móviles.
-Carpeta: carpinteria-hero
-Idiomas: español (predeterminado), húngaro e inglés.
+Compact, alternative HERO design with a workshop/editorial visual style.
+Folder: carpinteria-hero
+URL: /carpinteria-hero/
+Languages: Spanish (default), Hungarian and English.
 
-Contenido: presentación, servicios, proceso de trabajo, principios y contacto.
-Contacto de demostración conservado del sitio original: info@example.com.
-No se han añadido teléfono, WhatsApp, precios ni datos comerciales no incluidos en la página original.
+The page keeps the source content focused on bespoke furniture, kitchens and wardrobes, and wood renovations. The long introduction, process and values sections have been condensed into a short hero, a compact service strip and a contact bar to minimise scrolling.
 
-URL prevista: https://lnkr.es/carpinteria-hero/
+Contact: info@example.com (fictional demonstration email retained from the source). No phone number, WhatsApp number or prices have been added.
+Images: illustrative Unsplash photographs; see image-sources.html.
