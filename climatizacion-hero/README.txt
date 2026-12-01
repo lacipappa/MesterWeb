@@ -1,13 +1,19 @@
-CLIMANOVA – CLIMATIZACION HERO
+CLIMANOVA – CLIMATIZACION HERO REDESIGN
 
-Carpeta: climatizacion-hero
-Idiomas: español (predeterminado), húngaro e inglés.
-Contenido: presentación, instalación, reparación, mantenimiento y limpieza,
-proceso de servicio, ventajas y contacto.
+Folder: climatizacion-hero
+URL: /climatizacion-hero/
+Languages: Spanish (default), Hungarian and English.
 
-Contacto de demostración conservado de la página original: info@example.com.
-El nombre ClimaNova es un nombre de muestra. Las cifras 10+, 500+ y 24/7
-del sitio completo están identificadas como datos de ejemplo en el README
-original, por lo que se han omitido de esta versión HERO.
+This is a compact, single-page HERO layout with a technical / climate-control visual style.
+The page contains the main hero, three short service labels, and a compact contact dock.
 
-URL prevista: https://lnkr.es/climatizacion-hero/
+Services retained from the supplied source: installation, repair, maintenance and cleaning.
+The three visible service categories are installation, repair and maintenance.
+
+DEMO CONTACT DETAILS – REPLACE BEFORE PUBLISHING:
+Phone: +34 600 000 000
+WhatsApp: +34 600 000 000
+Email: info@example.com
+These details are fictional examples only and are not confirmed business contact details.
+
+The hero photograph is externally hosted by Unsplash; it is not included as a local file.
