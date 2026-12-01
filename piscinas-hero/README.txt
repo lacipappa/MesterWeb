@@ -1,13 +1,18 @@
-AQUAVIVA PISCINAS – HERO
+AQUAVIVA PISCINAS – HERO REDESIGN
 
 Carpeta: piscinas-hero
-Idiomas: español (predeterminado), húngaro e inglés.
-Incluye diseño y planificación, construcción, reforma y modernización,
-mantenimiento, proceso de trabajo, proyectos de ejemplo, preguntas frecuentes
-y contacto.
+Idiomas: español (predeterminado), inglés y húngaro.
 
-Los textos de los tres archivos JSON se basan en los archivos de idioma de
-MesterWeb-main/piscinas/ del ZIP original. El correo info@example.com es un dato
-de demostración y debe sustituirse antes de publicar.
+Diseño breve de estilo mediterráneo contemporáneo:
+- Hero principal con fotografía y presentación resumida.
+- Contacto directo por teléfono, WhatsApp y correo en la propia pantalla HERO.
+- Franja compacta con los cuatro servicios del contenido original:
+  diseño y planificación, construcción, reforma y mantenimiento.
+- Diseño adaptable a escritorio, tablet y móvil.
+
+Los contenidos de servicios se basan en la versión anterior de piscinas-hero.
+Datos de demostración que deben sustituirse antes de publicar:
+Teléfono/WhatsApp: +34 600 000 000
+Correo: info@example.com
 
 URL prevista: https://lnkr.es/piscinas-hero/
