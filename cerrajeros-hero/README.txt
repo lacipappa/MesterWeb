@@ -1,15 +1,22 @@
-CERRANOVA 24H – HERO web de demostración
+CERRANOVA 24H – HERO REDISEÑADO
 
-Carpeta de publicación: cerrajeros-hero
-Idiomas: español (predeterminado), húngaro e inglés.
+Carpeta: cerrajeros-hero
+Idiomas: español (predeterminado), inglés y húngaro.
 
-Suba el contenido completo de esta carpeta al directorio /cerrajeros-hero/ de su alojamiento.
+Diseño breve de estilo industrial/editorial:
+- Hero principal con fotografía de cerradura y estética grafito, azul acero y ámbar.
+- Teléfono, WhatsApp y correo electrónico visibles en el propio HERO.
+- Franja compacta con los cuatro servicios del contenido original:
+  apertura de puertas, revisión/cambio de cerraduras, seguridad reforzada y soluciones antiokupa.
+- Diseño adaptable a escritorio, tablet y móvil.
+
+Contenido de servicio y zona de atención basado en la página suministrada:
+Torrevieja, Alicante.
+
+IMPORTANTE: CerraNova 24H y los datos de contacto son datos de demostración.
+Teléfono/WhatsApp: +34 600 00 00 00
+Correo: info@example.com
+Sustituya los datos por los reales antes de publicar.
+
+La fotografía principal se carga desde Unsplash. Se necesita conexión a Internet.
 Dirección prevista: https://lnkr.es/cerrajeros-hero/
-
-La página incluye apertura de puertas, revisión y cambio de cerraduras, seguridad reforzada,
-puertas acorazadas, cajas fuertes y soluciones antiokupa, de acuerdo con la página original.
-
-IMPORTANTE: el nombre comercial y los datos de teléfono/WhatsApp son datos ficticios de demostración.
-Sustitúyalos por los datos reales antes de publicar la web. El área indicada en el original es
-Torrevieja, Alicante. Las imágenes se cargan desde Unsplash y requieren conexión a Internet.
-Los tres archivos JSON de idioma están en la carpeta lang/.

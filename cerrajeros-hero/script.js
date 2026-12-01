@@ -1,30 +1,48 @@
-const buttons = [...document.querySelectorAll(".lang")];
+const languageButtons = [...document.querySelectorAll(".lang")];
+const supportedLanguages = ["es", "en", "hu"];
+
 async function setLanguage(lang) {
+  if (!supportedLanguages.includes(lang)) lang = "es";
   try {
     const response = await fetch(`lang/${lang}.json`);
-    if (!response.ok) throw new Error("Language file not found");
-    const data = await response.json();
-    document.querySelectorAll("[data-i18n]").forEach(el => {
-      const value = data[el.dataset.i18n];
-      if (value !== undefined) el.textContent = value;
+    if (!response.ok) throw new Error(`Language file unavailable: ${lang}`);
+    const translations = await response.json();
+
+    document.querySelectorAll("[data-i18n]").forEach((element) => {
+      const key = element.dataset.i18n;
+      if (Object.prototype.hasOwnProperty.call(translations, key)) {
+        element.textContent = translations[key];
+      }
     });
+
     document.documentElement.lang = lang;
-    localStorage.setItem("cerrajeros-hero-lang", lang);
-    buttons.forEach(button => button.classList.toggle("active", button.dataset.lang === lang));
+    languageButtons.forEach((button) => {
+      const active = button.dataset.lang === lang;
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
+
+    try {
+      localStorage.setItem("cerrajerosHeroLanguage", lang);
+    } catch (storageError) {
+      // Language switching still works when local storage is unavailable.
+    }
   } catch (error) {
-    console.error("Could not load language:", error);
+    console.error("Could not load the selected language:", error);
   }
 }
-buttons.forEach(button => button.addEventListener("click", () => setLanguage(button.dataset.lang)));
-const toggle = document.querySelector(".menu-toggle");
-const nav = document.querySelector("#nav");
-toggle?.addEventListener("click", () => {
-  const open = nav.classList.toggle("open");
-  toggle.setAttribute("aria-expanded", String(open));
+
+languageButtons.forEach((button) => {
+  button.addEventListener("click", () => setLanguage(button.dataset.lang));
 });
-nav?.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
-  nav.classList.remove("open");
-  toggle?.setAttribute("aria-expanded", "false");
-}));
-document.querySelector("#year").textContent = new Date().getFullYear();
-setLanguage(localStorage.getItem("cerrajeros-hero-lang") || "es");
+
+let initialLanguage = "es";
+try {
+  initialLanguage = localStorage.getItem("cerrajerosHeroLanguage") || "es";
+} catch (storageError) {
+  // Default to Spanish when local storage is unavailable.
+}
+setLanguage(initialLanguage);
+
+const year = document.getElementById("year");
+if (year) year.textContent = new Date().getFullYear();
