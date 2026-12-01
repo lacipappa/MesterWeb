@@ -42,7 +42,15 @@
   "hours_sat": "Sábado · 9:00–14:00",
   "contact_card": "PIDE TU CITA",
   "whatsapp": "Contactar por WhatsApp",
-  "demo_note": "El teléfono, el correo y la dirección son datos de ejemplo; los enlaces muestran cómo funciona el contacto.",
+  "demo_note": "El teléfono y el correo electrónico son datos de ejemplo; los enlaces muestran cómo funciona el contacto.",
   "footer_text": "Pelaje bonito, perro feliz, dueño tranquilo.",
-  "mobile_cta": "PEDIR CITA"
+  "mobile_cta": "PEDIR CITA",
+  "skip_content": "Saltar al contenido",
+  "hero_image_alt": "Perro disfrutando de una sesión de peluquería canina",
+  "detail_image_alt": "Perro de aspecto amable y pelaje cuidado",
+  "hero_bottom": "UN RATITO DE MIMO. MUCHA TRANQUILIDAD.",
+  "footer_images": "Créditos de imágenes ↗",
+  "meta_description": "Tu Peluquería Canina · Peluquería canina con cariño, paciencia y experiencia en Alicante.",
+  "nav_aria": "Navegación principal",
+  "points_aria": "Lo que nos importa"
 }

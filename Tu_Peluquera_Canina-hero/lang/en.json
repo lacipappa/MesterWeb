@@ -42,7 +42,15 @@
   "hours_sat": "Saturday · 9:00–14:00",
   "contact_card": "BOOK AN APPOINTMENT",
   "whatsapp": "Contact us on WhatsApp",
-  "demo_note": "The phone number, email and address are example details; the links demonstrate how contact works.",
+  "demo_note": "The phone number and email address are sample details; the links demonstrate how contact works.",
   "footer_text": "Beautiful coat, happy dog, relaxed owner.",
-  "mobile_cta": "BOOK NOW"
+  "mobile_cta": "BOOK NOW",
+  "skip_content": "Skip to content",
+  "hero_image_alt": "Dog enjoying a gentle grooming session",
+  "detail_image_alt": "Friendly dog with a well-groomed coat",
+  "hero_bottom": "A LITTLE CARE. A LOT OF CALM.",
+  "footer_images": "Image credits ↗",
+  "meta_description": "Your Dog Groomer · Gentle, patient and personalised dog grooming in Alicante.",
+  "nav_aria": "Main navigation",
+  "points_aria": "Our care values"
 }

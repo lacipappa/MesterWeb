@@ -42,7 +42,15 @@
   "hours_sat": "Szombat · 9:00–14:00",
   "contact_card": "IDŐPONTKÉRÉS",
   "whatsapp": "Kapcsolat WhatsAppon",
-  "demo_note": "A telefonszám, az e-mail-cím és a cím bemutatóadat; a hivatkozások a kapcsolatfelvétel működését szemléltetik.",
+  "demo_note": "A telefonszám és az e-mail-cím bemutatóadat; a hivatkozások a kapcsolatfelvétel működését szemléltetik.",
   "footer_text": "Ápolt bunda, boldog kutyus, nyugodt gazdi.",
-  "mobile_cta": "IDŐPONTKÉRÉS"
+  "mobile_cta": "IDŐPONTKÉRÉS",
+  "skip_content": "Ugrás a tartalomhoz",
+  "hero_image_alt": "Kutyus, aki nyugodtan élvezi a kutyakozmetikát",
+  "detail_image_alt": "Barátságos kutyus ápolt szőrzettel",
+  "hero_bottom": "EGY KIS KÉNYEZTETÉS. SOK NYUGALOM.",
+  "footer_images": "Képek forrásai ↗",
+  "meta_description": "Kutyakozmetika · Szeretetteljes, türelmes és személyre szabott kutyakozmetika Alicantéban.",
+  "nav_aria": "Fő navigáció",
+  "points_aria": "A gondoskodás alapjai"
 }
