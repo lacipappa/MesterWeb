@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
+  <base href="/tejados-hero/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="CubiertaSol: reparación, renovación e impermeabilización de tejados y cubiertas.">
   <meta name="theme-color" content="#f4eee3">
@@ -11,6 +12,92 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+
+<style id="hero-inline-fallback">
+*{box-sizing:border-box}
+:root{--paper:#f4eee3;--paper2:#e8dfd1;--ink:#302f2a;--muted:#77736a;--clay:#ad5941;--clay-dark:#87432f;--sage:#68745d;--line:#d8cdbd;--cream:#fffaf0;--gold:#d8b576}
+html{scroll-behavior:smooth;scroll-padding-top:82px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"DM Sans",sans-serif}
+a{color:inherit;text-decoration:none}
+.topline{height:27px;padding:0 6.5%;display:flex;align-items:center;justify-content:space-between;background:#403f37;color:#e5d8c7;font-size:7px;font-weight:800;letter-spacing:1.75px}
+.topline-mark{color:#d8b576;font:700 9px "Fraunces";letter-spacing:2px}
+.topline-mark i{font-style:normal;color:#e8a17e;font-size:13px;margin-left:4px}
+.header{height:78px;padding:0 6.5%;display:flex;align-items:center;gap:30px;background:var(--paper);border-bottom:1px solid var(--line);position:relative;z-index:5}
+.brand{display:flex;align-items:center;gap:11px}
+.brand-mark{width:42px;height:42px;display:grid;place-items:center;border:1px solid var(--clay);border-radius:50% 50% 50% 4px;color:var(--clay);transform:rotate(-8deg)}
+.roof-icon{font-size:27px;line-height:1;transform:rotate(8deg)}
+.brand-copy b,.brand-copy small{display:block}
+.brand-copy b{font:700 18px "Fraunces";letter-spacing:.7px}
+.brand-copy b span{color:var(--clay)}
+.brand-copy small{margin-top:3px;color:#8f8778;font-size:7px;font-weight:800;letter-spacing:1.75px}
+.navigation{display:flex;gap:27px;margin-left:auto}
+.navigation a{font-size:10px;font-weight:700;color:#797367}
+.navigation a:hover{color:var(--clay)}
+.languages{display:flex;gap:3px;padding:4px;border:1px solid #dcd1c2;border-radius:30px;background:#eee6d9}
+.lang{border:0;background:transparent;color:#817969;border-radius:30px;padding:6px 8px;font:800 9px "DM Sans";cursor:pointer}
+.lang.active{background:var(--clay);color:#fff8ed}
+.hero{min-height:565px;padding:48px 7.5% 43px;display:grid;grid-template-columns:1.04fr .96fr;gap:5%;align-items:center;overflow:hidden;position:relative;background:linear-gradient(112deg,#f4eee3 0%,#f4eee3 54%,#ece2d4 100%)}
+.hero:before{content:"";position:absolute;left:-100px;bottom:-180px;width:470px;height:470px;border:1px solid #d8cdbd;border-radius:50%;box-shadow:0 0 0 38px #ad59410a,0 0 0 76px #ad594108;pointer-events:none}
+.hero-copy{position:relative;z-index:2;max-width:620px}
+.eyebrow{display:flex;align-items:center;gap:11px;color:var(--clay);font-size:8px;font-weight:800;letter-spacing:2px;margin:0 0 23px}
+.eyebrow-line{width:30px;height:2px;background:var(--gold)}
+h1,h2{font-family:"Fraunces",serif}
+.hero h1{max-width:610px;margin:0 0 18px;font-size:clamp(48px,5.6vw,76px);line-height:.98;font-weight:600;letter-spacing:-2.7px}
+.hero-lead{max-width:520px;color:var(--muted);font-size:12px;line-height:1.85;margin:0}
+.hero-actions{display:flex;gap:9px;flex-wrap:wrap;margin:23px 0 25px}
+.button{min-height:43px;display:inline-flex;align-items:center;gap:22px;padding:0 15px;font-size:9px;font-weight:800;letter-spacing:.4px;transition:transform .2s,background .2s}
+.button:hover{transform:translateY(-2px)}
+.button i{font-style:normal;font-size:15px}
+.button-primary{background:var(--clay);color:#fff8ed;box-shadow:4px 4px 0 #ad594126}
+.button-primary:hover{background:var(--clay-dark)}
+.button-primary i{color:#f2c98b}
+.button-secondary{border:1px solid #c9bba8;color:#5f5a50;background:#f8f2e7}
+.button-secondary i{color:var(--clay)}
+.contact-panel{max-width:610px;padding-top:15px;border-top:1px solid var(--line)}
+.contact-heading{display:flex;align-items:center;gap:9px;margin:0 0 10px;color:#8c8678}
+.contact-heading span{width:7px;height:7px;border-radius:50%;background:var(--sage)}
+.contact-heading b{font-size:7px;letter-spacing:1.6px}
+.contact-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.contact-link{min-width:0;display:flex;align-items:center;gap:8px;padding:8px 9px;background:#fffaf0;border:1px solid #e1d7c8;transition:transform .2s,border-color .2s}
+.contact-link:hover{transform:translateY(-2px);border-color:#b9826c}
+.contact-icon{width:28px;height:28px;display:grid;place-items:center;flex:none;border-radius:50%;background:#eee3d3;color:var(--clay);font-size:14px}
+.whatsapp .contact-icon{background:#e5eadc;color:#607b5a}
+.email .contact-icon{background:#f2e3d8;color:#ad654b}
+.contact-link small,.contact-link b{display:block}
+.contact-link small{margin-bottom:3px;color:#958b7c;font-size:6px;font-weight:800;letter-spacing:.85px}
+.contact-link b{font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hero-visual{position:relative;min-height:440px;display:flex;align-items:center;justify-content:center}
+.visual-backdrop{position:absolute;width:74%;height:90%;right:3%;top:4%;background:#d7c9b7;transform:rotate(4deg);border:1px solid #c3ae98}
+.photo-frame{position:relative;width:min(100%,500px);height:415px;z-index:1;overflow:hidden;background:#d1c5b5;border:9px solid var(--cream);box-shadow:0 16px 36px #53463220;clip-path:polygon(0 0,100% 0,100% 88%,88% 100%,0 100%)}
+.photo-frame img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.75) sepia(.08)}
+.photo-overlay{position:absolute;inset:46% 0 0;background:linear-gradient(transparent,#382c225e)}
+.photo-tag{position:absolute;left:19px;bottom:19px;display:flex;align-items:center;gap:8px;color:#fff9ed;font-size:7px;font-weight:800;letter-spacing:1.55px}
+.tag-star{color:#eccb88;font-size:17px}
+.note-card{position:absolute;z-index:2;left:-17px;bottom:25px;display:flex;align-items:center;gap:11px;padding:12px 15px;background:var(--clay);color:#fff7e9;box-shadow:5px 5px 0 #6a453129;font:500 11px "Fraunces"}
+.note-number{font:700 9px "DM Sans";color:#f0c991;letter-spacing:1px}
+.roofline{position:absolute;z-index:2;right:-15px;width:105px;height:49px;border-top:2px solid var(--sage);border-right:2px solid var(--sage);transform:skewY(-27deg) rotate(0deg);opacity:.8}
+.roofline-one{top:22px}
+.roofline-two{top:37px;right:-2px;opacity:.38}
+.visual-side-label{position:absolute;right:-31px;top:43%;writing-mode:vertical-rl;transform:rotate(180deg);font-size:7px;letter-spacing:2px;font-weight:800;color:#8a7b67}
+.services{padding:25px 7.5% 28px;background:#e8dfd1;border-top:1px solid #d8cdbd;display:grid;grid-template-columns:.85fr 2.15fr;gap:24px;align-items:center}
+.services-intro p{margin:0 0 5px;color:var(--clay);font-size:7px;font-weight:800;letter-spacing:1.65px}
+.services-intro h2{margin:0;font-size:clamp(20px,2.4vw,27px);line-height:1.08;font-weight:600}
+.service-list{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.service-item{min-height:69px;padding:11px 12px;display:flex;flex-direction:column;justify-content:space-between;gap:7px;background:#f8f2e7;border:1px solid #dcd0bf}
+.service-item span{font-size:8px;font-weight:800;color:var(--clay);letter-spacing:1px}
+.service-item b{font-size:9px;line-height:1.35;color:#474239}
+.footer{min-height:62px;padding:14px 7.5%;display:flex;align-items:center;gap:18px;flex-wrap:wrap;background:#403f37;color:#efe5d6}
+.footer-brand{display:flex;align-items:center;gap:6px;font:600 14px "Fraunces";white-space:nowrap;letter-spacing:.5px}
+.footer-symbol{display:grid;place-items:center;width:22px;height:22px;border:1px solid #d6a77a;border-radius:50%;color:#e1b18a;font-size:15px}
+.footer p{margin:0 auto 0 0;color:#d0c3b1;font-size:8px}
+.footer small{font-size:7px;color:#c1b5a5}
+@media(min-width:1450px){.hero{padding-left:9%;padding-right:9%}.services{padding-left:9%;padding-right:9%}}
+@media(max-width:980px){.hero{padding-left:5%;padding-right:5%;gap:3%}.hero h1{font-size:clamp(45px,6.3vw,64px)}.hero-visual{min-height:380px}.photo-frame{height:360px}.services{padding-left:5%;padding-right:5%;grid-template-columns:.7fr 2.3fr}.service-item{padding:10px 9px}}
+@media(max-width:700px){.topline{padding:0 5%;font-size:6px;letter-spacing:1px}.header{height:68px;padding:0 5%;gap:10px}.brand-mark{width:35px;height:35px}.brand-copy b{font-size:16px}.brand-copy small{font-size:6px;letter-spacing:1.1px}.navigation{display:none}.languages{margin-left:auto}.hero{display:flex;flex-direction:column;align-items:stretch;padding:32px 6% 27px;gap:22px}.hero-copy{padding:0}.eyebrow{font-size:7px;margin-bottom:16px}.hero h1{font-size:clamp(43px,11vw,57px);letter-spacing:-1.9px;margin-bottom:14px}.hero-lead{font-size:11px;line-height:1.75}.hero-actions{margin:18px 0 19px}.button{min-height:40px;padding:0 12px;gap:13px}.contact-panel{padding-top:13px}.contact-links{grid-template-columns:1fr 1fr;gap:6px}.contact-link{padding:8px}.contact-link.phone{grid-column:span 2}.contact-link b{font-size:9px}.hero-visual{min-height:0;height:285px;margin:0 5% 0 6%}.visual-backdrop{height:91%;right:0;top:0}.photo-frame{height:265px;width:100%;border-width:6px}.note-card{left:-17px;bottom:11px;padding:9px 11px;font-size:9px}.roofline{right:-19px;width:70px;height:33px}.roofline-one{top:5px}.roofline-two{top:17px;right:-10px}.visual-side-label{right:-23px;font-size:6px}.services{display:block;padding:21px 6% 23px}.services-intro{margin-bottom:13px}.services-intro h2{font-size:22px}.service-list{grid-template-columns:1fr 1fr;gap:6px}.service-item{min-height:59px;padding:9px}.service-item b{font-size:8px}.footer{padding:15px 6%;gap:8px 13px}.footer p{width:100%;order:3}.footer small{line-height:1.4}}
+@media(max-width:360px){.contact-links{grid-template-columns:1fr}.contact-link.phone{grid-column:auto}.hero-visual{height:250px}.photo-frame{height:230px}.hero-actions{gap:6px}.button{font-size:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button,.contact-link{transition:none}}
+
+</style>
 </head>
 <body>
   <div class="topline"><span data-i18n="topline">CUBIERTAS · REPARACIÓN · IMPERMEABILIZACIÓN</span><span class="topline-mark">CS <i>✳</i></span></div>
@@ -95,7 +182,60 @@
     <small data-i18n="demoNote">Datos de contacto ficticios para esta web de demostración.</small>
     <small>© <span id="year"></span> CubiertaSol · Demo</small>
   </footer>
+  
+<script>
+(() => {
+  const fallbackTranslations = {"es":{"brandSmall":"TEJADOS Y CUBIERTAS","navServices":"Servicios","navContact":"Contacto","topline":"CUBIERTAS · REPARACIÓN · IMPERMEABILIZACIÓN","heroKicker":"PROTECCIÓN DESDE LO MÁS ALTO","heroTitle":"Un buen tejado lo cambia todo.","heroText":"Reparamos, renovamos e impermeabilizamos cubiertas con soluciones adecuadas para cada edificio. Revisamos los puntos críticos y explicamos con claridad el trabajo que realmente necesita.","primaryCta":"Consultar mi tejado","secondaryCta":"Ver servicios","imageLabel":"CUIDADO EN CADA DETALLE","imageNote":"Protección para cada estación","contactEyebrow":"HABLEMOS DE SU CUBIERTA","phoneLabel":"LLAMAR","whatsappLabel":"WHATSAPP","emailLabel":"EMAIL","servicesKicker":"QUÉ PODEMOS HACER","servicesTitle":"Soluciones para su tejado","service1":"Reparación de tejados","service2":"Impermeabilización","service3":"Renovación de cubiertas","service4":"Canalones y mantenimiento","footerText":"Reparación, renovación e impermeabilización de tejados.","demoNote":"Datos de contacto ficticios para esta web de demostración."},"en":{"brandSmall":"ROOFS & ROOFING","navServices":"Services","navContact":"Contact","topline":"ROOFING · REPAIRS · WATERPROOFING","heroKicker":"PROTECTION FROM THE TOP DOWN","heroTitle":"A good roof changes everything.","heroText":"We repair, renew and waterproof roofs with solutions suited to each building. We check vulnerable areas and clearly explain the work your roof actually needs.","primaryCta":"Ask about my roof","secondaryCta":"View services","imageLabel":"CARE IN EVERY DETAIL","imageNote":"Protection through every season","contactEyebrow":"LET'S TALK ABOUT YOUR ROOF","phoneLabel":"CALL","whatsappLabel":"WHATSAPP","emailLabel":"EMAIL","servicesKicker":"HOW WE CAN HELP","servicesTitle":"Solutions for your roof","service1":"Roof repairs","service2":"Waterproofing","service3":"Roof renovation","service4":"Gutters and maintenance","footerText":"Roof repairs, renovation and waterproofing.","demoNote":"Fictional contact details for this demonstration website."},"hu":{"brandSmall":"TETŐFEDÉS ÉS TETŐJAVÍTÁS","navServices":"Szolgáltatások","navContact":"Kapcsolat","topline":"TETŐFEDÉS · JAVÍTÁS · VÍZSZIGETELÉS","heroKicker":"VÉDELEM FELÜLRŐL","heroTitle":"Egy jó tető mindent megváltoztat.","heroText":"Tetők javítását, felújítását és vízszigetelését végezzük az épülethez illő megoldásokkal. Ellenőrizzük a kritikus pontokat, és érthetően bemutatjuk, milyen munkára van valóban szükség.","primaryCta":"Érdeklődés a tetőről","secondaryCta":"Szolgáltatások","imageLabel":"GONDOSSÁG MINDEN RÉSZLETBEN","imageNote":"Védelem minden évszakban","contactEyebrow":"BESZÉLJÜNK A TETŐRŐL","phoneLabel":"TELEFON","whatsappLabel":"WHATSAPP","emailLabel":"E-MAIL","servicesKicker":"AMIBEN SEGÍTENI TUDUNK","servicesTitle":"Megoldások a tetőhöz","service1":"Tetőjavítás","service2":"Vízszigetelés","service3":"Tetőfelújítás","service4":"Ereszcsatorna és karbantartás","footerText":"Tetőjavítás, felújítás és vízszigetelés.","demoNote":"Fiktív elérhetőségek ehhez a bemutató weboldalhoz."}};
+  const languageButtons = [...document.querySelectorAll(".lang")];
+  const supportedLanguages = ["es", "en", "hu"];
 
-  <script src="script.js"></script>
+  async function setLanguage(lang) {
+    if (!supportedLanguages.includes(lang)) lang = "es";
+    let dictionary = fallbackTranslations[lang];
+    try {
+      const response = await fetch("./lang/" + lang + ".json", { cache: "no-cache" });
+      if (response.ok) dictionary = await response.json();
+    } catch (error) {
+      // The embedded translations keep the page usable when JSON paths are unavailable.
+    }
+
+    document.querySelectorAll("[data-i18n]").forEach((element) => {
+      const key = element.dataset.i18n;
+      if (Object.prototype.hasOwnProperty.call(dictionary, key)) {
+        element.textContent = dictionary[key];
+      }
+    });
+
+    document.documentElement.lang = lang;
+    languageButtons.forEach((button) => {
+      const active = button.dataset.lang === lang;
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
+
+    try {
+      localStorage.setItem("hero-language-" + location.pathname, lang);
+    } catch (error) {
+      // Language selection still works without local storage.
+    }
+  }
+
+  languageButtons.forEach((button) => {
+    button.addEventListener("click", () => setLanguage(button.dataset.lang));
+  });
+
+  let initialLanguage = "es";
+  try {
+    initialLanguage = localStorage.getItem("hero-language-" + location.pathname) || "es";
+  } catch (error) {
+    // Spanish is the default language.
+  }
+  setLanguage(initialLanguage);
+
+  const year = document.getElementById("year");
+  if (year) year.textContent = new Date().getFullYear();
+})();
+</script>
+
 </body>
 </html>
