@@ -1,5 +1,34 @@
-const allowed=["es","hu","en"];let current="es";
-async function setLanguage(lang){if(!allowed.includes(lang))lang="es";try{const response=await fetch("lang/"+lang+".json");if(!response.ok)throw new Error("Language file unavailable");const dict=await response.json();document.documentElement.lang=lang;document.querySelectorAll("[data-i18n]").forEach(el=>{const key=el.dataset.i18n;if(Object.prototype.hasOwnProperty.call(dict,key))el.textContent=dict[key]});document.querySelectorAll(".lang").forEach(btn=>btn.classList.toggle("active",btn.dataset.lang===lang));current=lang;try{localStorage.setItem("masajeHeroLang",lang)}catch(e){}}catch(e){console.error("Could not load language:",lang,e)}}
-document.querySelectorAll(".lang").forEach(btn=>btn.addEventListener("click",()=>setLanguage(btn.dataset.lang)));
-try{const saved=localStorage.getItem("masajeHeroLang");if(saved&&allowed.includes(saved))current=saved}catch(e){}
-setLanguage(current);document.getElementById("year").textContent=new Date().getFullYear();
+const allowedLanguages = ["es", "en", "hu"];
+let activeLanguage = "es";
+async function setLanguage(language) {
+  if (!allowedLanguages.includes(language)) language = "es";
+  try {
+    const response = await fetch(`lang/${language}.json`, { cache: "no-store" });
+    if (!response.ok) throw new Error(`Could not load ${language}.json`);
+    const dictionary = await response.json();
+    document.documentElement.lang = language;
+    document.querySelectorAll("[data-i18n]").forEach((element) => {
+      const key = element.dataset.i18n;
+      if (Object.prototype.hasOwnProperty.call(dictionary, key)) element.textContent = dictionary[key];
+    });
+    document.querySelectorAll("[data-lang]").forEach((button) => {
+      const selected = button.dataset.lang === language;
+      button.classList.toggle("active", selected);
+      button.setAttribute("aria-pressed", String(selected));
+    });
+    activeLanguage = language;
+    try { localStorage.setItem("almaSerenaHeroLang", language); } catch (_) {}
+  } catch (error) {
+    console.error("Language selection failed:", error);
+  }
+}
+document.querySelectorAll("[data-lang]").forEach((button) => {
+  button.addEventListener("click", () => setLanguage(button.dataset.lang));
+});
+try {
+  const savedLanguage = localStorage.getItem("almaSerenaHeroLang");
+  if (allowedLanguages.includes(savedLanguage)) activeLanguage = savedLanguage;
+} catch (_) {}
+const yearElement = document.getElementById("year");
+if (yearElement) yearElement.textContent = new Date().getFullYear();
+setLanguage(activeLanguage);
