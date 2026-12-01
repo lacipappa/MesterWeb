@@ -1,1 +1,26 @@
-
+{
+  "topNote": "EGY PILLANAT CSAK NEKED",
+  "heroKicker": "MASSZÁZS · PIHENÉS · JÓLLÉT",
+  "heroLine1": "Találj",
+  "heroLine2": "vissza magadhoz.",
+  "heroText": "Egy hely, ahol lelassulhatsz, elengedheted a feszültséget, és megadhatod magadnak a szükséges törődést. Személyre szabott masszázs, nyugodt tempóban, figyelmesen.",
+  "heroSubline": "A te időd. A te ritmusod. A te jólléted.",
+  "callLabel": "HÍVÁS",
+  "whatsappLabel": "Üzenet küldése",
+  "demoNote": "A telefonszám, a WhatsApp és az e-mail bemutatóadat; publikálás előtt valódi elérhetőségre kell cserélni.",
+  "stampTop": "LÉLEGEZZ",
+  "stampBottom": "LASSAN",
+  "imageCaption": "A nyugalom szigete",
+  "treatmentsKicker": "VÁLASZD KI A PILLANATOD",
+  "treatmentsTitle": "Négyféle törődés",
+  "t1": "Relaxáló",
+  "t1d": "50 perc",
+  "t2": "Izomlazító",
+  "t2d": "60 perc",
+  "t3": "Forróköves",
+  "t3d": "75 perc",
+  "t4": "Reflexológia",
+  "t4d": "45 perc",
+  "footerText": "Személyre szabott masszázs · Jóllét a saját ritmusodban",
+  "mobileCta": "IDŐPONT WHATSAPPON"
+}
