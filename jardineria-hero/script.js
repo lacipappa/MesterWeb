@@ -1,27 +1,48 @@
-const buttons=[...document.querySelectorAll('[data-lang]')];
-async function setLanguage(lang){
-  try{
-    const response=await fetch(`lang/${lang}.json`);
-    if(!response.ok) throw new Error('Language file not found');
-    const data=await response.json();
-    document.querySelectorAll('[data-i18n]').forEach(el=>{
-      const key=el.dataset.i18n;
-      if(data[key]!==undefined) el.textContent=data[key];
+const languageButtons = [...document.querySelectorAll(".lang")];
+const supportedLanguages = ["es", "en", "hu"];
+
+async function setLanguage(lang) {
+  if (!supportedLanguages.includes(lang)) lang = "es";
+  try {
+    const response = await fetch("./lang/" + lang + ".json", { cache: "no-cache" });
+    if (!response.ok) throw new Error("Language file unavailable: " + lang);
+    const dictionary = await response.json();
+
+    document.querySelectorAll("[data-i18n]").forEach((element) => {
+      const key = element.dataset.i18n;
+      if (Object.prototype.hasOwnProperty.call(dictionary, key)) {
+        element.textContent = dictionary[key];
+      }
     });
-    document.title=data.pageTitle||document.title;
-    document.documentElement.lang=lang;
-    localStorage.setItem('jardineria-hero-lang',lang);
-    buttons.forEach(button=>button.classList.toggle('active',button.dataset.lang===lang));
-  }catch(error){console.error('Language loading error:',error);}
+
+    document.documentElement.lang = lang;
+    languageButtons.forEach((button) => {
+      const active = button.dataset.lang === lang;
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
+
+    try {
+      localStorage.setItem("jardineria-hero-language", lang);
+    } catch (storageError) {
+      // Language switching remains available without local storage.
+    }
+  } catch (error) {
+    console.error("Could not load the selected language:", error);
+  }
 }
-buttons.forEach(button=>button.addEventListener('click',()=>setLanguage(button.dataset.lang)));
-const menu=document.querySelector('.menu'),nav=document.querySelector('.nav');
-menu.addEventListener('click',()=>{
-  const opened=nav.classList.toggle('open');
-  menu.setAttribute('aria-expanded',String(opened));
+
+languageButtons.forEach((button) => {
+  button.addEventListener("click", () => setLanguage(button.dataset.lang));
 });
-nav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{
-  nav.classList.remove('open');menu.setAttribute('aria-expanded','false');
-}));
-document.getElementById('year').textContent=new Date().getFullYear();
-setLanguage(localStorage.getItem('jardineria-hero-lang')||'es');
+
+let initialLanguage = "es";
+try {
+  initialLanguage = localStorage.getItem("jardineria-hero-language") || "es";
+} catch (storageError) {
+  // Default to Spanish if local storage is unavailable.
+}
+setLanguage(initialLanguage);
+
+const year = document.getElementById("year");
+if (year) year.textContent = new Date().getFullYear();
