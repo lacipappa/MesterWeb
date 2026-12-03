@@ -1,56 +1,49 @@
-(() => {
-  const availableLanguages = ['es', 'hu', 'en'];
-  const languageButtons = [...document.querySelectorAll('[data-lang]')];
-  const header = document.querySelector('.header');
-  const menuButton = document.querySelector('.menu');
-  let loadCounter = 0;
+const languageButtons = [...document.querySelectorAll(".lang")];
+const supportedLanguages = ["es", "en", "hu"];
 
-  async function setLanguage(language) {
-    if (!availableLanguages.includes(language)) language = 'es';
-    const currentLoad = ++loadCounter;
-    try {
-      const response = await fetch(`lang/${language}.json`, { cache: 'no-store' });
-      if (!response.ok) throw new Error(`Could not load lang/${language}.json`);
-      const dictionary = await response.json();
-      if (currentLoad !== loadCounter) return;
+async function setLanguage(lang) {
+  if (!supportedLanguages.includes(lang)) lang = "es";
+  try {
+    const response = await fetch("./lang/" + lang + ".json", { cache: "no-cache" });
+    if (!response.ok) throw new Error("Language file unavailable: " + lang);
+    const dictionary = await response.json();
 
-      document.querySelectorAll('[data-i18n]').forEach((element) => {
-        const key = element.dataset.i18n;
-        if (Object.prototype.hasOwnProperty.call(dictionary, key)) {
-          // The source dictionaries intentionally contain <em> tags for highlighted phrases.
-          element.innerHTML = dictionary[key];
-        }
-      });
-
-      document.documentElement.lang = language;
-      document.title = dictionary.meta_title || document.title;
-      const description = document.querySelector('meta[name="description"]');
-      if (description && dictionary.meta_desc) description.content = dictionary.meta_desc;
-
-      languageButtons.forEach((button) => {
-        button.classList.toggle('active', button.dataset.lang === language);
-      });
-      localStorage.setItem('securix-hero-language', language);
-    } catch (error) {
-      console.error('Could not load the selected language file:', error);
-    }
-  }
-
-  languageButtons.forEach((button) => {
-    button.addEventListener('click', () => setLanguage(button.dataset.lang));
-  });
-
-  menuButton.addEventListener('click', () => {
-    const isOpen = header.classList.toggle('menu-open');
-    menuButton.setAttribute('aria-expanded', String(isOpen));
-  });
-
-  document.querySelectorAll('.main-nav a').forEach((link) => {
-    link.addEventListener('click', () => {
-      header.classList.remove('menu-open');
-      menuButton.setAttribute('aria-expanded', 'false');
+    document.querySelectorAll("[data-i18n]").forEach((element) => {
+      const key = element.dataset.i18n;
+      if (Object.prototype.hasOwnProperty.call(dictionary, key)) {
+        element.textContent = dictionary[key];
+      }
     });
-  });
 
-  setLanguage(localStorage.getItem('securix-hero-language') || 'es');
-})();
+    document.title = dictionary.pageTitle || document.title;
+    document.documentElement.lang = lang;
+    languageButtons.forEach((button) => {
+      const active = button.dataset.lang === lang;
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
+
+    try {
+      localStorage.setItem("securix-compact-hero-language", lang);
+    } catch (storageError) {
+      // Language switching remains available without local storage.
+    }
+  } catch (error) {
+    console.error("Could not load the selected language:", error);
+  }
+}
+
+languageButtons.forEach((button) => {
+  button.addEventListener("click", () => setLanguage(button.dataset.lang));
+});
+
+let initialLanguage = "es";
+try {
+  initialLanguage = localStorage.getItem("securix-compact-hero-language") || "es";
+} catch (storageError) {
+  // Default to Spanish if local storage is unavailable.
+}
+setLanguage(initialLanguage);
+
+const year = document.getElementById("year");
+if (year) year.textContent = new Date().getFullYear();
