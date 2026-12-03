@@ -1,19 +1,26 @@
-NOVA EVENTS – EVENT DJ HERO
+NOVA EVENTS – EVENT DJ HERO REDISEÑADO
 
-Mappa: event-dj-hero
-Fő fájlok: index.html, style.css, script.js
-Nyelvi fájlok: lang/es.json, lang/en.json, lang/hu.json
-Nyelvváltás: a JavaScript dinamikusan tölti be a külön JSON-fájlokat.
+Carpeta: event-dj-hero
+Idiomas: español (predeterminado), inglés y húngaro.
 
-A tartalom a MesterWeb-main/event-dj eredeti mintalapjából készült, annak szolgáltatásait és megfogalmazásait megtartva, rövidített és mobilbarát HERO-elrendezésben.
+Diseño breve de estilo club / cartel de concierto:
+- Hero principal con fotografía de DJ, luces y estética nocturna.
+- Teléfono, WhatsApp y correo electrónico visibles directamente en el Hero.
+- Una franja compacta con los cuatro servicios del contenido original:
+  DJ y dirección musical, sonido e iluminación, DJ para bodas,
+  eventos privados y de empresa.
+- Diseño adaptable a escritorio, tablet y móvil; botón de WhatsApp fijo en móvil.
+- La dirección base del sitio se define como /event-dj-hero/ para que los archivos
+  CSS y de idioma se carguen tanto si la URL termina en / como si no.
 
-A bemutatott szolgáltatások:
-- DJ és zenei rendezés
-- Hang- és fénytechnika
-- Esküvői DJ
-- Céges és privát rendezvények
+Servicios y descripciones basados en el contenido de la versión suministrada.
+La página fuente no incluye teléfono ni correo electrónico. Por petición del proyecto
+se han añadido datos de ejemplo claramente ficticios:
+Teléfono/WhatsApp: +34 600 00 00 00
+Correo: info@example.com
 
-A folyamat három lépése: elképzelés megismerése, zenei és technikai terv egyeztetése, rendezvény lebonyolítása.
-A vendégvélemény a mintalap alapján példaértékelésként szerepel.
-A HERO nem tartalmaz kitalált telefonszámot, e-mail-címet vagy árlistát. Az ajánlatkérő gomb a projekt eredeti főoldalának kapcsolat szekciójára mutat.
-A fotók Unsplash-forrásból származnak; részletek az image-sources.html fájlban.
+Sustituya los datos de ejemplo por datos reales antes de publicar.
+No se han añadido tarifas ni disponibilidad no confirmadas.
+
+Fotografía principal: DJ en la mesa de mezclas, Unsplash.
+Dirección prevista: https://lnkr.es/event-dj-hero/

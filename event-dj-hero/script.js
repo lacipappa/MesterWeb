@@ -1,41 +1,49 @@
-const langButtons = [...document.querySelectorAll('[data-lang]')];
-let languageRequest = 0;
+const languageButtons = [...document.querySelectorAll(".lang")];
+const supportedLanguages = ["es", "en", "hu"];
+
 async function setLanguage(lang) {
-  const requestId = ++languageRequest;
+  if (!supportedLanguages.includes(lang)) lang = "es";
   try {
-    const response = await fetch(`lang/${lang}.json`, { cache: 'no-store' });
-    if (!response.ok) throw new Error(`Could not load lang/${lang}.json`);
-    const words = await response.json();
-    if (requestId !== languageRequest) return;
-    document.querySelectorAll('[data-i18n]').forEach((element) => {
+    const response = await fetch("./lang/" + lang + ".json", { cache: "no-cache" });
+    if (!response.ok) throw new Error("Language file unavailable: " + lang);
+    const dictionary = await response.json();
+
+    document.querySelectorAll("[data-i18n]").forEach((element) => {
       const key = element.dataset.i18n;
-      if (Object.prototype.hasOwnProperty.call(words, key)) {
-        element.textContent = words[key];
+      if (Object.prototype.hasOwnProperty.call(dictionary, key)) {
+        element.textContent = dictionary[key];
       }
     });
-    document.title = words.meta_title || document.title;
+
+    document.title = dictionary.metaTitle || document.title;
     document.documentElement.lang = lang;
-    localStorage.setItem('nova-event-dj-hero-lang', lang);
-    langButtons.forEach((button) => {
-      button.classList.toggle('active', button.dataset.lang === lang);
+    languageButtons.forEach((button) => {
+      const active = button.dataset.lang === lang;
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-pressed", String(active));
     });
+
+    try {
+      localStorage.setItem("nova-event-dj-hero-language", lang);
+    } catch (storageError) {
+      // Language switching remains available without local storage.
+    }
   } catch (error) {
-    console.error('Language file could not be loaded:', error);
+    console.error("Could not load the selected language:", error);
   }
 }
-langButtons.forEach((button) => {
-  button.addEventListener('click', () => setLanguage(button.dataset.lang));
+
+languageButtons.forEach((button) => {
+  button.addEventListener("click", () => setLanguage(button.dataset.lang));
 });
-const header = document.querySelector('.header');
-const menuButton = document.querySelector('.menu-toggle');
-menuButton.addEventListener('click', () => {
-  const opened = header.classList.toggle('menu-open');
-  menuButton.setAttribute('aria-expanded', String(opened));
-});
-document.querySelectorAll('.main-nav a').forEach((link) => {
-  link.addEventListener('click', () => {
-    header.classList.remove('menu-open');
-    menuButton.setAttribute('aria-expanded', 'false');
-  });
-});
-setLanguage(localStorage.getItem('nova-event-dj-hero-lang') || 'es');
+
+let initialLanguage = "es";
+try {
+  initialLanguage = localStorage.getItem("nova-event-dj-hero-language") || "es";
+} catch (storageError) {
+  // Default to Spanish if local storage is unavailable.
+}
+setLanguage(initialLanguage);
+
+const year = document.getElementById("year");
+if (year) year.textContent = new Date().getFullYear();
