@@ -1,39 +1,49 @@
-const languageButtons = [...document.querySelectorAll('.lang')];
+const languageButtons = [...document.querySelectorAll(".lang")];
+const supportedLanguages = ["es", "en", "hu"];
+
 async function setLanguage(lang) {
+  if (!supportedLanguages.includes(lang)) lang = "es";
   try {
-    const response = await fetch(`lang/${lang}.json`);
-    if (!response.ok) throw new Error(`Could not load ${lang}.json`);
-    const words = await response.json();
-    document.querySelectorAll('[data-i18n]').forEach((element) => {
+    const response = await fetch("./lang/" + lang + ".json", { cache: "no-cache" });
+    if (!response.ok) throw new Error("Language file unavailable: " + lang);
+    const dictionary = await response.json();
+
+    document.querySelectorAll("[data-i18n]").forEach((element) => {
       const key = element.dataset.i18n;
-      if (Object.prototype.hasOwnProperty.call(words, key)) {
-        element.textContent = words[key];
+      if (Object.prototype.hasOwnProperty.call(dictionary, key)) {
+        element.textContent = dictionary[key];
       }
     });
-    document.title = words.pageTitle || document.title;
+
+    document.title = dictionary.pageTitle || document.title;
     document.documentElement.lang = lang;
-    localStorage.setItem('aura-cobre-hero-language', lang);
     languageButtons.forEach((button) => {
-      button.classList.toggle('active', button.dataset.lang === lang);
+      const active = button.dataset.lang === lang;
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-pressed", String(active));
     });
+
+    try {
+      localStorage.setItem("aura-cobre-hero-language", lang);
+    } catch (storageError) {
+      // Language switching remains available without local storage.
+    }
   } catch (error) {
-    console.error('Language file could not be loaded:', error);
+    console.error("Could not load the selected language:", error);
   }
 }
+
 languageButtons.forEach((button) => {
-  button.addEventListener('click', () => setLanguage(button.dataset.lang));
+  button.addEventListener("click", () => setLanguage(button.dataset.lang));
 });
-const menuButton = document.querySelector('.menu-toggle');
-const nav = document.querySelector('.nav');
-menuButton.addEventListener('click', () => {
-  const isOpen = nav.classList.toggle('open');
-  menuButton.setAttribute('aria-expanded', String(isOpen));
-});
-nav.querySelectorAll('a').forEach((link) => {
-  link.addEventListener('click', () => {
-    nav.classList.remove('open');
-    menuButton.setAttribute('aria-expanded', 'false');
-  });
-});
-document.getElementById('year').textContent = new Date().getFullYear();
-setLanguage(localStorage.getItem('aura-cobre-hero-language') || 'es');
+
+let initialLanguage = "es";
+try {
+  initialLanguage = localStorage.getItem("aura-cobre-hero-language") || "es";
+} catch (storageError) {
+  // Default to Spanish if local storage is unavailable.
+}
+setLanguage(initialLanguage);
+
+const year = document.getElementById("year");
+if (year) year.textContent = new Date().getFullYear();

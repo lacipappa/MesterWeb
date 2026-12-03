@@ -1,13 +1,26 @@
-AURA COBRE – PELUQUERÍA HERO
+AURA COBRE – PELUQUERÍA HERO REDISEÑADO
 
-Mappa: peluqueria-hero
-Fő fájlok: index.html, style.css, script.js
-Nyelvi fájlok: lang/es.json, lang/hu.json, lang/en.json
+Carpeta: peluqueria-hero
+Idiomas: español (predeterminado), inglés y húngaro.
 
-A spanyol az alapértelmezett nyelv. A nyelvváltó a lang mappából, dinamikusan tölti be a külön JSON-fájlokat.
-A HERO a teljes peluqueria mintalap tényleges tartalmából készült, rövidített, mobilbarát elrendezésben.
+Diseño breve de estilo editorial/moda:
+- Hero principal con fotografía de peluquería, titular y presentación resumida.
+- Teléfono, WhatsApp y correo electrónico visibles directamente en el Hero.
+- Una franja compacta con los cuatro servicios y los precios de demostración del contenido original:
+  corte y estilo (desde 28 €), color y reflejos (desde 45 €), tratamientos (desde 25 €),
+  peinados y eventos (según propuesta).
+- Diseño adaptable a escritorio, tablet y móvil; botón de WhatsApp fijo en móvil.
+- La dirección base del sitio se define como /peluqueria-hero/ para que los archivos
+  CSS y de idioma se carguen tanto si la URL termina en / como si no.
 
-Szolgáltatások: női, férfi és uniszex hajvágás; hajfestés, árnyalás és melír; hidratáló, tápláló és regeneráló kezelések; alkalmi frizurák és kontyok.
-Árak: 28 €, 45 €, 25 €-tól; alkalmi frizura egyeztetés szerint. Minden ár fiktív demóadat.
-Kapcsolat: Calle de la Luz 18, Alicante; +34 600 34 56 78; citas@example.com. Ezek is fiktív demóadatok, publikálás előtt cserélendők.
-A képek forrásai és az eredeti fotóhivatkozások az image-sources.html fájlban találhatók.
+Contenido de servicios y precios basado en los archivos suministrados.
+Datos ficticios de contacto tomados del README del proyecto:
+Dirección: Calle de la Luz 18, Alicante
+Teléfono/WhatsApp: +34 600 34 56 78
+Correo: citas@example.com
+
+Los precios, el nombre comercial, la dirección y los datos de contacto son ficticios.
+Deben verificarse o sustituirse antes de publicar.
+
+Las fotografías principales se cargan desde Unsplash y requieren conexión a Internet.
+Dirección prevista: https://lnkr.es/peluqueria-hero/
