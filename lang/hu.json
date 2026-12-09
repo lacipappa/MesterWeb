@@ -266,5 +266,16 @@
   "option_interior": "Lakberendezés",
   "option_windows": "Ablaktisztítás",
   "option_furniture": "Bútorfelújítás / asztalosmunka",
-  "option_dj": "Rendezvény-DJ"
+  "option_dj": "Rendezvény-DJ",
+  "hero_catalog_eyebrow": "EGYOLDALAS HERO BEMUTATÓK",
+  "hero_catalog_title": "Rövid, célzott HERO oldalak is elérhetők",
+  "hero_catalog_text": "Tekintse meg az egyoldalas, mobilbarát HERO mintákat is, amelyek gyorsan bemutatják a szolgáltatást és a kapcsolatfelvételre vezetik az érdeklődőt.",
+  "hero_catalog_link": "HERO bemutatók megtekintése →",
+  "nav_quote_builder": "Árajánlatkészítő",
+  "quote_builder_jump": "Azonnal kipróbálná az ingyenes árajánlatkészítőt? Ugrás ide ↓",
+  "quote_builder_eyebrow": "INGYENES ONLINE ESZKÖZ",
+  "quote_builder_heading": "Készítsen professzionális árajánlatot vállalkozásának",
+  "quote_builder_text": "Adja meg vállalkozása adatait, vegye fel szolgáltatásait vagy termékeit, és készítse el ügyfeleinek szóló PDF-ajánlatát közvetlenül a böngészőben.",
+  "quote_builder_privacy": "Ingyenes, regisztráció nélkül. Az ajánlat adatait a MesterWeb nem tárolja.",
+  "quote_builder_button": "Árajánlatkészítő megnyitása →"
 }
