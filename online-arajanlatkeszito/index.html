@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Crea presupuestos profesionales en tu navegador. Sin registro y sin guardar ni enviar los datos del presupuesto.">
+  <meta name="theme-color" content="#10243b">
+  <title>Generador de presupuestos gratuito | MesterWeb</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="https://lnkr.es/" aria-label="MesterWeb">
+      <img src="./assets/mesterweb-logo.webp" alt="MesterWeb">
+    </a>
+    <div class="topbar-right">
+      <div class="language-switch" role="group" aria-label="Language">
+        <button type="button" class="lang-button" data-lang="es" aria-pressed="true">ES</button>
+        <button type="button" class="lang-button" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" class="lang-button" data-lang="hu" aria-pressed="false">HU</button>
+      </div>
+      <a class="back-link" href="https://lnkr.es/" data-i18n="backToSite">MesterWeb weboldal</a>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section class="intro">
+      <div class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="eyebrow">GRATUITO · SIN REGISTRO</span></div>
+      <h1 data-i18n="headline">Generador de presupuestos</h1>
+      <p class="intro-copy" data-i18n="intro">Prepara un presupuesto claro y profesional para tus clientes. Añade tus datos una sola vez en este documento y crea el PDF directamente desde tu navegador.</p>
+      <div class="privacy-pill"><span class="privacy-icon">✓</span><span data-i18n="privacyShort">Tus datos no se envían ni se guardan en MesterWeb.</span></div>
+    </section>
+
+    <div class="workspace">
+      <section class="editor-panel" aria-label="Quote editor">
+        <div class="panel-heading">
+          <div>
+            <div class="section-kicker" data-i18n="stepOne">PASO 1</div>
+            <h2 data-i18n="detailsTitle">Datos del presupuesto</h2>
+          </div>
+          <button type="button" class="text-button" id="fillDemo" data-i18n="loadExample">Cargar ejemplo</button>
+        </div>
+
+        <form id="quoteForm" autocomplete="off" novalidate>
+          <section class="form-section">
+            <div class="form-section-title"><span class="section-number">01</span><h3 data-i18n="yourBusiness">Tu negocio</h3></div>
+            <div class="field-grid two-col">
+              <label class="field full"><span data-i18n="businessName">Nombre comercial / empresa</span><input id="businessName" type="text" placeholder="Ej. Taller Sol" data-placeholder="businessNamePlaceholder"></label>
+              <label class="field"><span data-i18n="businessTax">NIF / CIF / Identificación fiscal</span><input id="businessTax" type="text" placeholder="" data-placeholder="optional"></label>
+              <label class="field"><span data-i18n="businessPhone">Teléfono</span><input id="businessPhone" type="tel" placeholder="+34 ..."></label>
+              <label class="field"><span data-i18n="businessEmail">Correo electrónico</span><input id="businessEmail" type="email" placeholder="nombre@empresa.es"></label>
+              <label class="field"><span data-i18n="businessWebsite">Web (opcional)</span><input id="businessWebsite" type="text" placeholder="www.ejemplo.es"></label>
+              <label class="field full"><span data-i18n="businessAddress">Dirección</span><input id="businessAddress" type="text" placeholder="Calle, código postal, ciudad"></label>
+            </div>
+          </section>
+
+          <section class="form-section">
+            <div class="form-section-title"><span class="section-number">02</span><h3 data-i18n="clientTitle">Datos del cliente</h3></div>
+            <div class="field-grid two-col">
+              <label class="field full"><span data-i18n="clientName">Nombre del cliente / empresa</span><input id="clientName" type="text"></label>
+              <label class="field"><span data-i18n="clientEmail">Correo electrónico</span><input id="clientEmail" type="email"></label>
+              <label class="field"><span data-i18n="clientPhone">Teléfono</span><input id="clientPhone" type="tel"></label>
+              <label class="field full"><span data-i18n="clientAddress">Dirección</span><input id="clientAddress" type="text"></label>
+            </div>
+          </section>
+
+          <section class="form-section">
+            <div class="form-section-title"><span class="section-number">03</span><h3 data-i18n="quoteTitle">Datos de la oferta</h3></div>
+            <div class="field-grid three-col">
+              <label class="field"><span data-i18n="quoteNumber">Número</span><input id="quoteNumber" type="text" value="MW-001"></label>
+              <label class="field"><span data-i18n="quoteDate">Fecha</span><input id="quoteDate" type="date"></label>
+              <label class="field"><span data-i18n="validUntil">Válido hasta</span><input id="validUntil" type="date"></label>
+              <label class="field"><span data-i18n="currency">Moneda</span><select id="currency"><option value="EUR">EUR (€)</option><option value="HUF">HUF (Ft)</option><option value="GBP">GBP (£)</option><option value="USD">USD ($)</option></select></label>
+              <label class="field"><span data-i18n="discount">Descuento (%)</span><input id="discount" type="number" min="0" max="100" step="0.01" value="0"></label>
+            </div>
+          </section>
+
+          <section class="form-section items-section">
+            <div class="form-section-title items-heading"><span class="section-number">04</span><div><h3 data-i18n="itemsTitle">Productos y servicios</h3><p data-i18n="itemsHint">Añade los conceptos que necesites. Cada línea puede tener su propio tipo de impuesto.</p></div></div>
+            <div class="items-table-wrap">
+              <table class="items-table">
+                <thead><tr>
+                  <th data-i18n="description">Descripción</th>
+                  <th data-i18n="quantity">Cant.</th>
+                  <th data-i18n="unit">Unidad</th>
+                  <th data-i18n="unitPrice">Precio</th>
+                  <th data-i18n="tax">IVA / Imp.</th>
+                  <th data-i18n="lineTotal">Total</th>
+                  <th><span class="sr-only" data-i18n="actions">Acciones</span></th>
+                </tr></thead>
+                <tbody id="itemsBody"></tbody>
+              </table>
+            </div>
+            <button type="button" class="add-item-button" id="addItem"><span>＋</span><span data-i18n="addLine">Añadir concepto</span></button>
+          </section>
+
+          <section class="form-section">
+            <div class="form-section-title"><span class="section-number">05</span><h3 data-i18n="termsTitle">Condiciones y notas</h3></div>
+            <div class="field-grid">
+              <label class="field"><span data-i18n="paymentTerms">Condiciones de pago</span><input id="paymentTerms" type="text" placeholder="Ej. 50 % al aceptar, 50 % al finalizar"></label>
+              <label class="field"><span data-i18n="notes">Notas adicionales</span><textarea id="notes" rows="3" placeholder="Detalles del trabajo, plazos, materiales..."></textarea></label>
+            </div>
+          </section>
+          <div class="editor-actions">
+            <button type="button" class="clear-button" id="clearForm" data-i18n="clear">Borrar datos</button>
+            <button type="button" class="primary-button" id="printQuote"><span class="button-icon">↓</span><span data-i18n="makePdf">Imprimir / Guardar PDF</span></button>
+          </div>
+          <p class="print-help" data-i18n="printHelp">En la ventana de impresión, elige «Guardar como PDF» para descargar tu presupuesto.</p>
+        </form>
+      </section>
+
+      <aside class="preview-panel">
+        <div class="preview-heading">
+          <div><div class="section-kicker" data-i18n="livePreview">VISTA PREVIA EN DIRECTO</div><h2 data-i18n="documentPreview">Tu presupuesto</h2></div>
+          <span class="live-dot"><i></i><span data-i18n="updated">Actualizado</span></span>
+        </div>
+        <article class="quote-sheet" id="quoteSheet" aria-label="Quote preview">
+          <div class="quote-topline"><span data-i18n="quoteDocument">PRESUPUESTO</span><span id="previewNumber">MW-001</span></div>
+          <div class="quote-title-row">
+            <div><div class="quote-label" data-i18n="preparedFor">PREPARADO PARA</div><h2 id="previewClient">—</h2><p id="previewClientAddress"></p><p id="previewClientContact"></p></div>
+            <div class="quote-date-box"><span data-i18n="dateLabel">FECHA</span><strong id="previewDate">—</strong><span data-i18n="validLabel">VÁLIDO HASTA</span><strong id="previewValid">—</strong></div>
+          </div>
+          <div class="issuer-block"><strong id="previewBusiness">Tu empresa</strong><span id="previewBusinessAddress"></span><span id="previewBusinessContact"></span><span id="previewBusinessTax"></span></div>
+          <div class="preview-items-wrap">
+            <table class="preview-items">
+              <thead><tr><th data-i18n="description">Descripción</th><th data-i18n="quantity">Cant.</th><th data-i18n="unitPrice">Precio</th><th data-i18n="lineTotal">Total</th></tr></thead>
+              <tbody id="previewItems"><tr><td class="empty-preview" colspan="4" data-i18n="emptyItems">Añade productos o servicios para verlos aquí.</td></tr></tbody>
+            </table>
+          </div>
+          <div class="totals-block">
+            <div class="total-row"><span data-i18n="subtotal">Subtotal</span><strong id="previewSubtotal">0,00 €</strong></div>
+            <div class="total-row"><span data-i18n="discountLabel">Descuento</span><strong id="previewDiscount">− 0,00 €</strong></div>
+            <div id="previewTaxes"></div>
+            <div class="grand-total"><span data-i18n="grandTotal">TOTAL</span><strong id="previewGrand">0,00 €</strong></div>
+          </div>
+          <div class="preview-terms" id="previewTermsBlock" hidden><strong data-i18n="paymentLabel">Condiciones de pago</strong><p id="previewTerms"></p></div>
+          <div class="preview-notes" id="previewNotesBlock" hidden><strong data-i18n="notesLabel">Notas</strong><p id="previewNotes"></p></div>
+          <div class="quote-footer">
+            <span data-i18n="thanks">Gracias por tu confianza.</span>
+            <div class="footer-brand"><img src="./assets/mesterweb-logo.webp" alt="MesterWeb"><a href="https://lnkr.es/">lnkr.es</a></div>
+          </div>
+        </article>
+        <div class="preview-disclaimer"><span class="info-icon">i</span><p data-i18n="previewNote">Vista previa orientativa. Revisa los datos, los impuestos aplicables y las condiciones antes de entregar el presupuesto.</p></div>
+      </aside>
+    </div>
+
+    <section class="privacy-details">
+      <div class="privacy-mark">⌑</div>
+      <div><h2 data-i18n="privacyTitle">Privacidad: el presupuesto se queda en tu dispositivo</h2><p data-i18n="privacyText">Los datos se procesan solo en la memoria de esta pestaña. No se envían a MesterWeb, no se guardan en una base de datos y no se almacenan en el navegador. Al cerrar o recargar la pestaña, los datos introducidos se pierden. Descarga o imprime el PDF antes de salir.</p></div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><span data-i18n="footerLine">Herramienta gratuita de MesterWeb para profesionales y pequeñas empresas.</span><a href="https://lnkr.es/">lnkr.es</a></footer>
+</body>
+</html>
