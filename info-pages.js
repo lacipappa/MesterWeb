@@ -28,7 +28,15 @@ credit_note:'Képforrások és fotósok megtekintése →',
 footer_copy:'© 2026 Laszlo-MesterWeb – Weboldalak vállalkozásoknak',
 footer_demo:'Bemutató weboldal – a tartalom és az elérhetőségek később személyre szabhatók.',
 consult_3_title:'Egyeztetés az Ön igényeiről',
-trial_examples_link:'Minták megtekintése →'
+trial_examples_link:'Minták megtekintése →',
+nav_quote_builder:"Árajánlatkészítő",
+quote_builder_jump:"Azonnal kipróbálná az ingyenes árajánlatkészítőt? Ugrás ide ↓",
+quote_builder_eyebrow:"INGYENES ONLINE ESZKÖZ",
+quote_builder_heading:"Készítsen professzionális árajánlatot vállalkozásának",
+quote_builder_text:"Adja meg vállalkozása adatait, vegye fel szolgáltatásait vagy termékeit, és készítse el ügyfeleinek szóló PDF-ajánlatát közvetlenül a böngészőben.",
+quote_builder_privacy:"Ingyenes, regisztráció nélkül. Az ajánlat adatait a MesterWeb nem tárolja.",
+quote_builder_button:"Árajánlatkészítő megnyitása →",
+
 },
 
 en:{
@@ -57,7 +65,15 @@ credit_note:'View image sources and photographers →',
 footer_copy:'© 2026 Laszlo-MesterWeb – Websites for businesses',
 footer_demo:'Demo website – content and contact details can be personalised later.',
 consult_3_title:'Discuss your project',
-trial_examples_link:'View examples →'
+trial_examples_link:'View examples →',
+nav_quote_builder:"Quote Builder",
+quote_builder_jump:"Want to try the free Quote Builder right away? Jump to it ↓",
+quote_builder_eyebrow:"FREE ONLINE TOOL",
+quote_builder_heading:"Create a professional quote for your business",
+quote_builder_text:"Add your business details and services or products, then create a PDF quote for your customers directly in your browser.",
+quote_builder_privacy:"Free, with no registration. MesterWeb does not store your quote data.",
+quote_builder_button:"Open Quote Builder →",
+
 },
 
 es:{
@@ -86,11 +102,19 @@ credit_note:'Ver fuentes de imágenes y fotógrafos →',
 footer_copy:'© 2026 Laszlo-MesterWeb – Páginas web para negocios',
 footer_demo:'Web de demostración – el contenido y los datos de contacto se pueden personalizar.',
 consult_3_title:'Hablemos de tu proyecto',
-trial_examples_link:'Ver ejemplos →'
+trial_examples_link:'Ver ejemplos →',
+nav_quote_builder:"Presupuestos",
+quote_builder_jump:"¿Quiere probar ya el generador gratuito de presupuestos? Ir directamente ↓",
+quote_builder_eyebrow:"HERRAMIENTA ONLINE GRATUITA",
+quote_builder_heading:"Prepare un presupuesto profesional para su negocio",
+quote_builder_text:"Añada los datos de su negocio y sus servicios o productos, y prepare un presupuesto PDF para sus clientes directamente en el navegador.",
+quote_builder_privacy:"Gratis y sin registro. MesterWeb no almacena los datos de sus presupuestos.",
+quote_builder_button:"Abrir generador de presupuestos →",
+
 }
 };
 
-const navigationTranslations={"hu": {"nav_services": "Szolgáltatások", "nav_examples": "Példák", "nav_trial": "Weboldalpróba", "nav_why": "Miért Laszlo-MesterWeb?", "nav_process": "Hogyan működik?", "nav_about": "Rólam", "nav_faq": "GYIK", "nav_contact": "Kapcsolat", "nav_cta": "Érdeklődöm", "footer_choice": "Landing vagy weboldal?", "footer_sources": "Képforrások", "footer_desc": "Egyedi weboldalak kisvállalkozásoknak.", "footer_copy": "© 2026 Laszlo-MesterWeb – Weboldalak vállalkozásoknak"}, "en": {"nav_services": "Services", "nav_examples": "Examples", "nav_trial": "Website trial", "nav_why": "Why Laszlo-MesterWeb?", "nav_process": "How it works", "nav_about": "About", "nav_faq": "FAQ", "nav_contact": "Contact", "nav_cta": "Enquire now", "footer_choice": "Landing or website?", "footer_sources": "Image sources", "footer_desc": "Custom websites for small businesses.", "footer_copy": "© 2026 Laszlo-MesterWeb – Websites for businesses"}, "es": {"nav_services": "Servicios", "nav_examples": "Ejemplos", "nav_trial": "Prueba web", "nav_why": "¿Por qué Laszlo-MesterWeb?", "nav_process": "Cómo funciona", "nav_about": "Sobre mí", "nav_faq": "Preguntas frecuentes", "nav_contact": "Contacto", "nav_cta": "Solicitar información", "footer_choice": "¿Landing o sitio web?", "footer_sources": "Fuentes de imágenes", "footer_desc": "Webs personalizadas para pequeños negocios.", "footer_copy": "© 2026 Laszlo-MesterWeb – Webs para negocios"}};
+const navigationTranslations={"hu": {"nav_services": "Szolgáltatások", "nav_examples": "Példák", "nav_trial": "Weboldalpróba", "nav_why": "Miért Laszlo-MesterWeb?", "nav_process": "Hogyan működik?", "nav_about": "Rólam", "nav_faq": "GYIK", "nav_contact": "Kapcsolat", "nav_cta": "Érdeklődöm", "footer_choice": "Landing vagy weboldal?", "footer_sources": "Képforrások", "footer_desc": "Egyedi weboldalak kisvállalkozásoknak.", "footer_copy": "© 2026 Laszlo-MesterWeb – Weboldalak vállalkozásoknak", "nav_quote_builder": "Árajánlatkészítő"}, "en": {"nav_services": "Services", "nav_examples": "Examples", "nav_trial": "Website trial", "nav_why": "Why Laszlo-MesterWeb?", "nav_process": "How it works", "nav_about": "About", "nav_faq": "FAQ", "nav_contact": "Contact", "nav_cta": "Enquire now", "footer_choice": "Landing or website?", "footer_sources": "Image sources", "footer_desc": "Custom websites for small businesses.", "footer_copy": "© 2026 Laszlo-MesterWeb – Websites for businesses", "nav_quote_builder": "Quote Builder"}, "es": {"nav_services": "Servicios", "nav_examples": "Ejemplos", "nav_trial": "Prueba web", "nav_why": "¿Por qué Laszlo-MesterWeb?", "nav_process": "Cómo funciona", "nav_about": "Sobre mí", "nav_faq": "Preguntas frecuentes", "nav_contact": "Contacto", "nav_cta": "Solicitar información", "footer_choice": "¿Landing o sitio web?", "footer_sources": "Fuentes de imágenes", "footer_desc": "Webs personalizadas para pequeños negocios.", "footer_copy": "© 2026 Laszlo-MesterWeb – Webs para negocios", "nav_quote_builder": "Presupuestos"}};
 Object.keys(navigationTranslations).forEach(code=>Object.assign(T[code], navigationTranslations[code]));
 
 function setMeta(id,content){
