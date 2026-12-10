@@ -13,3 +13,10 @@ body[data-laszlo-main] .header .nav-right{margin-left:auto;}
 /* Product cards and a separate, collapsible, fixed program navigation. */
 .program-language-note{display:block;font-size:.88rem;line-height:1.5;color:#493c9d;background:#f0ebff;border:1px solid #ddd4ff;border-radius:8px;padding:9px 12px;margin:10px 0 14px}
 .laszlonyelv-panel .btn-primary{background:#493c9d;border-color:#493c9d}
+
+/* SEO locale URLs: language selector uses real links, not client-only buttons. */
+.lang-switcher a{display:inline-flex;align-items:center;justify-content:center;border:0;background:transparent;padding:6px 8px;border-radius:7px;font-weight:800;font-size:11px;color:#64748b;text-decoration:none;cursor:pointer}
+.lang-switcher a.active{background:var(--navy,#0b1120);color:#fff}
+.lang-switcher a:focus-visible{outline:2px solid #1677d2;outline-offset:2px}
+.lang-switcher a:hover{text-decoration:none;color:#1677d2}
+.lang-switcher a.active:hover{color:#fff}

@@ -1,6 +1,8 @@
 const LANGS = ['hu', 'en', 'es'];
+const pathLanguage=(location.pathname.match(/^\/(en|hu)(?:\/|$)/)||[])[1]||'es';
 const requestedLanguage=new URLSearchParams(location.search).get('lang');
-let currentLang = LANGS.includes(requestedLanguage)?requestedLanguage:/(?:^|\/)index\.html$|\/$/.test(location.pathname) ? 'es' : (localStorage.getItem('mesterweb_lang') || 'es');
+if(pathLanguage==='es' && (requestedLanguage==='en'||requestedLanguage==='hu')){const p=new URLSearchParams(location.search);p.delete('lang');const target=(requestedLanguage==='es'?'/':'/'+requestedLanguage+'/')+(location.pathname==='/'||location.pathname==='/index.html'?'':location.pathname.replace(/^\//,''));location.replace(target+(p.toString()?'?'+p.toString():'')+location.hash);}
+let currentLang = pathLanguage;
 
 let languageRequest = 0;
 async function loadLanguage(lang) {
@@ -8,7 +10,7 @@ async function loadLanguage(lang) {
   if (!LANGS.includes(lang)) lang = 'es';
 
   try {
-    const response = await fetch(`lang/${lang}.json?v=20261025-seo`, { cache: 'no-store' });
+    const response = await fetch(`/lang/${lang}.json?v=20261210-localized`, { cache: 'no-cache' });
     if (!response.ok) throw new Error('Language file not found');
     const t = await response.json();
     if (requestId !== languageRequest) return;
@@ -35,7 +37,6 @@ async function loadLanguage(lang) {
       button.classList.toggle('active', button.dataset.lang === lang);
     });
 
-    localStorage.setItem('mesterweb_lang', lang);
     currentLang = lang;
     applyTemplateSelection();
   } catch (error) {
@@ -83,6 +84,7 @@ function sendFormWhatsApp(form) {
 
 
 const templateDetails = {
+  'reparacion_de_automoviles': { business:'auto', names:{hu:'Autószerelő / autójavítás',en:'Auto repair / mechanic',es:'Taller mecánico / reparación de automóviles'} },
   'climatizacion': { business:'climate', names:{hu:'Klímaszerelés',en:'Air conditioning',es:'Climatización'} },
   'masaje': { business:'massage', names:{hu:'Masszázs',en:'Massage',es:'Masaje'} },
   'piscinas': { business:'pool', names:{hu:'Medencék',en:'Swimming pools',es:'Piscinas'} },
@@ -126,7 +128,7 @@ function applyTemplateSelection() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  document.querySelectorAll('[data-lang]').forEach((button) => {
+  document.querySelectorAll('button[data-lang]').forEach((button) => {
     button.addEventListener('click', () => loadLanguage(button.dataset.lang));
   });
 

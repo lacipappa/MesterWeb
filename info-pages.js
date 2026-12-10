@@ -1,9 +1,14 @@
 const L=['hu','en','es'];
-let lang=new URLSearchParams(location.search).get('lang')||localStorage.getItem('mesterweb_lang')||'es';
+const pathLanguage=(location.pathname.match(/^\/(en|hu)(?:\/|$)/)||[])[1]||'es';
+const requestedLanguage=new URLSearchParams(location.search).get('lang');
+if(pathLanguage==='es' && (requestedLanguage==='en'||requestedLanguage==='hu')){const p=new URLSearchParams(location.search);p.delete('lang');const tail=(location.pathname==='/'||location.pathname==='/index.html'?'':location.pathname.replace(/^\//,''));const target='/'+requestedLanguage+'/'+tail;location.replace(target+(p.toString()?'?'+p.toString():'')+location.hash);}
+const lang=pathLanguage;
 
 const T={
 hu:{
 back:'← Főoldal',
+nav_programs:'Windows-programok',
+nav_crm:'Digitális rendszerek',
 contact:'Kapcsolat',
 sources:'Képforrások',
 meta_title:'Laszlo-MesterWeb – Modern weboldalak vállalkozásoknak',
@@ -41,6 +46,8 @@ quote_builder_button:"Árajánlatkészítő megnyitása →",
 
 en:{
 back:'← Home',
+nav_programs:'Windows software',
+nav_crm:'Digital systems',
 contact:'Contact',
 sources:'Image sources',
 meta_title:'Laszlo-MesterWeb – Modern websites for small businesses',
@@ -78,6 +85,8 @@ quote_builder_button:"Open Quote Builder →",
 
 es:{
 back:'← Inicio',
+nav_programs:'Programas para Windows',
+nav_crm:'Sistemas digitales',
 contact:'Contacto',
 sources:'Fuentes de imágenes',
 meta_title:'Laszlo-MesterWeb – Páginas web para pequeños negocios en España',
@@ -144,10 +153,10 @@ setMeta('twitter-title',tx.meta_title);
 setMeta('twitter-description',tx.meta_description);
 setMeta('og-locale',x==='es'?'es_ES':x==='en'?'en_GB':'hu_HU');
 }
-localStorage.setItem('mesterweb_lang',x)
+// URL path is the language source; no local language persistence.
 }
 
 document.addEventListener('DOMContentLoaded',()=>{
-document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+document.querySelectorAll('button[data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
 setLang(lang)
 });

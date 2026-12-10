@@ -149,7 +149,53 @@
       "eyebrow": "GYAKORI KÉRDÉSEK",
       "lead": "Ha más kérdésed van, az első konzultáción kötelezettség nélkül átbeszéljük."
     }
-  }
+  },
+  "digital-systems.html": {
+    "es": {
+        "title": "Programas y sistemas digitales para negocios | Laszlo-MesterWeb",
+        "description": "Descubre LaszloSaldo, LaszloApartman y Laszlo Nyelvtanuló: programas para Windows para organizar las finanzas del hogar, gestionar apartamentos y aprender español–húngaro.",
+        "heading": "Soluciones claras para empresas y particulares.",
+        "eyebrow": "SISTEMAS DIGITALES",
+        "lead": "Sistemas personalizables para organizar clientes, trabajos y documentos profesionales, o para mantener bajo control la información importante del hogar y la familia."
+    },
+    "en": {
+        "title": "Digital Tools and Business Software | Laszlo-MesterWeb",
+        "description": "Explore LaszloSaldo, LaszloApartman and Laszlo Nyelvtanuló: Windows software for household finances, apartment management and Spanish–Hungarian learning.",
+        "heading": "Clear solutions for businesses and individuals.",
+        "eyebrow": "DIGITAL SYSTEMS",
+        "lead": "Customisable systems for organising clients, jobs and business documents, or keeping important household and family information under control."
+    },
+    "hu": {
+        "title": "Digitális rendszerek és vállalkozói programok | Laszlo-MesterWeb",
+        "description": "Ismerd meg a LaszloSaldo, LaszloApartman és Laszlo Nyelvtanuló Windows-programokat: családi pénzügyek, apartmankezelés és spanyol–magyar nyelvtanulás egy helyen.",
+        "heading": "Átlátható megoldások vállalkozásoknak és magánszemélyeknek.",
+        "eyebrow": "DIGITÁLIS RENDSZEREK",
+        "lead": "Személyre szabható rendszerek ügyfelek, munkák és vállalkozói dokumentumok kezelésére, valamint az otthoni és családi információk rendezésére."
+    }
+},
+  "image-sources.html": {
+    "es": {
+        "title": "Créditos de imágenes | Laszlo-MesterWeb",
+        "description": "Fuentes y créditos de las fotografías utilizadas en las páginas de demostración de Laszlo-MesterWeb.",
+        "heading": "Créditos y fuentes de imágenes",
+        "eyebrow": "MESTERWEB",
+        "lead": "Lista pública de las fuentes de imágenes utilizadas en la web de demostración de Laszlo-MesterWeb."
+    },
+    "en": {
+        "title": "Image Credits | Laszlo-MesterWeb",
+        "description": "Sources and credits for photographs used across the Laszlo-MesterWeb demonstration website.",
+        "heading": "Image credits and sources",
+        "eyebrow": "MESTERWEB",
+        "lead": "Public list of image sources used across the Laszlo-MesterWeb demonstration website."
+    },
+    "hu": {
+        "title": "Képforrások és fotójóváírások | Laszlo-MesterWeb",
+        "description": "A Laszlo-MesterWeb bemutató weboldalán használt képek forrásai és fotójóváírásai.",
+        "heading": "Képforrások és fotójóváírások",
+        "eyebrow": "MESTERWEB",
+        "lead": "A Laszlo-MesterWeb bemutató weboldalán használt képek nyilvános forráslistája."
+    }
+}
 };
  const filename=location.pathname.split('/').pop()||'index.html';
  if(!pages[filename])return;
