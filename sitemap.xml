@@ -180,4 +180,92 @@
     <xhtml:link rel="alternate" hreflang="hu" href="https://lnkr.es/hu/free-tools/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://lnkr.es/free-tools/" />
   </url>
+
+  <url>
+    <loc>https://lnkr.es/qr-code-generator/</loc>
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://lnkr.es/qr-code-generator/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://lnkr.es/en/qr-code-generator/" />
+    <xhtml:link rel="alternate" hreflang="hu" href="https://lnkr.es/hu/qr-code-generator/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lnkr.es/qr-code-generator/" />
+  </url>
+  <url>
+    <loc>https://lnkr.es/en/qr-code-generator/</loc>
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://lnkr.es/qr-code-generator/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://lnkr.es/en/qr-code-generator/" />
+    <xhtml:link rel="alternate" hreflang="hu" href="https://lnkr.es/hu/qr-code-generator/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lnkr.es/qr-code-generator/" />
+  </url>
+  <url>
+    <loc>https://lnkr.es/hu/qr-code-generator/</loc>
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://lnkr.es/qr-code-generator/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://lnkr.es/en/qr-code-generator/" />
+    <xhtml:link rel="alternate" hreflang="hu" href="https://lnkr.es/hu/qr-code-generator/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lnkr.es/qr-code-generator/" />
+  </url>
+  <url>
+    <loc>https://lnkr.es/vat-calculator/</loc>
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://lnkr.es/vat-calculator/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://lnkr.es/en/vat-calculator/" />
+    <xhtml:link rel="alternate" hreflang="hu" href="https://lnkr.es/hu/vat-calculator/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lnkr.es/vat-calculator/" />
+  </url>
+  <url>
+    <loc>https://lnkr.es/en/vat-calculator/</loc>
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://lnkr.es/vat-calculator/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://lnkr.es/en/vat-calculator/" />
+    <xhtml:link rel="alternate" hreflang="hu" href="https://lnkr.es/hu/vat-calculator/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lnkr.es/vat-calculator/" />
+  </url>
+  <url>
+    <loc>https://lnkr.es/hu/vat-calculator/</loc>
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://lnkr.es/vat-calculator/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://lnkr.es/en/vat-calculator/" />
+    <xhtml:link rel="alternate" hreflang="hu" href="https://lnkr.es/hu/vat-calculator/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lnkr.es/vat-calculator/" />
+  </url>
+  <url>
+    <loc>https://lnkr.es/seo-meta-preview/</loc>
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://lnkr.es/seo-meta-preview/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://lnkr.es/en/seo-meta-preview/" />
+    <xhtml:link rel="alternate" hreflang="hu" href="https://lnkr.es/hu/seo-meta-preview/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lnkr.es/seo-meta-preview/" />
+  </url>
+  <url>
+    <loc>https://lnkr.es/en/seo-meta-preview/</loc>
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://lnkr.es/seo-meta-preview/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://lnkr.es/en/seo-meta-preview/" />
+    <xhtml:link rel="alternate" hreflang="hu" href="https://lnkr.es/hu/seo-meta-preview/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lnkr.es/seo-meta-preview/" />
+  </url>
+  <url>
+    <loc>https://lnkr.es/hu/seo-meta-preview/</loc>
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://lnkr.es/seo-meta-preview/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://lnkr.es/en/seo-meta-preview/" />
+    <xhtml:link rel="alternate" hreflang="hu" href="https://lnkr.es/hu/seo-meta-preview/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lnkr.es/seo-meta-preview/" />
+  </url>
+  <url>
+    <loc>https://lnkr.es/utm-link-builder/</loc>
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://lnkr.es/utm-link-builder/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://lnkr.es/en/utm-link-builder/" />
+    <xhtml:link rel="alternate" hreflang="hu" href="https://lnkr.es/hu/utm-link-builder/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lnkr.es/utm-link-builder/" />
+  </url>
+  <url>
+    <loc>https://lnkr.es/en/utm-link-builder/</loc>
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://lnkr.es/utm-link-builder/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://lnkr.es/en/utm-link-builder/" />
+    <xhtml:link rel="alternate" hreflang="hu" href="https://lnkr.es/hu/utm-link-builder/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lnkr.es/utm-link-builder/" />
+  </url>
+  <url>
+    <loc>https://lnkr.es/hu/utm-link-builder/</loc>
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://lnkr.es/utm-link-builder/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://lnkr.es/en/utm-link-builder/" />
+    <xhtml:link rel="alternate" hreflang="hu" href="https://lnkr.es/hu/utm-link-builder/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lnkr.es/utm-link-builder/" />
+  </url>
+  <url>
+    <loc>https://lnkr.es/online-quote-builder/</loc>
+  </url>
 </urlset>
