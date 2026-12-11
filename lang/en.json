@@ -271,7 +271,7 @@
   "hero_catalog_title": "Focused HERO pages are available too",
   "hero_catalog_text": "Explore the one-page, mobile-friendly HERO examples that present a service clearly and guide visitors towards contacting the business.",
   "hero_catalog_link": "Explore HERO examples →",
-  "nav_quote_builder": "Quote Builder",
+  "nav_quote_builder": "Free tools",
   "quote_builder_jump": "Want to try the free Quote Builder right away? Jump to it ↓",
   "quote_builder_eyebrow": "FREE ONLINE TOOL",
   "quote_builder_heading": "Create a professional quote for your business",
@@ -279,5 +279,6 @@
   "quote_builder_privacy": "Free, with no registration. MesterWeb does not store your quote data.",
   "quote_builder_button": "Open Quote Builder →",
   "nav_programs": "Windows software",
-  "nav_crm": "Digital systems"
+  "nav_crm": "Digital systems",
+  "nav_free_tools": "Free tools"
 }

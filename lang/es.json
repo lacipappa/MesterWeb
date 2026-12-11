@@ -271,7 +271,7 @@
   "hero_catalog_title": "También puede elegir una página HERO breve y enfocada",
   "hero_catalog_text": "Descubra los ejemplos HERO de una sola página, adaptados a móviles, que presentan el servicio con claridad y facilitan el contacto.",
   "hero_catalog_link": "Ver ejemplos HERO →",
-  "nav_quote_builder": "Presupuestos",
+  "nav_quote_builder": "Herramientas gratuitas",
   "quote_builder_jump": "¿Quiere probar ya el generador gratuito de presupuestos? Ir directamente ↓",
   "quote_builder_eyebrow": "HERRAMIENTA ONLINE GRATUITA",
   "quote_builder_heading": "Prepare un presupuesto profesional para su negocio",
@@ -279,5 +279,6 @@
   "quote_builder_privacy": "Gratis y sin registro. MesterWeb no almacena los datos de sus presupuestos.",
   "quote_builder_button": "Abrir generador de presupuestos →",
   "nav_programs": "Programas para Windows",
-  "nav_crm": "Sistemas digitales"
+  "nav_crm": "Sistemas digitales",
+  "nav_free_tools": "Herramientas gratuitas"
 }
