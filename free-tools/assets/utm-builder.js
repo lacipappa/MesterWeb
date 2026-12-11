@@ -126,7 +126,7 @@
     setStatus(t.openSuccess);
   }
   function loadExample() {
-    fields.destination.value = 'https://lnkr.es/free-tools/';
+    fields.destination.value = 'https://lnkr.es/' + (lang === 'es' ? '' : lang + '/') + 'free-tools/';
     fields.source.value = 'facebook';
     fields.medium.value = 'social';
     fields.campaign.value = 'free_tools_launch';

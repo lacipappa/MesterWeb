@@ -73,7 +73,7 @@
   $('qr-download-png').addEventListener('click',()=>{const canvas=preview.querySelector('canvas');if(!canvas)return;canvas.toBlob(blob=>{if(blob)download(blob,'mesterweb-qr-code.png');},'image/png');});
   $('qr-download-svg').addEventListener('click',()=>{if(!currentMatrix)return;const svg=makeSvg(Number($('qr-size').value));download(new Blob([svg],{type:'image/svg+xml;charset=utf-8'}),'mesterweb-qr-code.svg');});
   $('qr-clear').addEventListener('click',()=>{document.querySelectorAll('.qr-group input:not([type=checkbox]),.qr-group textarea').forEach(el=>{el.value='';});$('qr-wifi-security').value='WPA';$('qr-wifi-hidden').checked=false;type.value='url';$('qr-url').value='';currentMatrix=null;currentText='';preview.innerHTML='<p>'+window.MW_QR_TEXT.preview_empty+'</p>';$('qr-download-png').disabled=true;$('qr-download-svg').disabled=true;setStatus('');showGroup();});
-  window.MW_QR_TEXT=(window.MW_QR_TEXT||{})[window.MW_PAGE_LANG||'es']||{};
-  // Localized message table is embedded in the page for a static, no-fetch experience.
+  window.MW_QR_TEXT=window.MW_QR_TEXT||{};
+  // The page embeds the current language's message strings; no fetch or storage is used.
   showGroup();generate();
 })();

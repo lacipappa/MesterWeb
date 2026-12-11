@@ -148,3 +148,12 @@
 .utm-how{background:#f4f8fc;}
 @media(max-width:900px){.utm-workspace{grid-template-columns:1fr}.utm-result-panel{position:static;}}
 @media(max-width:650px){.utm-editor,.utm-result-panel{padding:18px}.utm-input-grid{grid-template-columns:1fr;gap:0}.utm-summary dl{grid-template-columns:1fr 1fr}.utm-result-actions{flex-direction:column}.utm-result-actions .ft-button{width:100%;}}
+
+/* Standalone tool pages and concise catalogue */
+.ft-back-link{margin:20px 0 0;text-align:center;font-size:12px;font-weight:800;}
+.ft-back-link a{color:#147bc0;text-decoration:none;}
+.ft-back-link a:hover{text-decoration:underline;}
+.ft-tool-return{padding:26px 0 46px;background:#fff;text-align:center;}
+.ft-catalog .ft-section-heading{align-items:flex-start;}
+.ft-catalog .ft-section-heading p:not(.ft-eyebrow){margin-top:5px;color:#66778a;}
+.ft-tool-card>div:last-child{min-width:0;}
