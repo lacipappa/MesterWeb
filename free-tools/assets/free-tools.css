@@ -64,3 +64,28 @@
 .ft-tool-coming .ft-tool-card-icon{background:#eef2f6;color:#8190a1;}
 @media(max-width:900px){.qr-workspace{grid-template-columns:1fr}.qr-preview-panel{position:static}.ft-hero{padding-top:46px}}
 @media(max-width:650px){.ft-hero{padding:40px 0 30px}.ft-section{padding:34px 0 42px}.ft-section-heading{align-items:flex-start}.qr-editor,.qr-preview-panel{padding:18px}.qr-options{grid-template-columns:1fr 1fr}.qr-options .qr-field:last-child{grid-column:1/-1}.ft-steps,.ft-tool-grid{grid-template-columns:1fr}.ft-tool-card{padding:18px}.ft-privacy{padding:13px}.qr-preview{min-height:255px}.qr-downloads{grid-template-columns:1fr 1fr}}
+
+
+/* VAT / price calculator */
+.vat-section{background:#f9fbfd;border-top:1px solid #e8eef3;border-bottom:1px solid #e8eef3;}
+.vat-workspace{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(320px,.95fr);gap:22px;align-items:start;}
+.vat-editor,.vat-result-panel{min-width:0;padding:24px;border:1px solid #e1e9f0;border-radius:17px;background:#fff;box-shadow:0 12px 32px rgba(15,35,55,.055);}
+.vat-editor .qr-field small{color:#8794a2;font-size:10px;font-weight:500;line-height:1.45;}
+.vat-input-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;}
+.vat-presets{margin:2px 0 15px;}
+.vat-presets>span{display:block;margin-bottom:9px;color:#52667b;font-size:12px;font-weight:800;}
+.vat-rate-buttons{display:flex;flex-wrap:wrap;gap:7px;}
+.vat-rate-chip{min-width:43px;padding:7px 10px;border:1px solid #dce5ec;border-radius:8px;background:#f8fafc;color:#486075;font:inherit;font-size:11px;font-weight:800;cursor:pointer;}
+.vat-rate-chip:hover,.vat-rate-chip:focus-visible{border-color:#1685ca;background:#eaf5fc;color:#126eaa;outline:none;}
+.vat-presets small{display:block;margin-top:8px;color:#8492a1;font-size:10px;line-height:1.5;}
+.vat-result-panel{position:sticky;top:18px;}
+.vat-result-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.vat-result-grid article{min-width:0;display:flex;flex-direction:column;gap:7px;padding:16px;border:1px solid #e3ebf1;border-radius:11px;background:#fbfcfd;}
+.vat-result-grid article span{color:#6b7b8d;font-size:11px;font-weight:750;}
+.vat-result-grid article strong{overflow-wrap:anywhere;color:#1c344b;font-size:clamp(16px,2vw,21px);line-height:1.25;font-variant-numeric:tabular-nums;}
+.vat-result-grid .vat-result-total{grid-column:1/-1;background:#eef8fc;border-color:#cfe8f3;}
+.vat-result-grid .vat-result-total strong{color:#0e729e;font-size:clamp(22px,3vw,30px);}
+.vat-copy{width:100%;margin-top:13px;}
+.vat-disclaimer{margin:15px 0 0;padding:13px 15px;border-left:3px solid #e0b45c;background:#fff9ed;color:#756344;font-size:11px;line-height:1.6;}
+@media(max-width:900px){.vat-workspace{grid-template-columns:1fr}.vat-result-panel{position:static;}}
+@media(max-width:650px){.vat-editor,.vat-result-panel{padding:18px}.vat-input-row{gap:10px}.vat-result-grid article{padding:13px}.vat-rate-buttons{gap:6px}.vat-rate-chip{min-width:40px;padding:7px 8px;}}
