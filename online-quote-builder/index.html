@@ -277,7 +277,7 @@
   document.querySelectorAll('.lang-button').forEach(button=>button.addEventListener('click',()=>setLanguage(button.dataset.lang)));
   $('addItem').addEventListener('click',()=>createItemRow());$('fillDemo').addEventListener('click',loadExample);$('clearForm').addEventListener('click',clearForm);$('printQuote').addEventListener('click',printQuote);
   $('quoteForm').addEventListener('input',updatePreview);$('quoteForm').addEventListener('change',updatePreview);
-  $('quoteDate').value=localDate();$('validUntil').value=localDate(14);$('quoteNumber').value='MW-001';createItemRow();setLanguage('es');
+  $('quoteDate').value=localDate();$('validUntil').value=localDate(14);$('quoteNumber').value='MW-001';createItemRow();const requestedLang=new URLSearchParams(window.location.search).get('lang');setLanguage(['es','en','hu'].includes(requestedLang)?requestedLang:'es');
 })();
 
   </script>
