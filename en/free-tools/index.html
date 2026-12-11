@@ -3,17 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Free online tools: create QR codes, calculate prices with VAT and preview SEO titles and descriptions. No registration; processing stays in your browser.">
+  <meta name="description" content="Free online tools: create QR codes, calculate prices with VAT, build UTM campaign links and preview SEO titles and descriptions. No registration; processing stays in your browser.">
   <meta name="theme-color" content="#0b1120">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Laszlo-MesterWeb">
   <meta property="og:url" content="https://lnkr.es/en/free-tools/">
-  <meta property="og:title" content="Free Online Tools | Laszlo-MesterWeb">
-  <meta property="og:description" content="Free online tools: create QR codes, calculate prices with VAT and preview SEO titles and descriptions. No registration; processing stays in your browser.">
+  <meta property="og:title" content="Free Online Tools | QR, VAT, UTM &amp; SEO | Laszlo-MesterWeb">
+  <meta property="og:description" content="Free online tools: create QR codes, calculate prices with VAT, build UTM campaign links and preview SEO titles and descriptions. No registration; processing stays in your browser.">
   <meta property="og:locale" content="en_GB">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Free Online Tools | Laszlo-MesterWeb">
-  <meta name="twitter:description" content="Free online tools: create QR codes, calculate prices with VAT and preview SEO titles and descriptions. No registration; processing stays in your browser.">
+  <meta name="twitter:title" content="Free Online Tools | QR, VAT, UTM &amp; SEO | Laszlo-MesterWeb">
+  <meta name="twitter:description" content="Free online tools: create QR codes, calculate prices with VAT, build UTM campaign links and preview SEO titles and descriptions. No registration; processing stays in your browser.">
   <link rel="canonical" href="https://lnkr.es/en/free-tools/">
   <link rel="alternate" hreflang="es-ES" href="https://lnkr.es/free-tools/">
   <link rel="alternate" hreflang="en" href="https://lnkr.es/en/free-tools/">
@@ -21,10 +21,10 @@
   <link rel="alternate" hreflang="x-default" href="https://lnkr.es/free-tools/">
   <link rel="stylesheet" href="/style.css?v=20261211-free-tools">
   <link rel="stylesheet" href="/site-common.css?v=20261018-nyelv">
-  <link rel="stylesheet" href="/free-tools/assets/free-tools.css?v=20261211-2">
+  <link rel="stylesheet" href="/free-tools/assets/free-tools.css?v=20261211-3">
   <script defer src="/site-common.js?v=20261025-seo"></script>
-  <title>Free Online Tools | QR, VAT &amp; SEO Meta Preview | Laszlo-MesterWeb</title>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Free Online Tools | QR, VAT & SEO Meta Preview | Laszlo-MesterWeb","url":"https://lnkr.es/en/free-tools/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Laszlo-MesterWeb","url":"https://lnkr.es/"}}</script>
+  <title>Free Online Tools | QR, VAT, UTM &amp; SEO | Laszlo-MesterWeb</title>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Free Online Tools | QR, VAT, UTM &amp; SEO | Laszlo-MesterWeb","url":"https://lnkr.es/en/free-tools/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Laszlo-MesterWeb","url":"https://lnkr.es/"}}</script>
 <script>window.MW_PAGE_LANG="en";</script>
 </head>
 <body class="free-tools-page">
@@ -37,7 +37,7 @@
   <main id="top">
     <section class="ft-hero"><div class="container ft-narrow">
       <p class="ft-eyebrow">FREE DIGITAL RESOURCES</p><h1>Free tools for everyday tasks</h1><p class="ft-lead">Small, practical digital tools that are easy to use. No registration, with processing kept in your browser.</p>
-      <div class="ft-privacy"><span class="ft-privacy-icon" aria-hidden="true">✓</span><div><strong>Privacy first</strong><p>The information you enter — including QR content, amounts and SEO text — is processed on your device. It is not sent to MesterWeb or stored on a server.</p></div></div>
+      <div class="ft-privacy"><span class="ft-privacy-icon" aria-hidden="true">✓</span><div><strong>Privacy first</strong><p>The details you enter — including QR content, amounts, SEO text and campaign parameters — are processed on your device. They are not sent to MesterWeb or stored on a server.</p></div></div>
     </div></section>
     <section class="ft-section" id="qr-generator"><div class="container">
       <div class="ft-section-heading"><div><p class="ft-eyebrow">QR GENERATOR</p><h2>Create your QR code</h2><p>Generate a QR code for a website, plain text, WhatsApp, a phone number, email or a Wi-Fi network.</p></div><span class="ft-tool-icon" aria-hidden="true">▦</span></div>
@@ -113,10 +113,52 @@
       </div>
     </section>
     
+
+    <section class="ft-section utm-section" id="utm-link-builder"><div class="container">
+      <div class="ft-section-heading"><div><p class="ft-eyebrow">UTM CAMPAIGN LINK BUILDER</p><h2>Build links to measure your campaigns</h2><p>Add UTM parameters to a URL to identify the source, medium and campaign behind visits. Your campaign link is built in your browser.</p></div><span class="ft-tool-icon" aria-hidden="true">↗</span></div>
+      <div class="utm-workspace">
+        <section class="utm-editor" aria-label="Build links to measure your campaigns">
+          <div class="qr-field"><label for="utm-destination">Destination URL</label><input id="utm-destination" type="url" inputmode="url" autocomplete="url" placeholder="https://example.com/landing"><small>Enter the page you want people to visit.</small></div>
+          <div class="utm-input-grid">
+            <div class="qr-field"><label for="utm-source">Campaign source (utm_source)</label><input id="utm-source" type="text" list="utm-source-options" autocomplete="off" placeholder="google, facebook, newsletter" required></div>
+            <div class="qr-field"><label for="utm-medium">Campaign medium (utm_medium)</label><input id="utm-medium" type="text" list="utm-medium-options" autocomplete="off" placeholder="cpc, email, social, referral" required></div>
+          </div>
+          <datalist id="utm-source-options"><option value="google"><option value="facebook"><option value="instagram"><option value="newsletter"><option value="linkedin"><option value="youtube"></datalist>
+          <datalist id="utm-medium-options"><option value="cpc"><option value="email"><option value="social"><option value="organic-social"><option value="referral"><option value="display"><option value="affiliate"></datalist>
+          <div class="qr-field"><label for="utm-campaign">Campaign name (utm_campaign)</label><input id="utm-campaign" type="text" autocomplete="off" placeholder="summer_sale_2026" required></div>
+          <div class="utm-input-grid">
+            <div class="qr-field"><label for="utm-term">Campaign term (utm_term) · optional</label><input id="utm-term" type="text" autocomplete="off" placeholder="keyword"></div>
+            <div class="qr-field"><label for="utm-content">Campaign content (utm_content) · optional</label><input id="utm-content" type="text" autocomplete="off" placeholder="header_button, ad_variant_a"></div>
+          </div>
+          <p class="utm-note">Source, medium and campaign are required for a basic UTM link. Term and content are optional.</p>
+          <details class="utm-tips"><summary>Campaign naming tips</summary><p>Use consistent, recognisable names. Keep the same format across campaigns (for example, lowercase words joined with underscores). Analytics tools treat values with different capitalisation as different values.</p></details>
+          <p class="utm-note">If the destination URL already contains UTM fields managed here (source, medium, campaign, term or content), they will be replaced with the new values. Other query parameters and the page fragment (#) will be preserved.</p>
+          <div class="qr-actions"><button class="ft-button ft-button-primary" type="button" id="utm-generate">Build UTM link</button><button class="ft-button ft-button-outline" type="button" id="utm-example">Load example</button><button class="ft-button ft-button-quiet" type="button" id="utm-reset">Clear fields</button></div>
+          <p class="qr-status" id="utm-status" role="status" aria-live="polite"></p>
+        </section>
+        <section class="utm-result-panel" aria-label="Campaign summary">
+          <div class="qr-preview-heading"><h3>Generated campaign link</h3><span class="qr-live"><i></i> LOCAL</span></div>
+          <textarea id="utm-output" rows="4" readonly placeholder="Complete the required fields and build the link." aria-label="Generated campaign link"></textarea>
+          <div class="utm-result-actions"><button class="ft-button ft-button-primary" id="utm-copy" type="button" disabled>Copy link</button><button class="ft-button ft-button-outline" id="utm-open" type="button" disabled>Open link</button></div>
+          <div class="utm-summary"><h4>Campaign summary</h4><dl>
+            <div><dt>Source</dt><dd id="utm-summary-source">—</dd></div>
+            <div><dt>Medium</dt><dd id="utm-summary-medium">—</dd></div>
+            <div><dt>Campaign</dt><dd id="utm-summary-campaign">—</dd></div>
+            <div><dt>Term</dt><dd id="utm-summary-term">—</dd></div>
+            <div><dt>Content</dt><dd id="utm-summary-content">—</dd></div>
+          </dl></div>
+          <p class="utm-privacy-note">The link is built locally and your details are not sent to MesterWeb. When you share or open it, UTM parameters become part of the URL and are sent to the destination website. Do not include names, email addresses, phone numbers or other personal or sensitive data. To measure visits, the destination website must have an analytics tool configured.</p>
+        </section>
+      </div>
+    </div></section>
+    <section class="ft-how utm-how"><div class="container"><h2>How does it work?</h2><div class="ft-steps"><article><span>01</span><p>Enter the destination URL of your page.</p></article><article><span>02</span><p>Add the source, medium and campaign name.</p></article><article><span>03</span><p>Build and copy the link. Use it in ads, posts or emails.</p></article></div></div></section>
+
     <section class="ft-section ft-other"><div class="container"><div class="ft-section-heading"><div><p class="ft-eyebrow">MESTERWEB</p><h2>More free tools</h2></div></div><div class="ft-tool-grid">
       <article class="ft-tool-card"><div class="ft-tool-card-icon" aria-hidden="true">▤</div><div><span class="ft-card-label">BUSINESS</span><h3>Online Quote Builder</h3><p>Create professional PDF quotations using your business and customer details.</p><a class="ft-text-link" href="/online-quote-builder/">Open Quote Builder →</a></div></article>
       <article class="ft-tool-card"><div class="ft-tool-card-icon" aria-hidden="true">％</div><div><span class="ft-card-label">BUSINESSES & INDIVIDUALS</span><h3>VAT & Price Calculator</h3><p>Add or extract VAT from any amount with custom rates and multiple currencies.</p><a class="ft-text-link" href="#vat-calculator">Open VAT calculator →</a></div></article>
       <article class="ft-tool-card"><div class="ft-tool-card-icon" aria-hidden="true">⌕</div><div><span class="ft-card-label">WEB & MARKETING</span><h3>SEO Meta Preview</h3><p>Preview a page title and meta description in search results, then copy the HTML tags.</p><a class="ft-text-link" href="#seo-meta-preview">Open SEO Meta Preview →</a></div></article>
+      
+      <article class="ft-tool-card"><div class="ft-tool-card-icon" aria-hidden="true">↗</div><div><span class="ft-card-label">WEB & MARKETING</span><h3>UTM Link Builder</h3><p>Create campaign links with UTM parameters to identify where your visits come from.</p><a class="ft-text-link" href="#utm-link-builder">Open UTM Link Builder →</a></div></article>
       <article class="ft-tool-card ft-tool-coming"><div class="ft-tool-card-icon" aria-hidden="true">＋</div><div><span class="ft-card-label">COMING SOON</span><h3>More tools</h3><p>We are preparing more free tools. Check back soon to discover them.</p></div></article>
     </div></div></section>
   </main>
@@ -126,5 +168,6 @@
   <script src="/free-tools/assets/free-tools.js?v=20261211-1"></script>
   <script src="/free-tools/assets/vat-calculator.js?v=20261211-1"></script>
   <script src="/free-tools/assets/seo-meta-preview.js?v=20261211-2"></script>
+  <script src="/free-tools/assets/utm-builder.js?v=20261211-1"></script>
 </body>
 </html>
