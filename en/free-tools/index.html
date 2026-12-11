@@ -3,17 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Free digital tools for businesses and everyday use. Generate QR codes and create quotations directly in your browser, with no registration.">
+  <meta name="description" content="Free online tools: create QR codes, calculate prices with custom VAT rates and prepare quotations. No registration; calculations run in your browser.">
   <meta name="theme-color" content="#0b1120">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Laszlo-MesterWeb">
   <meta property="og:url" content="https://lnkr.es/en/free-tools/">
   <meta property="og:title" content="Free Online Tools | Laszlo-MesterWeb">
-  <meta property="og:description" content="Free digital tools for businesses and everyday use. Generate QR codes and create quotations directly in your browser, with no registration.">
+  <meta property="og:description" content="Free online tools: create QR codes, calculate prices with custom VAT rates and prepare quotations. No registration; calculations run in your browser.">
   <meta property="og:locale" content="en_GB">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Free Online Tools | Laszlo-MesterWeb">
-  <meta name="twitter:description" content="Free digital tools for businesses and everyday use. Generate QR codes and create quotations directly in your browser, with no registration.">
+  <meta name="twitter:description" content="Free online tools: create QR codes, calculate prices with custom VAT rates and prepare quotations. No registration; calculations run in your browser.">
   <link rel="canonical" href="https://lnkr.es/en/free-tools/">
   <link rel="alternate" hreflang="es-ES" href="https://lnkr.es/free-tools/">
   <link rel="alternate" hreflang="en" href="https://lnkr.es/en/free-tools/">
@@ -21,7 +21,7 @@
   <link rel="alternate" hreflang="x-default" href="https://lnkr.es/free-tools/">
   <link rel="stylesheet" href="/style.css?v=20261211-free-tools">
   <link rel="stylesheet" href="/site-common.css?v=20261018-nyelv">
-  <link rel="stylesheet" href="/free-tools/assets/free-tools.css?v=20261211-1">
+  <link rel="stylesheet" href="/free-tools/assets/free-tools.css?v=20261211-2">
   <script defer src="/site-common.js?v=20261025-seo"></script>
   <title>Free Online Tools | Laszlo-MesterWeb</title>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Free Online Tools | Laszlo-MesterWeb","url":"https://lnkr.es/en/free-tools/","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Laszlo-MesterWeb","url":"https://lnkr.es/"}}</script>
@@ -37,7 +37,7 @@
   <main id="top">
     <section class="ft-hero"><div class="container ft-narrow">
       <p class="ft-eyebrow">FREE DIGITAL RESOURCES</p><h1>Free tools for everyday tasks</h1><p class="ft-lead">Small, practical digital tools that are easy to use. No registration, with processing kept in your browser.</p>
-      <div class="ft-privacy"><span class="ft-privacy-icon" aria-hidden="true">✓</span><div><strong>Privacy first</strong><p>The information you enter is processed on your device. This tool does not send your QR content to MesterWeb or store it on a server.</p></div></div>
+      <div class="ft-privacy"><span class="ft-privacy-icon" aria-hidden="true">✓</span><div><strong>Privacy first</strong><p>The information you enter — including QR content and calculation amounts — is processed on your device. It is not sent to MesterWeb or stored on a server.</p></div></div>
     </div></section>
     <section class="ft-section" id="qr-generator"><div class="container">
       <div class="ft-section-heading"><div><p class="ft-eyebrow">QR GENERATOR</p><h2>Create your QR code</h2><p>Generate a QR code for a website, plain text, WhatsApp, a phone number, email or a Wi-Fi network.</p></div><span class="ft-tool-icon" aria-hidden="true">▦</span></div>
@@ -58,8 +58,38 @@
       </div>
     </div></section>
     <section class="ft-how"><div class="container"><h2>How does it work?</h2><div class="ft-steps"><article><span>01</span><p>Choose the type of information you want to share.</p></article><article><span>02</span><p>Enter the details and select “Generate QR code”.</p></article><article><span>03</span><p>Download the PNG or SVG image and use it in your materials.</p></article></div></div></section>
+    <section class="ft-section vat-section" id="vat-calculator">
+      <div class="container">
+        <div class="ft-section-heading"><div><p class="ft-eyebrow">VAT & PRICE CALCULATOR</p><h2>Calculate prices with VAT</h2><p>Add VAT to a net price or extract the VAT included in a final price. Choose a currency and enter the rate that applies to your transaction.</p></div><span class="ft-tool-icon" aria-hidden="true">％</span></div>
+        <div class="vat-workspace">
+          <section class="vat-editor" aria-label="VAT calculator">
+            <div class="qr-field"><label for="vat-mode">What would you like to calculate?</label><select id="vat-mode"><option value="add">Add VAT to a net price</option><option value="extract">Break down VAT from a gross price</option></select></div>
+            <div class="qr-field"><label id="vat-amount-label" for="vat-amount">Net amount</label><input id="vat-amount" type="text" inputmode="decimal" autocomplete="off" value="100" placeholder="1000.00"><small id="vat-amount-hint">Enter the price before VAT.</small></div>
+            <div class="vat-input-row">
+              <div class="qr-field"><label for="vat-rate">VAT rate (%)</label><input id="vat-rate" type="text" inputmode="decimal" autocomplete="off" value="20" placeholder="21"></div>
+              <div class="qr-field"><label for="vat-currency">Currency</label><select id="vat-currency"><option value="EUR">EUR (€)</option><option value="HUF">HUF (Ft)</option><option value="USD">USD ($)</option><option value="GBP">GBP (£)</option><option value="CHF">CHF (Fr.)</option><option value="PLN">PLN (zł)</option><option value="CZK">CZK (Kč)</option><option value="RON">RON (lei)</option></select></div>
+            </div>
+            <div class="vat-presets"><span>Example rates</span><div class="vat-rate-buttons"><button type="button" class="vat-rate-chip" data-rate="0" aria-label="0%">0%</button><button type="button" class="vat-rate-chip" data-rate="4" aria-label="4%">4%</button><button type="button" class="vat-rate-chip" data-rate="5" aria-label="5%">5%</button><button type="button" class="vat-rate-chip" data-rate="10" aria-label="10%">10%</button><button type="button" class="vat-rate-chip" data-rate="18" aria-label="18%">18%</button><button type="button" class="vat-rate-chip" data-rate="19" aria-label="19%">19%</button><button type="button" class="vat-rate-chip" data-rate="20" aria-label="20%">20%</button><button type="button" class="vat-rate-chip" data-rate="21" aria-label="21%">21%</button><button type="button" class="vat-rate-chip" data-rate="25" aria-label="25%">25%</button><button type="button" class="vat-rate-chip" data-rate="27" aria-label="27%">27%</button></div><small>Enter any rate from 0 to 100%, including decimal rates such as 5.5% or 27%. The buttons are only quick selections.</small></div>
+            <div class="qr-actions"><button class="ft-button ft-button-primary" type="button" id="vat-calculate">Calculate</button><button class="ft-button ft-button-quiet" type="button" id="vat-reset">Reset</button></div>
+            <p class="qr-status" id="vat-status" role="status" aria-live="polite"></p>
+          </section>
+          <section class="vat-result-panel" aria-live="polite" aria-label="Calculation result">
+            <div class="qr-preview-heading"><h3>Result</h3><span class="qr-live"><i></i> LOCAL CALCULATION</span></div>
+            <div class="vat-result-grid">
+              <article><span>Net price</span><strong id="vat-result-net">—</strong></article>
+              <article><span>VAT rate</span><strong id="vat-result-rate">—</strong></article>
+              <article><span>VAT amount</span><strong id="vat-result-tax">—</strong></article>
+              <article class="vat-result-total"><span>Gross total</span><strong id="vat-result-gross">—</strong></article>
+            </div>
+            <button class="ft-button ft-button-outline vat-copy" id="vat-copy" type="button" disabled>Copy result</button>
+          </section>
+        </div>
+        <p class="vat-disclaimer">This calculator performs arithmetic only. Applicable rates depend on the country, product or service, and transaction circumstances. Check the correct rate with your tax authority or adviser. It does not convert currencies.</p>
+      </div>
+    </section>
     <section class="ft-section ft-other"><div class="container"><div class="ft-section-heading"><div><p class="ft-eyebrow">MESTERWEB</p><h2>More free tools</h2></div></div><div class="ft-tool-grid">
       <article class="ft-tool-card"><div class="ft-tool-card-icon" aria-hidden="true">▤</div><div><span class="ft-card-label">BUSINESS</span><h3>Online Quote Builder</h3><p>Create professional PDF quotations using your business and customer details.</p><a class="ft-text-link" href="/online-quote-builder/">Open Quote Builder →</a></div></article>
+      <article class="ft-tool-card"><div class="ft-tool-card-icon" aria-hidden="true">％</div><div><span class="ft-card-label">BUSINESSES & INDIVIDUALS</span><h3>VAT & Price Calculator</h3><p>Add or extract VAT from any amount with custom rates and multiple currencies.</p><a class="ft-text-link" href="#vat-calculator">Open VAT calculator →</a></div></article>
       <article class="ft-tool-card ft-tool-coming"><div class="ft-tool-card-icon" aria-hidden="true">＋</div><div><span class="ft-card-label">COMING SOON</span><h3>More tools</h3><p>We are preparing more free tools. Check back soon to discover them.</p></div></article>
     </div></div></section>
   </main>
@@ -67,5 +97,6 @@
   <script>window.MW_QR_TEXT={"err_empty": "Enter the content you want to turn into a QR code.", "err_url": "Enter a valid website address.", "err_length": "The content is too long for a QR code. Shorten it and try again.", "err_generic": "The QR code could not be generated. Check the details and try again.", "success": "QR code generated on this device.", "preview_empty": "Enter some content and generate your QR code."};</script>
   <script src="/free-tools/assets/qr-engine.js?v=20261211-1"></script>
   <script src="/free-tools/assets/free-tools.js?v=20261211-1"></script>
+  <script src="/free-tools/assets/vat-calculator.js?v=20261211-1"></script>
 </body>
 </html>
