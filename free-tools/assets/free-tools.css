@@ -204,3 +204,23 @@
 @media(max-width:900px){.image-workspace{grid-template-columns:1fr}.image-preview-panel{position:static;}}
 @media(max-width:650px){.image-editor,.image-preview-panel{padding:17px}.image-control-grid{grid-template-columns:1fr;gap:0}.image-preview-grid{grid-template-columns:1fr}.image-preview-frame{min-height:125px}.image-preview-frame img{max-height:190px}.image-guide-grid{grid-template-columns:1fr}.image-actions{flex-direction:column}.image-actions .ft-button{width:100%;}}
 
+
+
+/* Discount & Profit Margin Calculator */
+.dm-mode-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px;padding:5px;border:1px solid #e2eaf0;border-radius:12px;background:#f7fafc;}
+.dm-mode-button{flex:1;min-width:130px;padding:11px 14px;border:1px solid transparent;border-radius:9px;background:transparent;color:#52667b;font:inherit;font-size:12px;font-weight:850;cursor:pointer;transition:background .15s,color .15s,border-color .15s;}
+.dm-mode-button:hover,.dm-mode-button:focus-visible{border-color:#cfe2ef;color:#116fa8;outline:none;}
+.dm-mode-button.is-active{border-color:#cde4f2;background:#fff;color:#0f75b4;box-shadow:0 3px 10px rgba(18,70,100,.07);}
+.dm-panel-title{margin:0 0 6px;color:#1c344b;font-size:19px;}
+.dm-panel-intro{margin:0 0 18px;color:#6b7b8d;font-size:12px;line-height:1.6;}
+.dm-currency-field{padding:12px 13px;border:1px solid #e4edf3;border-radius:10px;background:#f9fbfd;}
+.dm-field-note{margin:10px 0 0;padding:10px 12px;border-left:3px solid #b9d8ec;background:#f4f9fd;color:#687b8f;font-size:10px;line-height:1.55;}
+.dm-actions{margin-top:16px;}
+.dm-status{min-height:20px;margin:12px 0 0;color:#24795e;font-size:11px;line-height:1.5;}
+.dm-status.is-error{color:#bd4a42;}
+.dm-guide{padding:38px 0;background:#f4f8fc;border-top:1px solid #e5edf3;}
+.dm-guide h2{margin:0 0 12px;color:#172033;font-size:clamp(22px,3vw,29px);}
+.dm-guide p{max-width:900px;margin:0;color:#64758a;font-size:13px;line-height:1.8;}
+.dm-result-grid article strong{font-variant-numeric:tabular-nums;}
+@media(max-width:650px){.dm-editor,.dm-result-panel{padding:18px}.dm-mode-tabs{gap:5px}.dm-mode-button{min-width:0;padding:10px 8px;font-size:11px}.dm-panel-title{font-size:17px}}
+ .dm-result-grid[hidden],.dm-panel[hidden],#dm-analyze-fields[hidden],#dm-target-fields[hidden]{display:none!important;}
