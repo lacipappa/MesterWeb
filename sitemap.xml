@@ -340,4 +340,26 @@
     <html:link rel="alternate" hreflang="hu" href="https://lnkr.es/hu/discount-margin-calculator/" />
     <html:link rel="alternate" hreflang="x-default" href="https://lnkr.es/discount-margin-calculator/" />
   </ns0:url>
+
+  <ns0:url>
+    <ns0:loc>https://lnkr.es/password-generator/</ns0:loc>
+    <html:link rel="alternate" hreflang="es-ES" href="https://lnkr.es/password-generator/" />
+    <html:link rel="alternate" hreflang="en" href="https://lnkr.es/en/password-generator/" />
+    <html:link rel="alternate" hreflang="hu" href="https://lnkr.es/hu/password-generator/" />
+    <html:link rel="alternate" hreflang="x-default" href="https://lnkr.es/password-generator/" />
+  </ns0:url>
+  <ns0:url>
+    <ns0:loc>https://lnkr.es/en/password-generator/</ns0:loc>
+    <html:link rel="alternate" hreflang="es-ES" href="https://lnkr.es/password-generator/" />
+    <html:link rel="alternate" hreflang="en" href="https://lnkr.es/en/password-generator/" />
+    <html:link rel="alternate" hreflang="hu" href="https://lnkr.es/hu/password-generator/" />
+    <html:link rel="alternate" hreflang="x-default" href="https://lnkr.es/password-generator/" />
+  </ns0:url>
+  <ns0:url>
+    <ns0:loc>https://lnkr.es/hu/password-generator/</ns0:loc>
+    <html:link rel="alternate" hreflang="es-ES" href="https://lnkr.es/password-generator/" />
+    <html:link rel="alternate" hreflang="en" href="https://lnkr.es/en/password-generator/" />
+    <html:link rel="alternate" hreflang="hu" href="https://lnkr.es/hu/password-generator/" />
+    <html:link rel="alternate" hreflang="x-default" href="https://lnkr.es/password-generator/" />
+  </ns0:url>
 </ns0:urlset>
