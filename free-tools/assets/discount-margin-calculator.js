@@ -156,11 +156,19 @@
 
   tabs.forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.dmTab)));
   marginMode.addEventListener('change',setMarginMode);
-  const calcInputs=[...document.querySelectorAll('#dm-discount-panel input,#dm-margin-panel input')];
-  calcInputs.forEach(el=>{
-    el.addEventListener('input',recalc);
-    el.addEventListener('change',recalc);
-  });
+  // Delegate input events from the document so calculation keeps working even
+  // if another page script or browser autofill replaces/recreates form fields.
+  const calcInputSelector = '#dm-discount-panel input, #dm-margin-panel input';
+  function isCalculatorInput(target) {
+    return target instanceof Element && target.matches(calcInputSelector);
+  }
+  document.addEventListener('input', (event) => {
+    if (isCalculatorInput(event.target)) recalc();
+  }, true);
+  document.addEventListener('change', (event) => {
+    if (isCalculatorInput(event.target)) recalc();
+  }, true);
+  // Currency is a stable control; refresh the formatted results when it changes.
   currency.addEventListener('change',recalc);
   document.querySelectorAll('[data-dm-discount]').forEach(btn=>btn.addEventListener('click',()=>{
     const rate=btn.getAttribute('data-dm-discount');
