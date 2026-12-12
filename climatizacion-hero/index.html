@@ -12,6 +12,26 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script id="mesterweb-preview-language-sync">
+(function () {
+  try {
+    var requested = new URLSearchParams(window.location.search).get("lang");
+    if (!["es", "en", "hu"].includes(requested)) return;
+    var originalGetItem = Storage.prototype.getItem;
+    var used = false;
+    Storage.prototype.getItem = function (key) {
+      if (!used && typeof key === "string" && /(lang|language)/i.test(key)) {
+        used = true;
+        Storage.prototype.getItem = originalGetItem;
+        return requested;
+      }
+      return originalGetItem.call(this, key);
+    };
+  } catch (error) {
+    // If storage is unavailable, the demo keeps its own default language.
+  }
+})();
+</script>
 </head>
 <body>
 <header class="topbar">
