@@ -12,6 +12,26 @@
   <link rel="preconnect" href="https://images.unsplash.com">
   <link rel="stylesheet" href="style.css">
   <script defer src="script.js"></script>
+<script id="mesterweb-preview-language-sync">
+(function () {
+  try {
+    var requested = new URLSearchParams(window.location.search).get("lang");
+    if (!["es", "en", "hu"].includes(requested)) return;
+    var originalGetItem = Storage.prototype.getItem;
+    var used = false;
+    Storage.prototype.getItem = function (key) {
+      if (!used && typeof key === "string" && /(lang|language)/i.test(key)) {
+        used = true;
+        Storage.prototype.getItem = originalGetItem;
+        return requested;
+      }
+      return originalGetItem.call(this, key);
+    };
+  } catch (error) {
+    // If storage is unavailable, the demo keeps its own default language.
+  }
+})();
+</script>
 </head>
 <body>
   <div class="topline"><span>CLEARVIEW / WINDOW CARE</span><span class="topline-right">BRIGHTER SPACES. BETTER VIEWS.</span></div>
