@@ -202,9 +202,10 @@
       ta.remove();
     }
   });
-  // Start with the discount view active. Empty fields show a neutral prompt, not a validation error.
-  setTab('discount');
+  // Start with real example values already present in the HTML.
+  // This avoids confusing a placeholder (which is not a value) with an entered price.
+  // Calculate immediately on every language-specific page load; no example-button click is needed.
   marginMode.value='analyze';
   analyzeFields.hidden=false; targetFields.hidden=true;
-  clearDiscount(); clearMargin(); lastSummary=''; copyButton.disabled=true; ok(t.initial);
+  setTab('discount');
 })();
