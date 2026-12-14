@@ -1,6 +1,38 @@
 <!doctype html>
-<html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><meta name="description" content="Modern kamerarendszerek, riasztók, beléptetés és vagyonvédelem otthonoknak és vállalkozásoknak."><meta name="theme-color" content="#101b2b"><title>SECURIX | Security</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="../site-common.css"><script defer src="../site-common.js"></script></head><body>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><meta name="description" content="Modern kamerarendszerek, riasztók, beléptetés és vagyonvédelem otthonoknak és vállalkozásoknak."><meta name="theme-color" content="#101b2b"><title>SECURIX | Security</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="../site-common.css"><script defer src="../site-common.js"></script>
+<link rel="canonical" href="https://lnkr.es/security-systems/"/>
+<link rel="alternate" hreflang="es" href="https://lnkr.es/security-systems/"/>
+<link rel="alternate" hreflang="en" href="https://lnkr.es/en/security-systems/"/>
+<link rel="alternate" hreflang="hu" href="https://lnkr.es/hu/security-systems/"/>
+<link rel="alternate" hreflang="x-default" href="https://lnkr.es/security-systems/"/>
+<script data-mesterweb-language-routing="security-systems">(function(){
+  var parts=location.pathname.split('/').filter(Boolean);
+  var prefix=(parts[0]==='en'||parts[0]==='hu')?parts.shift():'';
+  var forced=prefix||'es';
+  try{
+    var originalGet=Storage.prototype.getItem;
+    Storage.prototype.getItem=function(key){
+      if(/lang|language|idioma/i.test(String(key))) return forced;
+      return originalGet.call(this,key);
+    };
+  }catch(e){}
+  document.addEventListener('click',function(event){
+    var button=event.target&&event.target.closest?event.target.closest('[data-lang]'):null;
+    if(!button) return;
+    var selected=button.getAttribute('data-lang');
+    if(selected!=='es'&&selected!=='en'&&selected!=='hu') return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    var route=location.pathname.split('/').filter(Boolean);
+    if(route[0]==='en'||route[0]==='hu') route.shift();
+    var site=route.shift()||'security-systems';
+    var tail=route.length?route.join('/')+'/':'';
+    var target='/' + (selected==='es'?'':selected+'/') + site + '/' + tail;
+    location.href=target+location.search+location.hash;
+  },true);
+})();</script>
+</head><body>
 <div class="topline" data-i18n="topnote">MEGBÍZHATÓ VÉDELEM • OKOS TECHNOLÓGIA • NYUGODT MINDENNAPOK</div>
 <header class="header"><a class="brand" href="#top"><span class="brand-icon">S</span><span>SECUR<span>IX</span><small>SECURITY SYSTEMS</small></span></a><nav><a href="#services" data-i18n="nav_services">Megoldások</a><a href="#about" data-i18n="nav_about">Miért mi?</a><a href="#sectors" data-i18n="nav_sectors">Területek</a><a href="#gallery" data-i18n="nav_gallery">Galéria</a><a href="#contact" data-i18n="nav_contact">Kapcsolat</a></nav><div class="right"><div class="langs"><button data-lang="hu" class="active">HU</button><button data-lang="en">EN</button><button data-lang="es">ES</button></div><a class="nav-cta" href="#contact" data-i18n="hero_btn">Kérjen ajánlatot ↗</a></div><button class="menu" aria-label="Menu"><i></i><i></i></button></header>
 <main id="top">
