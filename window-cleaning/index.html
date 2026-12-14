@@ -1,4 +1,36 @@
-<!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Professzionális ablaktisztítás otthonoknak, üzleteknek és irodáknak."><meta name="robots" content="noindex,follow"><title>CLEARVIEW Window Care</title><link rel="preconnect" href="https://images.unsplash.com"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="../site-common.css"><script defer src="../site-common.js"></script></head><body>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Professzionális ablaktisztítás otthonoknak, üzleteknek és irodáknak."><meta name="robots" content="noindex,follow"><title>CLEARVIEW Window Care</title><link rel="preconnect" href="https://images.unsplash.com"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="../site-common.css"><script defer src="../site-common.js"></script>
+<link rel="canonical" href="https://lnkr.es/window-cleaning/"/>
+<link rel="alternate" hreflang="es" href="https://lnkr.es/window-cleaning/"/>
+<link rel="alternate" hreflang="en" href="https://lnkr.es/en/window-cleaning/"/>
+<link rel="alternate" hreflang="hu" href="https://lnkr.es/hu/window-cleaning/"/>
+<link rel="alternate" hreflang="x-default" href="https://lnkr.es/window-cleaning/"/>
+<script data-mesterweb-language-routing="window-cleaning">(function(){
+  var parts=location.pathname.split('/').filter(Boolean);
+  var prefix=(parts[0]==='en'||parts[0]==='hu')?parts.shift():'';
+  var forced=prefix||'es';
+  try{
+    var originalGet=Storage.prototype.getItem;
+    Storage.prototype.getItem=function(key){
+      if(/lang|language|idioma/i.test(String(key))) return forced;
+      return originalGet.call(this,key);
+    };
+  }catch(e){}
+  document.addEventListener('click',function(event){
+    var button=event.target&&event.target.closest?event.target.closest('[data-lang]'):null;
+    if(!button) return;
+    var selected=button.getAttribute('data-lang');
+    if(selected!=='es'&&selected!=='en'&&selected!=='hu') return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    var route=location.pathname.split('/').filter(Boolean);
+    if(route[0]==='en'||route[0]==='hu') route.shift();
+    var site=route.shift()||'window-cleaning';
+    var tail=route.length?route.join('/')+'/':'';
+    var target='/' + (selected==='es'?'':selected+'/') + site + '/' + tail;
+    location.href=target+location.search+location.hash;
+  },true);
+})();</script>
+</head><body>
 <div class="topline"><span>PROFESSIONAL WINDOW CARE</span><span>BRIGHTER SPACES. BETTER VIEWS.</span></div>
 <header><a class="brand" href="#top">CLEAR<span>VIEW</span><small>WINDOW CARE</small></a><nav><a href="#services" target="_blank" data-i18n="nav1">Szolgáltatások</a><a href="#why" target="_blank" data-i18n="nav2">Miért minket?</a><a href="#projects" target="_blank" data-i18n="nav3">Munkáink</a><a href="#process" target="_blank" data-i18n="nav4">Folyamat</a><a href="#contact" target="_blank" data-i18n="nav5">Kapcsolat</a></nav><div class="langs"><button data-lang="hu">HU</button><button data-lang="en">EN</button><button data-lang="es">ES</button></div></header>
 <main id="top"><section class="hero"><img src="https://images.unsplash.com/photo-1761689502577-0013be84f1bf?auto=format&fit=crop&w=2200&q=90" alt="Window cleaner working on a glass building exterior"><div class="hero-overlay"></div><div class="hero-content"><div class="eyebrow" data-i18n="eyebrow">ABLAKTISZTÍTÁS • ÜVEGFELÜLETEK • RAGYOGÓ EREDMÉNY</div><h1 data-i18n="headline">Tiszta üveg. Tisztább kilátás.</h1><p data-i18n="hero_text">Professzionális ablaktisztítás otthonoknak és vállalkozásoknak. Csíkmentes ragyogás, gondos munkavégzés és megbízható szolgáltatás.</p><a class="btn" href="#contact" data-i18n="cta">Kérjen ingyenes ajánlatot</a></div><div class="hero-stamp">CLEAR GLASS<br><b>BRIGHTER DAYS</b></div></section>
