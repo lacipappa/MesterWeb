@@ -1,0 +1,1 @@
+CASAE Interior Studio demo website. Languages: Hungarian, English, Spanish. Image sources are listed in image-sources.html. Images open in a new browser tab. Navigation links open their section in a new tab.
