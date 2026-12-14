@@ -1,6 +1,6 @@
 let translations = null;
 let currentLang = 'es';
-const LANGUAGE_STORAGE_KEY = 'cc_lang_v3';
+const LANGUAGE_STORAGE_KEY = 'cc_lang_v3_es';
 const ASSET_VERSION = '20260913-3';
 
 function getValue(obj, key) {
@@ -55,7 +55,14 @@ function initNavigation() {
   const links = document.querySelector('.links');
   if (button && links) button.addEventListener('click', () => links.classList.toggle('open'));
   document.querySelectorAll('.lang button, .mobile-lang button').forEach(btn => {
-    btn.addEventListener('click', () => loadLanguage(btn.dataset.lang));
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.lang;
+      if (!['es','en','hu'].includes(target)) return;
+      const page = document.body.dataset.page || 'index';
+      const filename = page === 'index' ? 'index.html' : `${page}.html`;
+      const prefix = target === 'es' ? '' : `${target}/`;
+      window.location.href = `/${prefix}property-management/${filename}`;
+    });
   });
   const demoForm = document.querySelector('[data-demo-form]');
   if (demoForm) demoForm.addEventListener('submit', event => {
@@ -67,5 +74,5 @@ function initNavigation() {
 document.addEventListener('DOMContentLoaded', async () => {
   initConfig();
   initNavigation();
-  await loadLanguage(localStorage.getItem(LANGUAGE_STORAGE_KEY) || 'es');
+  await loadLanguage('es');
 });
