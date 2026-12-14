@@ -7,6 +7,38 @@
 <style>
 *{box-sizing:border-box}body{font-family:Arial,sans-serif;max-width:1000px;margin:40px auto;padding:0 20px;line-height:1.6;color:#25211f}h1{font-family:Georgia,serif}.note{background:#f4f0e9;padding:18px;border-radius:10px}.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:22px}.languages{display:flex;gap:8px}.languages button{border:1px solid #b9a18d;background:white;color:#553a27;padding:8px 13px;border-radius:7px;cursor:pointer;font-weight:bold}.languages button.active{background:#7b4f2e;color:white}.back{display:inline-block;color:#7b4f2e;font-weight:bold;text-decoration:none;border:1px solid #cdbba9;padding:9px 14px;border-radius:8px}.back:hover{text-decoration:underline}li{margin:18px 0;padding-bottom:18px;border-bottom:1px solid #ddd}a{color:#7b4f2e;overflow-wrap:anywhere}li img{display:block;width:100%;max-width:520px;height:260px;object-fit:cover;border-radius:10px;margin:12px 0}.photo-link{display:inline-block;margin-top:6px;font-weight:bold}
 </style><meta name="robots" content="noindex, follow">
+
+<link rel="canonical" href="https://lnkr.es/carpinteria/image-sources.html"/>
+<link rel="alternate" hreflang="es" href="https://lnkr.es/carpinteria/image-sources.html"/>
+<link rel="alternate" hreflang="en" href="https://lnkr.es/en/carpinteria/image-sources.html"/>
+<link rel="alternate" hreflang="hu" href="https://lnkr.es/hu/carpinteria/image-sources.html"/>
+<link rel="alternate" hreflang="x-default" href="https://lnkr.es/carpinteria/image-sources.html"/>
+<script data-mesterweb-language-routing="carpinteria">(function(){
+  var parts=location.pathname.split('/').filter(Boolean);
+  var prefix=(parts[0]==='en'||parts[0]==='hu')?parts.shift():'';
+  var forced=prefix||'es';
+  try{
+    var originalGet=Storage.prototype.getItem;
+    Storage.prototype.getItem=function(key){
+      if(/lang|language|idioma/i.test(String(key))) return forced;
+      return originalGet.call(this,key);
+    };
+  }catch(e){}
+  document.addEventListener('click',function(event){
+    var button=event.target&&event.target.closest?event.target.closest('[data-lang]'):null;
+    if(!button) return;
+    var selected=button.getAttribute('data-lang');
+    if(selected!=='es'&&selected!=='en'&&selected!=='hu') return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    var route=location.pathname.split('/').filter(Boolean);
+    if(route[0]==='en'||route[0]==='hu') route.shift();
+    var site=route.shift()||'carpinteria';
+    var tail=route.length?route.join('/')+'/':'';
+    var target='/' + (selected==='es'?'':selected+'/') + site + '/' + tail;
+    location.href=target+location.search+location.hash;
+  },true);
+})();</script>
 </head>
 <body>
 <div class="topbar"><a class="back" href="index.html" data-i18n="back">← Volver a la página principal</a><div class="languages" aria-label="Language selector"><button type="button" data-lang="es" class="active">ES</button><button type="button" data-lang="hu">HU</button><button type="button" data-lang="en">EN</button></div></div>
