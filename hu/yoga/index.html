@@ -1,1 +1,80 @@
+<!DOCTYPE html>
 
+<html lang="hu">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<script>
+    if (!location.pathname.endsWith('/') && !location.pathname.split('/').pop().includes('.')) {
+      location.replace(location.pathname + '/' + location.search + location.hash);
+    }
+  </script>
+<meta content="Clases de yoga en un estudio cálido y cercano: movimiento, respiración y descanso para todos los niveles." name="description"/>
+<title>Alma Tierra Yoga | Movimiento, respiración y calma</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Marcellus&amp;display=swap" rel="stylesheet"/>
+<link href="style.css" rel="stylesheet"/>
+<link href="../../site-common.css?v=20261018-nyelv" rel="stylesheet"/><script defer="True" src="../../site-common.js?v=20261018-nyelv"></script><meta content="noindex, follow" name="robots"/>
+<link rel="canonical" href="https://lnkr.es/hu/yoga/"/>
+<link rel="alternate" hreflang="es" href="https://lnkr.es/yoga/"/>
+<link rel="alternate" hreflang="en" href="https://lnkr.es/en/yoga/"/>
+<link rel="alternate" hreflang="hu" href="https://lnkr.es/hu/yoga/"/>
+<link rel="alternate" hreflang="x-default" href="https://lnkr.es/yoga/"/>
+<script data-mesterweb-language-routing="yoga">(function(){
+  var parts=location.pathname.split('/').filter(Boolean);
+  var prefix=(parts[0]==='en'||parts[0]==='hu')?parts.shift():'';
+  var forced=prefix||'es';
+  try{
+    var originalGet=Storage.prototype.getItem;
+    Storage.prototype.getItem=function(key){
+      if(/lang|language|idioma/i.test(String(key))) return forced;
+      return originalGet.call(this,key);
+    };
+  }catch(e){}
+  document.addEventListener('click',function(event){
+    var button=event.target&&event.target.closest?event.target.closest('[data-lang]'):null;
+    if(!button) return;
+    var selected=button.getAttribute('data-lang');
+    if(selected!=='es'&&selected!=='en'&&selected!=='hu') return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    var route=location.pathname.split('/').filter(Boolean);
+    if(route[0]==='en'||route[0]==='hu') route.shift();
+    var site=route.shift()||'yoga';
+    var tail=route.length?route.join('/')+'/':'';
+    var target='/' + (selected==='es'?'':selected+'/') + site + '/' + tail;
+    location.href=target+location.search+location.hash;
+  },true);
+})();</script>
+</head>
+<body>
+<header class="site-header">
+<a aria-label="Alma Tierra Yoga inicio" class="brand" href="#inicio"><span class="brand-symbol">◒</span><span>ALMA TIERRA<small>YOGA STUDIO</small></span></a>
+<button aria-expanded="false" aria-label="Abrir menú" class="menu-toggle" type="button"><span></span><span></span><span></span></button>
+<nav class="nav"><a data-i18n="navStudio" href="#estudio">El estudio</a><a data-i18n="navClasses" href="#clases">Clases</a><a data-i18n="navSchedule" href="#horarios">Horarios</a><a data-i18n="navFaq" href="#preguntas">Preguntas</a><a data-i18n="navContact" href="#contacto">Contacto</a></nav>
+<div aria-label="Selector de idioma" class="languages"><button class="lang active" data-lang="es">ES</button><button class="lang" data-lang="hu">HU</button><button class="lang" data-lang="en">EN</button></div>
+<a class="header-cta" data-i18n="book" href="#contacto">Reservar clase</a>
+</header>
+<main>
+<section class="hero" id="inicio">
+<div class="hero-copy reveal"><p class="eyebrow" data-i18n="heroEyebrow">YOGA · RESPIRACIÓN · BIENESTAR</p><h1 data-i18n="heroTitle">Un espacio para volver a ti</h1><p data-i18n="heroText">Movimiento consciente, respiración y calma en clases cercanas, adaptadas a tu ritmo y abiertas a todos los niveles.</p><div class="actions"><a class="button primary" data-i18n="heroCta" href="#horarios">Ver horarios</a><a class="text-link" data-i18n="discover" href="#estudio">Conoce el estudio →</a></div></div>
+<div class="hero-image reveal"><span class="sun"></span><img alt="Profesora guiando una clase de yoga en un estudio" src="https://unsplash.com/photos/9wts8yKWPnI/download?force=true&amp;w=1500"/><div class="hero-tag"><b data-i18n="heroTagTitle">Tu práctica, tu momento</b><span data-i18n="heroTagText">Grupos reducidos · Atención cercana</span></div></div>
+</section>
+<section aria-label="Valores del estudio" class="marquee"><div><span data-i18n="value1">RESPIRA CON CALMA</span><i>✦</i><span data-i18n="value2">MUÉVETE CON INTENCIÓN</span><i>✦</i><span data-i18n="value3">ESCUCHA TU CUERPO</span><i>✦</i><span data-i18n="value4">ENCUENTRA TU EQUILIBRIO</span></div></section>
+<section class="philosophy section" id="estudio"><div class="section-no">01</div><div class="philosophy-copy reveal"><p class="eyebrow" data-i18n="aboutEyebrow">NUESTRA FORMA DE PRACTICAR</p><h2 data-i18n="aboutTitle">Sin prisas, sin exigencias, con espacio para sentir</h2><p data-i18n="aboutText">En Alma Tierra entendemos el yoga como una práctica personal, no como una meta. Creamos un ambiente acogedor donde cada persona puede explorar el movimiento, descansar y reconectar consigo misma.</p><div class="mini-points"><span data-i18n="point1">Todos los niveles</span><span data-i18n="point2">Atención personalizada</span><span data-i18n="point3">Material disponible</span></div></div><div class="philosophy-image reveal"><img alt="Mujer sentada tranquilamente sobre una esterilla de yoga" loading="lazy" src="https://unsplash.com/photos/AvRCo6U-T6U/download?force=true&amp;w=1300"/></div></section>
+<section class="classes" id="clases"><div class="section classes-head"><div><p class="eyebrow light" data-i18n="classesEyebrow">ENCUENTRA TU PRÁCTICA</p><h2 data-i18n="classesTitle">Clases para cada momento</h2></div><p data-i18n="classesIntro">Elige una práctica dinámica, suave o restaurativa. Te ayudamos a encontrar la clase que mejor encaja contigo.</p></div><div class="class-grid section">
+<article class="class-card reveal"><img alt="Práctica de yoga fluido" loading="lazy" src="https://unsplash.com/photos/AkOBmbw8NQ8/download?force=true&amp;w=1000"/><div><span>01 · 60 MIN</span><h3 data-i18n="class1Title">Flow esencial</h3><p data-i18n="class1Text">Secuencias fluidas para activar el cuerpo, mejorar la movilidad y acompañar el movimiento con la respiración.</p><b data-i18n="class1Level">Nivel abierto</b></div></article>
+<article class="class-card feature reveal"><img alt="Postura de yoga restaurativo" loading="lazy" src="https://unsplash.com/photos/8Z8V3XRXTvk/download?force=true&amp;w=1000"/><div><span>02 · 75 MIN</span><h3 data-i18n="class2Title">Yin y calma</h3><p data-i18n="class2Text">Posturas sostenidas, apoyos y quietud para liberar tensión y dar al sistema nervioso un descanso profundo.</p><b data-i18n="class2Level">Todos los niveles</b></div></article>
+<article class="class-card reveal"><img alt="Yoga suave en una sala luminosa" loading="lazy" src="https://unsplash.com/photos/vWUcZsQr0EA/download?force=true&amp;w=1000"/><div><span>03 · 50 MIN</span><h3 data-i18n="class3Title">Movilidad suave</h3><p data-i18n="class3Text">Una clase accesible para mover articulaciones, aliviar rigidez y recuperar comodidad en el día a día.</p><b data-i18n="class3Level">Ideal para empezar</b></div></article>
+</div></section>
+<section class="schedule section" id="horarios"><div class="schedule-title reveal"><div class="section-no">02</div><p class="eyebrow" data-i18n="scheduleEyebrow">ESTA SEMANA</p><h2 data-i18n="scheduleTitle">Haz espacio en tu agenda para ti</h2><p data-i18n="scheduleText">Las plazas son limitadas. Escríbenos para confirmar disponibilidad y reservar tu esterilla.</p></div><div class="schedule-list reveal"><div><b data-i18n="mon">Lunes</b><span>09:30</span><strong data-i18n="class1Title">Flow esencial</strong></div><div><b data-i18n="tue">Martes</b><span>18:30</span><strong data-i18n="class2Title">Yin y calma</strong></div><div><b data-i18n="thu">Jueves</b><span>10:00</span><strong data-i18n="class3Title">Movilidad suave</strong></div><div><b data-i18n="sat">Sábado</b><span>11:00</span><strong data-i18n="weekend">Práctica de fin de semana</strong></div><a class="button secondary" data-i18n="reserve" href="#contacto">Consultar plaza</a></div></section>
+<section class="community"><div class="community-image reveal"><img alt="Grupo de personas practicando yoga" loading="lazy" src="https://unsplash.com/photos/p1Fcf20MiD0/download?force=true&amp;w=1500"/></div><div class="community-copy reveal"><p class="eyebrow light" data-i18n="communityEyebrow">UNA COMUNIDAD CERCANA</p><h2 data-i18n="communityTitle">Practicar en compañía también transforma</h2><p data-i18n="communityText">Cuidamos el ambiente, los grupos y cada detalle para que te sientas bienvenida desde el primer día. Aquí no tienes que demostrar nada: solo llegar como eres.</p><blockquote data-i18n="quote">“La práctica empieza cuando dejamos de compararnos.”</blockquote></div></section>
+<section class="faq section" id="preguntas"><div class="faq-title reveal"><div class="section-no">03</div><p class="eyebrow" data-i18n="faqEyebrow">ANTES DE VENIR</p><h2 data-i18n="faqTitle">Preguntas frecuentes</h2></div><div class="faq-list reveal"><details open=""><summary><span data-i18n="q1">¿Necesito experiencia previa?</span><b>+</b></summary><p data-i18n="a1">No. Hay clases adecuadas para personas que empiezan y ofrecemos variaciones para adaptar cada postura.</p></details><details><summary><span data-i18n="q2">¿Tengo que llevar esterilla?</span><b>+</b></summary><p data-i18n="a2">Puedes traer la tuya, pero el estudio dispone de esterillas, bloques, mantas y otros apoyos.</p></details><details><summary><span data-i18n="q3">¿Cómo reservo una clase?</span><b>+</b></summary><p data-i18n="a3">Escríbenos indicando la clase y el horario que prefieres. Te confirmaremos la disponibilidad.</p></details><details><summary><span data-i18n="q4">¿Qué ropa es recomendable?</span><b>+</b></summary><p data-i18n="a4">Ropa cómoda que permita moverte con libertad. No hace falta calzado para practicar.</p></details></div></section>
+<section class="contact section" id="contacto"><div class="contact-card reveal"><p class="eyebrow" data-i18n="contactEyebrow">EMPIEZA CUANDO QUIERAS</p><h2 data-i18n="contactTitle">Tu esterilla te está esperando</h2><p data-i18n="contactText">Cuéntanos qué buscas y te orientaremos sobre la clase más adecuada para ti.</p><a class="button primary" data-i18n="contactButton" href="mailto:hola@example.com">Escribir al estudio</a><small data-i18n="demoNote">Datos de contacto ficticios para esta web de demostración.</small></div><div class="contact-details reveal"><div><span data-i18n="phoneLabel">Teléfono</span><b>+34 600 00 00 00</b></div><div><span data-i18n="emailLabel">Correo</span><b>hola@example.com</b></div><div><span data-i18n="addressLabel">Estudio</span><b data-i18n="address">Costa Mediterránea, España</b></div></div></section>
+<section class="mesterweb"><div><p class="eyebrow light" data-i18n="mwEyebrow">¿TIENES UN ESTUDIO DE YOGA?</p><h2 data-i18n="mwTitle">Una web que transmita la esencia de tu espacio</h2><p data-i18n="mwText">ALMA TIERRA es una web de demostración. Laszlo-MesterWeb crea páginas personalizadas para estudios, profesionales del bienestar y negocios locales, adaptadas a sus clases, horarios, imágenes e identidad.</p></div><a data-i18n="mwButton" href="https://lnkr.es/" rel="noopener" target="_blank">Abrir Laszlo-MesterWeb →</a></section>
+</main>
+<footer><a class="brand footer-brand" href="#inicio"><span class="brand-symbol">◒</span><span>ALMA TIERRA<small>YOGA STUDIO</small></span></a><p data-i18n="footerText">Movimiento, respiración y calma a tu ritmo.</p><div><a data-i18n="navClasses" href="#clases">Clases</a><a data-i18n="navSchedule" href="#horarios">Horarios</a><a data-i18n="sources" href="image-sources.html">Fuentes de las imágenes</a></div><small>© <span id="year"></span> Alma Tierra Yoga · Demo</small></footer>
+<script src="script.js"></script>
+</body>
+</html>
