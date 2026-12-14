@@ -2,7 +2,39 @@
 <html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
 <script>if(!location.pathname.endsWith('/')&&!location.pathname.split('/').pop().includes('.')){location.replace(location.pathname+'/'+location.search+location.hash)}</script>
 <meta content="Diseño, creación y mantenimiento de jardines mediterráneos." name="description"/><title>Jardín Levante | Jardinería y paisajismo</title>
-<link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Fraunces:opsz,wght@9..144,500;9..144,600&amp;display=swap" rel="stylesheet"/><link href="style.css" rel="stylesheet"/><link href="../site-common.css?v=20261018-nyelv" rel="stylesheet"/><script defer="True" src="../site-common.js?v=20261018-nyelv"></script><meta content="noindex, follow" name="robots"/></head><body>
+<link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Fraunces:opsz,wght@9..144,500;9..144,600&amp;display=swap" rel="stylesheet"/><link href="style.css" rel="stylesheet"/><link href="../site-common.css?v=20261018-nyelv" rel="stylesheet"/><script defer="True" src="../site-common.js?v=20261018-nyelv"></script><meta content="noindex, follow" name="robots"/>
+<link rel="canonical" href="https://lnkr.es/jardineria/"/>
+<link rel="alternate" hreflang="es" href="https://lnkr.es/jardineria/"/>
+<link rel="alternate" hreflang="en" href="https://lnkr.es/en/jardineria/"/>
+<link rel="alternate" hreflang="hu" href="https://lnkr.es/hu/jardineria/"/>
+<link rel="alternate" hreflang="x-default" href="https://lnkr.es/jardineria/"/>
+<script data-mesterweb-language-routing="jardineria">(function(){
+  var parts=location.pathname.split('/').filter(Boolean);
+  var prefix=(parts[0]==='en'||parts[0]==='hu')?parts.shift():'';
+  var forced=prefix||'es';
+  try{
+    var originalGet=Storage.prototype.getItem;
+    Storage.prototype.getItem=function(key){
+      if(/lang|language|idioma/i.test(String(key))) return forced;
+      return originalGet.call(this,key);
+    };
+  }catch(e){}
+  document.addEventListener('click',function(event){
+    var button=event.target&&event.target.closest?event.target.closest('[data-lang]'):null;
+    if(!button) return;
+    var selected=button.getAttribute('data-lang');
+    if(selected!=='es'&&selected!=='en'&&selected!=='hu') return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    var route=location.pathname.split('/').filter(Boolean);
+    if(route[0]==='en'||route[0]==='hu') route.shift();
+    var site=route.shift()||'jardineria';
+    var tail=route.length?route.join('/')+'/':'';
+    var target='/' + (selected==='es'?'':selected+'/') + site + '/' + tail;
+    location.href=target+location.search+location.hash;
+  },true);
+})();</script>
+</head><body>
 <header class="site-header"><a class="brand" href="#inicio"><span class="leaf">❧</span><span>JARDÍN<br/><b>LEVANTE</b></span></a><button aria-expanded="false" aria-label="Abrir menú" class="menu-toggle"><i></i><i></i><i></i></button><nav class="nav"><a data-i18n="navServices" href="#servicios">Servicios</a><a data-i18n="navProcess" href="#proceso">Cómo trabajamos</a><a data-i18n="navProjects" href="#proyectos">Jardines</a><a data-i18n="navFaq" href="#preguntas">Preguntas</a><a data-i18n="navContact" href="#contacto">Contacto</a></nav><div class="languages"><button class="lang active" data-lang="es">ES</button><button class="lang" data-lang="hu">HU</button><button class="lang" data-lang="en">EN</button></div><a class="header-cta" data-i18n="headerCta" href="#contacto">Pedir presupuesto</a></header>
 <main><section class="hero" id="inicio"><div class="hero-copy reveal"><p class="eyebrow" data-i18n="heroKicker">JARDINERÍA · PAISAJISMO · MANTENIMIENTO</p><h1 data-i18n="heroTitle">Un jardín para vivirlo todo el año</h1><p data-i18n="heroText">Diseñamos y cuidamos espacios exteriores adaptados al clima mediterráneo, a su vivienda y al tiempo que desea dedicarles.</p><div class="actions"><a class="button dark" data-i18n="heroCta" href="#contacto">Cuéntenos su idea</a><a class="text-link" data-i18n="heroMore" href="#proyectos">Ver jardines →</a></div></div><div class="hero-image reveal"><img alt="Jardín mediterráneo frondoso en Mallorca" src="https://unsplash.com/photos/up6MbWGvIoY/download?force=true&amp;w=1700"/><div class="round-note"><b data-i18n="heroBadge">ESPACIOS CON VIDA</b><span>360°</span></div></div></section>
 <section class="ticker"><span data-i18n="tick1">DISEÑO PERSONALIZADO</span><i>✳</i><span data-i18n="tick2">PLANTAS ADECUADAS AL CLIMA</span><i>✳</i><span data-i18n="tick3">CUIDADO DURANTE TODO EL AÑO</span></section>
