@@ -1,1 +1,219 @@
+<!DOCTYPE html>
 
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<base href="/en/restaurante/"/>
+<meta content="#2e1e18" name="theme-color"/>
+<meta content="CASA BRASA – hangulatos étterem demo weboldal." name="description"/>
+<title data-i18n="meta_title">CASA BRASA</title>
+<link href="style.css" rel="stylesheet"/>
+<link href="../../site-common.css?v=20261018-nyelv" rel="stylesheet"/><script defer="True" src="../../site-common.js?v=20261018-nyelv"></script><meta content="noindex, follow" name="robots"/>
+<link rel="canonical" href="https://lnkr.es/en/restaurante/"/>
+<link rel="alternate" hreflang="es" href="https://lnkr.es/restaurante/"/>
+<link rel="alternate" hreflang="en" href="https://lnkr.es/en/restaurante/"/>
+<link rel="alternate" hreflang="hu" href="https://lnkr.es/hu/restaurante/"/>
+<link rel="alternate" hreflang="x-default" href="https://lnkr.es/restaurante/"/>
+<script data-mesterweb-language-routing="restaurante">(function(){
+  var parts=location.pathname.split('/').filter(Boolean);
+  var prefix=(parts[0]==='en'||parts[0]==='hu')?parts.shift():'';
+  var forced=prefix||'es';
+  try{
+    var originalGet=Storage.prototype.getItem;
+    Storage.prototype.getItem=function(key){
+      if(/lang|language|idioma/i.test(String(key))) return forced;
+      return originalGet.call(this,key);
+    };
+  }catch(e){}
+  document.addEventListener('click',function(event){
+    var button=event.target&&event.target.closest?event.target.closest('[data-lang]'):null;
+    if(!button) return;
+    var selected=button.getAttribute('data-lang');
+    if(selected!=='es'&&selected!=='en'&&selected!=='hu') return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    var route=location.pathname.split('/').filter(Boolean);
+    if(route[0]==='en'||route[0]==='hu') route.shift();
+    var site=route.shift()||'restaurante';
+    var tail=route.length?route.join('/')+'/':'';
+    var target='/' + (selected==='es'?'':selected+'/') + site + '/' + tail;
+    location.href=target+location.search+location.hash;
+  },true);
+})();</script>
+</head>
+<body>
+<header class="site-header">
+<div class="container nav">
+<a class="logo" href="#top">CASA <span>BRASA</span></a>
+<nav>
+<a data-i18n="nav_story" href="#story">Történet</a>
+<a data-i18n="nav_menu" href="#menu">Étlap</a>
+<a data-i18n="nav_experience" href="#experience">Élmény</a>
+<a data-i18n="nav_reserve" href="#reserve">Asztalfoglalás</a>
+</nav>
+<div class="nav-tools">
+<div class="lang">
+<button data-lang="hu">HU</button>
+<button data-lang="en">EN</button>
+<button class="active" data-lang="es">ES</button>
+</div>
+<a class="reserve-btn" data-i18n="nav_book" href="#reserve">Foglalás</a>
+</div>
+</div>
+</header>
+<main id="top">
+<section class="hero">
+<div class="hero-image"><img alt="Hangulatos étterem belső tér" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&amp;fit=crop&amp;w=2200&amp;q=88"/></div>
+<div class="hero-layer"></div>
+<div class="container hero-inner">
+<p class="overline" data-i18n="hero_overline">MEDITERRÁN KONYHA • ESTI HANGULAT • VALENCIA</p>
+<h1><span data-i18n="hero_line1">Ízek,</span><em data-i18n="hero_line2">amik maradnak.</em></h1>
+<p class="hero-copy" data-i18n="hero_text">Szezonális alapanyagok, nyitott konyha és lassú esték egy meleg, mediterrán térben.</p>
+<div class="hero-actions">
+<a class="btn cream" data-i18n="hero_book" href="#reserve">Asztalt foglalok</a>
+<a class="text-link" data-i18n="hero_menu" href="#menu">Étlap megtekintése ↓</a>
+</div>
+</div>
+<div class="hero-side-note">DINNER · WINE · FIRE</div>
+</section>
+<section class="story section" id="story">
+<div class="container story-grid">
+<div class="story-number">01</div>
+<div class="story-copy">
+<p class="eyebrow" data-i18n="story_eyebrow">A CASA BRASA TÖRTÉNETE</p>
+<h2 data-i18n="story_title">Egy étterem, ahol az este nem csak a vacsoráról szól.</h2>
+<p data-i18n="story_text">A CASA BRASA egy demó koncepció azoknak az éttermeknek, amelyek nem pusztán étlapot szeretnének megmutatni, hanem hangulatot, karaktert és élményt is.</p>
+</div>
+<div class="story-card">
+<span data-i18n="story_card_top">ESTI NYITVATARTÁS</span>
+<strong>18:00 — 00:00</strong>
+<small data-i18n="story_card_bottom">Kedd–Vasárnap · Demo adat</small>
+</div>
+</div>
+</section>
+<section class="menu-showcase" id="menu">
+<div class="container">
+<div class="menu-head">
+<div>
+<p class="eyebrow light" data-i18n="menu_eyebrow">VÁLOGATÁS AZ ÉTLAPRÓL</p>
+<h2 data-i18n="menu_title">Kevés fogás. Erős karakter.</h2>
+</div>
+<span class="menu-code">MENU / 02</span>
+</div>
+<div class="menu-grid">
+<article class="dish dish-large">
+<img alt="Mediterrán fogások" src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&amp;fit=crop&amp;w=1500&amp;q=86"/>
+<div class="dish-meta">
+<span>01</span>
+<div><h3 data-i18n="dish1_title">Tűzön sült zöldségek</h3><p data-i18n="dish1_text">Füstös paprika, cukkini, olíva, friss fűszerek.</p></div>
+<strong>€14</strong>
+</div>
+</article>
+<article class="dish dish-text">
+<div class="dish-quote">“</div>
+<p data-i18n="dish_quote">A jó étlap nem akar túl sokat mondani. Inkább pontosan tudja, mit akar.</p>
+</article>
+<article class="dish">
+<img alt="Friss mediterrán étel" src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&amp;fit=crop&amp;w=1500&amp;q=86"/>
+<div class="dish-meta">
+<span>02</span>
+<div><h3 data-i18n="dish2_title">Citromos tengeri tál</h3><p data-i18n="dish2_text">Szezonális hal, zöldfűszerek, citrom, olívaolaj.</p></div>
+<strong>€22</strong>
+</div>
+</article>
+<article class="dish">
+<img alt="Kemencés fogás" src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&amp;fit=crop&amp;w=1500&amp;q=86"/>
+<div class="dish-meta">
+<span>03</span>
+<div><h3 data-i18n="dish3_title">Kemencés lepény</h3><p data-i18n="dish3_text">Paradicsom, érlelt sajt, bazsalikom, olíva.</p></div>
+<strong>€16</strong>
+</div>
+</article>
+</div>
+<div class="menu-list">
+<div><span data-i18n="m1">Pirított kenyér &amp; olívakrém</span><strong>€7</strong></div>
+<div><span data-i18n="m2">Grillezett polip</span><strong>€19</strong></div>
+<div><span data-i18n="m3">Lassan sült marha</span><strong>€24</strong></div>
+<div><span data-i18n="m4">Narancsos panna cotta</span><strong>€8</strong></div>
+</div>
+</div>
+</section>
+<section class="experience section" id="experience">
+<div class="container experience-grid">
+<div class="experience-image tall"><img alt="Éttermi asztal" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&amp;fit=crop&amp;w=1600&amp;q=86"/></div>
+<div class="experience-copy">
+<p class="eyebrow" data-i18n="experience_eyebrow">AZ ÉLMÉNY</p>
+<h2 data-i18n="experience_title">Fények, zene, bor és egy asztal, ami köré jó leülni.</h2>
+<p data-i18n="experience_text">A tér meleg tónusokra, természetes anyagokra és lassú esti hangulatra épül. Az oldal felépítése is ezt követi: nem katalógus, hanem meghívás.</p>
+<div class="experience-points">
+<div><span>01</span><b data-i18n="exp1">Nyitott konyha</b></div>
+<div><span>02</span><b data-i18n="exp2">Szezonális étlap</b></div>
+<div><span>03</span><b data-i18n="exp3">Válogatott borok</b></div>
+</div>
+</div>
+<div class="experience-image small"><img alt="Bor az étteremben" src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&amp;fit=crop&amp;w=1500&amp;q=86"/></div>
+</div>
+</section>
+<section class="chef-section">
+<div class="container chef-grid">
+<div class="chef-copy">
+<p class="eyebrow light" data-i18n="chef_eyebrow">A KONYHA MÖGÖTT</p>
+<h2 data-i18n="chef_title">Egyszerű alapanyagok. Precíz technika.</h2>
+<p data-i18n="chef_text">A végleges éttermi oldalon itt bemutatható a séf, a konyha filozófiája, a helyi beszállítók és az étterem saját története.</p>
+<div class="signature">CASA BRASA / KITCHEN</div>
+</div>
+<img alt="Séf munka közben" src="https://unsplash.com/photos/0sYLBZjgTTw/download?force=true&amp;w=1500?auto=format&amp;fit=crop&amp;w=1500&amp;q=86"/>
+</div>
+</section>
+<section class="reserve section" id="reserve">
+<div class="container reserve-grid">
+<div class="reserve-intro">
+<p class="eyebrow" data-i18n="reserve_eyebrow">ASZTALFOGLALÁS</p>
+<h2 data-i18n="reserve_title">Foglaljon egy estét nálunk.</h2>
+<p data-i18n="reserve_text">Ez egy bemutató űrlap. A végleges weboldal valódi foglalórendszerrel, e-maillel vagy WhatsApp kapcsolattal is összeköthető.</p>
+<div class="contact-lines">
+<span>+34 600 555 888</span>
+<span>hola@casabrasa-demo.es</span>
+<span data-i18n="reserve_address">Demo cím · Valencia, España</span>
+</div>
+</div>
+<form class="reserve-form" id="reserveForm">
+<div class="row">
+<label><span data-i18n="form_name">Név</span><input required=""/></label>
+<label><span data-i18n="form_phone">Telefonszám</span><input required="" type="tel"/></label>
+</div>
+<div class="row">
+<label><span data-i18n="form_date">Dátum</span><input required="" type="date"/></label>
+<label><span data-i18n="form_time">Időpont</span><select required=""><option>18:30</option><option>20:00</option><option>21:30</option></select></label>
+</div>
+<label><span data-i18n="form_guests">Vendégek száma</span><select required=""><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+<label><span data-i18n="form_note">Megjegyzés</span><textarea data-i18n-placeholder="form_placeholder" placeholder="Allergia, különleges alkalom, egyéb kérés..." rows="4"></textarea></label>
+<button class="btn dark" data-i18n="form_send" type="submit">Foglalási kérés elküldése →</button>
+<small data-i18n="form_demo">Demo űrlap – nem küld valódi foglalást.</small>
+</form>
+</div>
+</section>
+<section class="mesterweb">
+<div class="container mesterweb-grid">
+<div>
+<p class="eyebrow light" data-i18n="mw_eyebrow">ÉTTERME VAN?</p>
+<h2 data-i18n="mw_title">Olyan weboldalt szeretne, ami már az első pillanatban hangulatot ad?</h2>
+<p data-i18n="mw_text">Ez a CASA BRASA egy bemutató étteremoldal. A Laszlo-MesterWeb hasonlóan egyedi, saját étlapra, képekre, nyitvatartásra és foglalási módra szabott weboldalt készít éttermeknek és vendéglátóhelyeknek.</p>
+</div>
+<a class="btn cream" data-i18n="mw_btn" href="https://lnkr.es/" rel="noopener noreferrer" target="_blank">Laszlo-MesterWeb megnyitása →</a>
+</div>
+</section>
+</main>
+<footer>
+<div class="container footer-grid">
+<div><a class="logo footer-logo" href="#top">CASA <span>BRASA</span></a><p data-i18n="footer_desc">Mediterranean Restaurant · Demo weboldal</p></div>
+<div><strong data-i18n="footer_contact">Kapcsolat</strong><a href="tel:+34600555888">+34 600 555 888</a><a href="mailto:hola@casabrasa-demo.es">hola@casabrasa-demo.es</a></div>
+<div><strong data-i18n="footer_sources">Képforrások</strong><a class="source-link" data-i18n="footer_source_link" href="image-sources.html">Képforrások megtekintése →</a></div>
+</div>
+<div class="container footer-bottom"><span>© 2026 CASA BRASA Demo</span><span data-i18n="footer_note">Az árak, nyitvatartás és elérhetőségek bemutató adatok.</span></div>
+</footer>
+<div class="mobile-reserve"><a data-i18n="mobile_book" href="#reserve">ASZTALFOGLALÁS</a></div>
+<script src="script.js"></script>
+</body>
+</html>
