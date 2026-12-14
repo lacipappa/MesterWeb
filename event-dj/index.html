@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="hu">
+<html lang="es">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,follow">
@@ -9,6 +9,38 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="../site-common.css">
 <script defer src="../site-common.js"></script><script defer src="script.js"></script>
+
+<link rel="canonical" href="https://lnkr.es/event-dj/"/>
+<link rel="alternate" hreflang="es" href="https://lnkr.es/event-dj/"/>
+<link rel="alternate" hreflang="en" href="https://lnkr.es/en/event-dj/"/>
+<link rel="alternate" hreflang="hu" href="https://lnkr.es/hu/event-dj/"/>
+<link rel="alternate" hreflang="x-default" href="https://lnkr.es/event-dj/"/>
+<script data-mesterweb-language-routing="event-dj">(function(){
+  var parts=location.pathname.split('/').filter(Boolean);
+  var prefix=(parts[0]==='en'||parts[0]==='hu')?parts.shift():'';
+  var forced=prefix||'es';
+  try{
+    var originalGet=Storage.prototype.getItem;
+    Storage.prototype.getItem=function(key){
+      if(/lang|language|idioma/i.test(String(key))) return forced;
+      return originalGet.call(this,key);
+    };
+  }catch(e){}
+  document.addEventListener('click',function(event){
+    var button=event.target&&event.target.closest?event.target.closest('[data-lang]'):null;
+    if(!button) return;
+    var selected=button.getAttribute('data-lang');
+    if(selected!=='es'&&selected!=='en'&&selected!=='hu') return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    var route=location.pathname.split('/').filter(Boolean);
+    if(route[0]==='en'||route[0]==='hu') route.shift();
+    var site=route.shift()||'event-dj';
+    var tail=route.length?route.join('/')+'/':'';
+    var target='/' + (selected==='es'?'':selected+'/') + site + '/' + tail;
+    location.href=target+location.search+location.hash;
+  },true);
+})();</script>
 </head>
 <body>
 <header class="site-header">
