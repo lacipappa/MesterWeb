@@ -160,3 +160,6 @@ input,textarea,select{min-width:0}
 .source-links a,.source-actions a{display:inline-flex;align-items:center;max-width:100%;padding:9px 12px;border-radius:8px;background:#1677d2;color:#fff;font-weight:800;font-size:13px}
 .source-card small{display:block;color:#667085;line-height:1.5}
 @media(max-width:700px){.source-card>img{height:220px}.source-card-body,.source-body,.source-content{padding:20px}}
+
+/* Language links on image-source pages */
+.lang-switcher a{display:inline-block;text-decoration:none;border:0;background:transparent;color:#475569;padding:6px 8px;border-radius:999px;font-size:11px;font-weight:900;cursor:pointer}.lang-switcher a:hover,.lang-switcher a.active{background:#111827;color:#fff}
