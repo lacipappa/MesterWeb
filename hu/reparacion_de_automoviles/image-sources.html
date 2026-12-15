@@ -1,33 +1,77 @@
-<!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TORQ Garage · Image credits</title><base href="/reparacion_de_automoviles-hero/"><link rel="stylesheet" href="style.css">
+<!doctype html><html lang="hu"><head><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="../../site-common.css?v=20261126"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TORQ Garage · Image credits</title><base href="/reparacion_de_automoviles-hero/">
 <link rel="canonical" href="https://lnkr.es/hu/reparacion_de_automoviles/image-sources.html"/>
 <link rel="alternate" hreflang="es" href="https://lnkr.es/reparacion_de_automoviles/image-sources.html"/>
 <link rel="alternate" hreflang="en" href="https://lnkr.es/en/reparacion_de_automoviles/image-sources.html"/>
 <link rel="alternate" hreflang="hu" href="https://lnkr.es/hu/reparacion_de_automoviles/image-sources.html"/>
 <link rel="alternate" hreflang="x-default" href="https://lnkr.es/reparacion_de_automoviles/image-sources.html"/>
-<script data-mesterweb-language-routing="reparacion_de_automoviles">(function(){
-  var parts=location.pathname.split('/').filter(Boolean);
-  var prefix=(parts[0]==='en'||parts[0]==='hu')?parts.shift():'';
-  var forced=prefix||'es';
+<script data-mesterweb-language-routing="fixed">(function(){
+  var valid=['en','hu'];
+  var pathParts=location.pathname.split('/').filter(Boolean);
+  var forced=(valid.indexOf(pathParts[0])>=0)?pathParts[0]:'es';
   try{
     var originalGet=Storage.prototype.getItem;
     Storage.prototype.getItem=function(key){
-      if(/lang|language|idioma/i.test(String(key))) return forced;
+      if(/lang|language|idioma/i.test(String(key)))return forced;
       return originalGet.call(this,key);
     };
   }catch(e){}
   document.addEventListener('click',function(event){
     var button=event.target&&event.target.closest?event.target.closest('[data-lang]'):null;
-    if(!button) return;
+    if(!button)return;
     var selected=button.getAttribute('data-lang');
-    if(selected!=='es'&&selected!=='en'&&selected!=='hu') return;
+    if(['es','en','hu'].indexOf(selected)<0)return;
     event.preventDefault();
     event.stopImmediatePropagation();
     var route=location.pathname.split('/').filter(Boolean);
-    if(route[0]==='en'||route[0]==='hu') route.shift();
-    var site=route.shift()||'reparacion_de_automoviles';
-    var tail=route.length?route.join('/')+'/':'';
-    var target='/' + (selected==='es'?'':selected+'/') + site + '/' + tail;
+    if(valid.indexOf(route[0])>=0)route.shift();
+    var site=route.shift();
+    if(!site)return;
+    var tail='';
+    if(route.length){
+      tail=route.join('/');
+      if(!/\.[a-z0-9]+$/i.test(route[route.length-1]))tail+='/';
+    }
+    var target='/' +(selected==='es'?'':selected+'/')+site+'/';
+    if(tail)target+=tail;
     location.href=target+location.search+location.hash;
   },true);
 })();</script>
-</head><body><main class="container" style="padding:48px 0"><h1>Image sources</h1><p>Illustrative photographs sourced from Unsplash. The before/after images are separate illustrative photographs and do not document the same electrical job.</p><ul><li><a href="https://images.unsplash.com/photo-1487754180451-c456f719a1fc">Before image – Aerial photograph of a bare brown field, Unsplash</a></li><li><a href="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3">After image – Aerial photograph of a solar farm, Unsplash</a></li><li><a href="https://unsplash.com/license">Unsplash License</a></li></ul><p><a href="index.html">Back to TORQ Garage</a></p></main></body></html>
+</head><body><header class="topbar"><div class="container nav">
+<a class="brand" href="index.html#top"><span>⚙</span> TORQ</a>
+<nav aria-label="Main navigation"><a href="index.html#services" data-i18n="nav_services">Servicios</a><a href="index.html#compare" data-i18n="nav_compare">Antes / Después</a><a href="index.html#contact" data-i18n="nav_contact">Contacto</a></nav>
+<div class="right"><div class="lang" aria-label="Language"><button type="button" data-lang="es" class="active">ES</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="hu">HU</button></div><a class="call" href="tel:+34600111222" data-i18n="nav_call">Llamar</a></div>
+</div></header><main class="container" style="padding:48px 0"><h1>Image sources</h1><p>Illustrative photographs sourced from Unsplash. The before/after images are separate illustrative photographs and do not document the same electrical job.</p><ul><li><a href="https://images.unsplash.com/photo-1487754180451-c456f719a1fc">Before image – Aerial photograph of a bare brown field, Unsplash</a></li><li><a href="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3">After image – Aerial photograph of a solar farm, Unsplash</a></li><li><a href="https://unsplash.com/license">Unsplash License</a></li></ul><p><a href="index.html">Back to TORQ Garage</a></p></main><script>
+(function(){
+ var p=location.pathname.split('/').filter(Boolean);
+ var lang=(p[0]==='en'||p[0]==='hu')?p[0]:'es';
+ var buttons=document.querySelectorAll('[data-lang]');
+ function apply(lang){
+   document.documentElement.lang=lang;
+   document.querySelectorAll('[data-es]').forEach(function(el){
+     var v=el.getAttribute('data-'+lang);
+     if(v!==null)el.textContent=v;
+   });
+   buttons.forEach(function(b){
+     var active=b.getAttribute('data-lang')===lang;
+     b.setAttribute('aria-pressed',String(active));
+     b.classList.toggle('active',active);
+   });
+   var titles={es:'Fuentes de las imágenes',en:'Image sources',hu:'Képek forrásai'};
+   document.title=titles[lang]+' | '+document.title.split('|').slice(-1)[0].trim();
+   fetch('lang/'+lang+'.json').then(function(r){return r.ok?r.json():null;}).then(function(data){
+     if(!data)return;
+     document.querySelectorAll('header [data-i18n]').forEach(function(el){
+       var v=data[el.getAttribute('data-i18n')];
+       if(v!==undefined)el.textContent=v;
+     });
+   }).catch(function(){});
+ }
+ apply(lang);
+ var menu=document.querySelector('.menu-button, .menu-btn');
+ var nav=document.querySelector('header .nav, header nav');
+ if(menu&&nav)menu.addEventListener('click',function(){
+   nav.classList.toggle('open');
+   menu.setAttribute('aria-expanded',String(nav.classList.contains('open')));
+ });
+})();
+</script></body></html>
