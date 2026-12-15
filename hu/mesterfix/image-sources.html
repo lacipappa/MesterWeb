@@ -1,48 +1,43 @@
 <!DOCTYPE html>
-
 <html lang="hu">
-<head><link href="style.css" rel="stylesheet"/><link href="../../site-common.css?v=20261018-nyelv" rel="stylesheet"/>
+<head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="A MesterFix demo weboldalon használt Unsplash képek forrásai és fotósai." name="description"/>
+<meta content="A bemutató weboldalon használt Unsplash-képek és fotósok nyilvános forráslistája." name="description"/>
 <meta content="#0b1120" name="theme-color"/>
-<title>MesterFix – Képforrások / Image credits / Créditos</title>
-
-<script defer="True" src="../../site-common.js?v=20261018-nyelv"></script><meta content="noindex, follow" name="robots"/>
+<title>MesterFix – Képforrások</title>
+<link href="style.css" rel="stylesheet"/>
+<link href="../../site-common.css?v=20261018-nyelv" rel="stylesheet"/>
+<script defer src="../../site-common.js?v=20261018-nyelv"></script>
+<meta content="noindex, follow" name="robots"/>
 <link rel="canonical" href="https://lnkr.es/hu/mesterfix/image-sources.html"/>
 <link rel="alternate" hreflang="es" href="https://lnkr.es/mesterfix/image-sources.html"/>
 <link rel="alternate" hreflang="en" href="https://lnkr.es/en/mesterfix/image-sources.html"/>
 <link rel="alternate" hreflang="hu" href="https://lnkr.es/hu/mesterfix/image-sources.html"/>
 <link rel="alternate" hreflang="x-default" href="https://lnkr.es/mesterfix/image-sources.html"/>
-<script data-mesterweb-language-routing="fixed">(function(){
-  var valid=['en','hu'];
-  var pathParts=location.pathname.split('/').filter(Boolean);
-  var forced=(valid.indexOf(pathParts[0])>=0)?pathParts[0]:'es';
+<script data-mesterweb-language-routing="mesterfix">(function(){
+  var parts=location.pathname.split('/').filter(Boolean);
+  var prefix=(parts[0]==='en'||parts[0]==='hu')?parts.shift():'';
+  var forced=prefix||'es';
   try{
     var originalGet=Storage.prototype.getItem;
     Storage.prototype.getItem=function(key){
-      if(/lang|language|idioma/i.test(String(key)))return forced;
+      if(/lang|language|idioma/i.test(String(key))) return forced;
       return originalGet.call(this,key);
     };
   }catch(e){}
   document.addEventListener('click',function(event){
     var button=event.target&&event.target.closest?event.target.closest('[data-lang]'):null;
-    if(!button)return;
+    if(!button) return;
     var selected=button.getAttribute('data-lang');
-    if(['es','en','hu'].indexOf(selected)<0)return;
+    if(selected!=='es'&&selected!=='en'&&selected!=='hu') return;
     event.preventDefault();
     event.stopImmediatePropagation();
     var route=location.pathname.split('/').filter(Boolean);
-    if(valid.indexOf(route[0])>=0)route.shift();
-    var site=route.shift();
-    if(!site)return;
-    var tail='';
-    if(route.length){
-      tail=route.join('/');
-      if(!/\.[a-z0-9]+$/i.test(route[route.length-1]))tail+='/';
-    }
-    var target='/' +(selected==='es'?'':selected+'/')+site+'/';
-    if(tail)target+=tail;
+    if(route[0]==='en'||route[0]==='hu') route.shift();
+    var site=route.shift()||'mesterfix';
+    var tail=route.length?route.join('/')+'/':'';
+    var target='/' + (selected==='es'?'':selected+'/') + site + '/' + tail;
     location.href=target+location.search+location.hash;
   },true);
 })();</script>
@@ -50,178 +45,119 @@
 <body class="sources-page">
 <header class="header">
 <div class="container nav">
-<a aria-label="MesterFix kezdőlap" class="logo" href="index.html#top">Mester<span>Fix</span></a>
-<nav aria-label="Fő navigáció">
-<a data-i18n="nav_services" href="index.html#szolgaltatasok">Szolgáltatások</a>
-<a data-i18n="nav_about" href="index.html#rolunk">Rólunk</a>
-<a data-i18n="nav_work" href="index.html#referenciak">Munkáink</a>
-<a data-i18n="nav_reviews" href="index.html#velemenyek">Vélemények</a>
-<a data-i18n="nav_contact" href="index.html#kapcsolat">Kapcsolat</a>
-</nav>
+<a class="logo" href="index.html">Mester<span>Fix</span></a>
+<nav aria-label="Main navigation"><a href="index.html#szolgaltatasok">Szolgáltatások</a>
+<a href="index.html#rolunk">Rólunk</a>
+<a href="index.html#referenciak">Munkáink</a>
+<a href="index.html#velemenyek">Vélemények</a>
+<a href="index.html#kapcsolat">Kapcsolat</a></nav>
 <div class="nav-right">
 <div aria-label="Language selector" class="lang-switcher">
 <button data-lang="en" type="button">EN</button>
-<button class="active" data-lang="es" type="button">ES</button>
-<button data-lang="hu" type="button">HU</button>
+<button data-lang="es" type="button">ES</button>
+<button data-lang="hu" type="button" class="active">HU</button>
 </div>
-<a class="phone" href="tel:+36301234567">📞 <span data-i18n="call_now">Hívjon most</span></a>
+<a class="phone" href="tel:+34600123456">📞 <span>Hívjon most</span></a>
 </div>
 </div>
 </header>
 <main>
-<section class="sources-hero">
-<div class="container">
-<p class="eyebrow">MESTERFIX DEMO</p>
-<h1>Képforrások · Image credits · Créditos de imágenes</h1>
-<p>HU: A demo oldalon használt Unsplash képek és fotósok nyilvános forráslistája.<br/>
-      EN: Public source list for the Unsplash images used on this demo website.<br/>
-      ES: Lista pública de fuentes de las imágenes de Unsplash utilizadas en esta web de demostración.</p>
-</div>
-</section>
-<section class="section section-light">
-<div class="container sources-grid">
-<article class="source-card">
+<section class="sources-hero"><div class="container">
+<p class="eyebrow">MESTERFIX DEMÓ</p>
+<h1>Képforrások</h1>
+<p>A bemutató weboldalon használt Unsplash-képek és fotósok nyilvános forráslistája.</p>
+</div></section>
+<section class="section section-light"><div class="container sources-grid"><article class="source-card">
 <img alt="Hero / vízszerelő munka" src="https://images.unsplash.com/photo-1676210134190-3f2c0d5cf58d?auto=format&amp;fit=crop&amp;w=1600&amp;q=85"/>
 <div class="source-card-body">
 <span class="source-number">01</span>
 <h2>Hero / vízszerelő munka</h2>
-<p><strong>Fotós / Photographer / Fotógrafo:</strong> Timur Shakerzianov</p>
+<p><strong>Fotós:</strong> Timur Shakerzianov</p>
 <div class="source-links">
-<a href="https://unsplash.com/@shaker_jpg" rel="noopener noreferrer" target="_blank">Unsplash profil →</a>
-<a href="https://unsplash.com/photos/a-man-fixing-a-water-heater-in-a-room-kxuz4YrLxSc" rel="noopener noreferrer" target="_blank">Fotó / Photo →</a>
+<a href="https://unsplash.com/@shaker_jpg" rel="noopener noreferrer" target="_blank">Unsplash-profil →</a>
+<a href="https://unsplash.com/photos/a-man-fixing-a-water-heater-in-a-room-kxuz4YrLxSc" rel="noopener noreferrer" target="_blank">Fotó →</a>
 </div>
 <small>Unsplash ID: kxuz4YrLxSc · Unsplash License</small>
 </div>
-</article>
-<article class="source-card">
+</article><article class="source-card">
 <img alt="Vízvezeték-javítás / csőszerelés" src="https://images.unsplash.com/photo-1676210134188-4c05dd172f89?auto=format&amp;fit=crop&amp;w=1400&amp;q=85"/>
 <div class="source-card-body">
 <span class="source-number">02</span>
 <h2>Vízvezeték-javítás / csőszerelés</h2>
-<p><strong>Fotós / Photographer / Fotógrafo:</strong> Timur Shakerzianov</p>
+<p><strong>Fotós:</strong> Timur Shakerzianov</p>
 <div class="source-links">
-<a href="https://unsplash.com/@shaker_jpg" rel="noopener noreferrer" target="_blank">Unsplash profil →</a>
-<a href="https://unsplash.com/photos/a-man-working-on-a-pipe-in-a-wall-c314Gh8dXAo" rel="noopener noreferrer" target="_blank">Fotó / Photo →</a>
+<a href="https://unsplash.com/@shaker_jpg" rel="noopener noreferrer" target="_blank">Unsplash-profil →</a>
+<a href="https://unsplash.com/photos/a-man-working-on-a-pipe-in-a-wall-c314Gh8dXAo" rel="noopener noreferrer" target="_blank">Fotó →</a>
 </div>
 <small>Unsplash ID: c314Gh8dXAo · Unsplash License</small>
 </div>
-</article>
-<article class="source-card">
+</article><article class="source-card">
 <img alt="Fürdőszoba-szerelés / vízszerelő" src="https://images.unsplash.com/photo-1749532125405-70950966b0e5?auto=format&amp;fit=crop&amp;w=1400&amp;q=85"/>
 <div class="source-card-body">
 <span class="source-number">03</span>
 <h2>Fürdőszoba-szerelés / vízszerelő</h2>
-<p><strong>Fotós / Photographer / Fotógrafo:</strong> bhagya laxmi</p>
+<p><strong>Fotós:</strong> bhagya laxmi</p>
 <div class="source-links">
-<a href="https://unsplash.com/@bhagya_laxmi" rel="noopener noreferrer" target="_blank">Unsplash profil →</a>
-<a href="https://unsplash.com/photos/a-plumber-repairs-plumbing-in-a-bathroom-jaP5ClBdIyU" rel="noopener noreferrer" target="_blank">Fotó / Photo →</a>
+<a href="https://unsplash.com/@bhagya_laxmi" rel="noopener noreferrer" target="_blank">Unsplash-profil →</a>
+<a href="https://unsplash.com/photos/a-plumber-repairs-plumbing-in-a-bathroom-jaP5ClBdIyU" rel="noopener noreferrer" target="_blank">Fotó →</a>
 </div>
 <small>Unsplash ID: jaP5ClBdIyU · Unsplash License</small>
 </div>
-</article>
-<article class="source-card">
+</article><article class="source-card">
 <img alt="Csőhálózat / duguláselhárítás illusztráció" src="https://images.unsplash.com/photo-1683727610732-26b7b56aeec8?auto=format&amp;fit=crop&amp;w=1400&amp;q=85"/>
 <div class="source-card-body">
 <span class="source-number">04</span>
 <h2>Csőhálózat / duguláselhárítás illusztráció</h2>
-<p><strong>Fotós / Photographer / Fotógrafo:</strong> Claudio Schwarz</p>
+<p><strong>Fotós:</strong> Claudio Schwarz</p>
 <div class="source-links">
-<a href="https://unsplash.com/@purzlbaum" rel="noopener noreferrer" target="_blank">Unsplash profil →</a>
-<a href="https://unsplash.com/photos/a-wall-with-a-bunch-of-pipes-attached-to-it-SwdvC0Lj-Tk" rel="noopener noreferrer" target="_blank">Fotó / Photo →</a>
+<a href="https://unsplash.com/@purzlbaum" rel="noopener noreferrer" target="_blank">Unsplash-profil →</a>
+<a href="https://unsplash.com/photos/a-wall-with-a-bunch-of-pipes-attached-to-it-SwdvC0Lj-Tk" rel="noopener noreferrer" target="_blank">Fotó →</a>
 </div>
 <small>Unsplash ID: SwdvC0Lj-Tk · Unsplash License</small>
 </div>
-</article>
-<article class="source-card">
+</article><article class="source-card">
 <img alt="Csaptelep / fürdőszobai szerelvény" src="https://images.unsplash.com/photo-1613849925387-6e7f31f0cf40?auto=format&amp;fit=crop&amp;w=1400&amp;q=85"/>
 <div class="source-card-body">
 <span class="source-number">05</span>
 <h2>Csaptelep / fürdőszobai szerelvény</h2>
-<p><strong>Fotós / Photographer / Fotógrafo:</strong> Zac Gudakov</p>
+<p><strong>Fotós:</strong> Zac Gudakov</p>
 <div class="source-links">
-<a href="https://unsplash.com/@zacgudakov" rel="noopener noreferrer" target="_blank">Unsplash profil →</a>
-<a href="https://unsplash.com/photos/stainless-steel-faucet-on-white-ceramic-sink-cEZNJ-wk1VY" rel="noopener noreferrer" target="_blank">Fotó / Photo →</a>
+<a href="https://unsplash.com/@zacgudakov" rel="noopener noreferrer" target="_blank">Unsplash-profil →</a>
+<a href="https://unsplash.com/photos/stainless-steel-faucet-on-white-ceramic-sink-cEZNJ-wk1VY" rel="noopener noreferrer" target="_blank">Fotó →</a>
 </div>
 <small>Unsplash ID: cEZNJ-wk1VY · Unsplash License</small>
 </div>
-</article>
-<article class="source-card">
+</article><article class="source-card">
 <img alt="Vízmelegítő szerelés" src="https://images.unsplash.com/photo-1722604831786-656f0bac1502?auto=format&amp;fit=crop&amp;w=1400&amp;q=85"/>
 <div class="source-card-body">
 <span class="source-number">06</span>
 <h2>Vízmelegítő szerelés</h2>
-<p><strong>Fotós / Photographer / Fotógrafo:</strong> Alex Tyson</p>
+<p><strong>Fotós:</strong> Alex Tyson</p>
 <div class="source-links">
-<a href="https://unsplash.com/@alextyson195" rel="noopener noreferrer" target="_blank">Unsplash profil →</a>
-<a href="https://unsplash.com/photos/a-bathroom-with-a-hot-water-heater-next-to-a-closet-g2Qx3XCiIUo" rel="noopener noreferrer" target="_blank">Fotó / Photo →</a>
+<a href="https://unsplash.com/@alextyson195" rel="noopener noreferrer" target="_blank">Unsplash-profil →</a>
+<a href="https://unsplash.com/photos/a-bathroom-with-a-hot-water-heater-next-to-a-closet-g2Qx3XCiIUo" rel="noopener noreferrer" target="_blank">Fotó →</a>
 </div>
 <small>Unsplash ID: g2Qx3XCiIUo · Unsplash License</small>
 </div>
-</article>
-<article class="source-card">
+</article><article class="source-card">
 <img alt="Szerszámok / otthoni javítások" src="https://images.unsplash.com/photo-1503789146722-cf137a3c0fea?auto=format&amp;fit=crop&amp;w=1400&amp;q=85"/>
 <div class="source-card-body">
 <span class="source-number">07</span>
 <h2>Szerszámok / otthoni javítások</h2>
-<p><strong>Fotós / Photographer / Fotógrafo:</strong> Matt Artz</p>
+<p><strong>Fotós:</strong> Matt Artz</p>
 <div class="source-links">
-<a href="https://unsplash.com/@mattartz" rel="noopener noreferrer" target="_blank">Unsplash profil →</a>
-<a href="https://unsplash.com/photos/gray-adjustable-wrench-and-gray-pipe-wrench-4mAcustUNPs" rel="noopener noreferrer" target="_blank">Fotó / Photo →</a>
+<a href="https://unsplash.com/@mattartz" rel="noopener noreferrer" target="_blank">Unsplash-profil →</a>
+<a href="https://unsplash.com/photos/gray-adjustable-wrench-and-gray-pipe-wrench-4mAcustUNPs" rel="noopener noreferrer" target="_blank">Fotó →</a>
 </div>
 <small>Unsplash ID: 4mAcustUNPs · Unsplash License</small>
 </div>
-</article>
-</div>
-</section>
-<section class="sources-note">
-<div class="container">
-<h2>Megjegyzés · Note · Nota</h2>
-<p>HU: A képek illusztrációs célúak. Valódi ügyféloldalon a vállalkozás saját munkáiról készült képekre cserélhetők.<br/><br/>
-      EN: The images are used for illustration. On a real client website they can be replaced with photos of the company’s own work.<br/><br/>
-      ES: Las imágenes son ilustrativas. En la web real del cliente pueden sustituirse por fotografías de trabajos propios de la empresa.</p>
-<a class="btn btn-primary" href="index.html">← MesterFix</a>
-</div>
-</section>
+</article></div></section>
+<section class="sources-note"><div class="container">
+<h2>Megjegyzés</h2><p>A képek illusztrációs célúak. Valódi ügyféloldalon a vállalkozás saját munkáiról készült fotókra cserélhetők.</p>
+<a class="btn btn-primary" href="index.html">← Vissza a MesterFix oldalra</a>
+</div></section>
 </main>
-<footer class="footer sources-footer">
-<div class="container footer-bottom">
-<p>© 2026 MesterFix Demo</p>
-<p>Unsplash License</p>
-</div>
-</footer>
-<script>
-(function(){
- var p=location.pathname.split('/').filter(Boolean);
- var lang=(p[0]==='en'||p[0]==='hu')?p[0]:'es';
- var buttons=document.querySelectorAll('[data-lang]');
- function apply(lang){
-   document.documentElement.lang=lang;
-   document.querySelectorAll('[data-es]').forEach(function(el){
-     var v=el.getAttribute('data-'+lang);
-     if(v!==null)el.textContent=v;
-   });
-   buttons.forEach(function(b){
-     var active=b.getAttribute('data-lang')===lang;
-     b.setAttribute('aria-pressed',String(active));
-     b.classList.toggle('active',active);
-   });
-   var titles={es:'Fuentes de las imágenes',en:'Image sources',hu:'Képek forrásai'};
-   document.title=titles[lang]+' | '+document.title.split('|').slice(-1)[0].trim();
-   fetch('lang/'+lang+'.json').then(function(r){return r.ok?r.json():null;}).then(function(data){
-     if(!data)return;
-     document.querySelectorAll('header [data-i18n]').forEach(function(el){
-       var v=data[el.getAttribute('data-i18n')];
-       if(v!==undefined)el.textContent=v;
-     });
-   }).catch(function(){});
- }
- apply(lang);
- var menu=document.querySelector('.menu-button, .menu-btn');
- var nav=document.querySelector('header .nav, header nav');
- if(menu&&nav)menu.addEventListener('click',function(){
-   nav.classList.toggle('open');
-   menu.setAttribute('aria-expanded',String(nav.classList.contains('open')));
- });
-})();
-</script></body>
-</html>
+<footer class="footer sources-footer"><div class="container footer-bottom">
+<p>© 2026 MesterFix Demo</p><p>Unsplash License</p>
+</div></footer>
+</body></html>

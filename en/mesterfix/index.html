@@ -15,35 +15,29 @@
 <link rel="alternate" hreflang="en" href="https://lnkr.es/en/mesterfix/"/>
 <link rel="alternate" hreflang="hu" href="https://lnkr.es/hu/mesterfix/"/>
 <link rel="alternate" hreflang="x-default" href="https://lnkr.es/mesterfix/"/>
-<script data-mesterweb-language-routing="fixed">(function(){
-  var valid=['en','hu'];
-  var pathParts=location.pathname.split('/').filter(Boolean);
-  var forced=(valid.indexOf(pathParts[0])>=0)?pathParts[0]:'es';
+<script data-mesterweb-language-routing="mesterfix">(function(){
+  var parts=location.pathname.split('/').filter(Boolean);
+  var prefix=(parts[0]==='en'||parts[0]==='hu')?parts.shift():'';
+  var forced=prefix||'es';
   try{
     var originalGet=Storage.prototype.getItem;
     Storage.prototype.getItem=function(key){
-      if(/lang|language|idioma/i.test(String(key)))return forced;
+      if(/lang|language|idioma/i.test(String(key))) return forced;
       return originalGet.call(this,key);
     };
   }catch(e){}
   document.addEventListener('click',function(event){
     var button=event.target&&event.target.closest?event.target.closest('[data-lang]'):null;
-    if(!button)return;
+    if(!button) return;
     var selected=button.getAttribute('data-lang');
-    if(['es','en','hu'].indexOf(selected)<0)return;
+    if(selected!=='es'&&selected!=='en'&&selected!=='hu') return;
     event.preventDefault();
     event.stopImmediatePropagation();
     var route=location.pathname.split('/').filter(Boolean);
-    if(valid.indexOf(route[0])>=0)route.shift();
-    var site=route.shift();
-    if(!site)return;
-    var tail='';
-    if(route.length){
-      tail=route.join('/');
-      if(!/\.[a-z0-9]+$/i.test(route[route.length-1]))tail+='/';
-    }
-    var target='/' +(selected==='es'?'':selected+'/')+site+'/';
-    if(tail)target+=tail;
+    if(route[0]==='en'||route[0]==='hu') route.shift();
+    var site=route.shift()||'mesterfix';
+    var tail=route.length?route.join('/')+'/':'';
+    var target='/' + (selected==='es'?'':selected+'/') + site + '/' + tail;
     location.href=target+location.search+location.hash;
   },true);
 })();</script>
@@ -71,7 +65,7 @@
 <button class="active" data-lang="es" type="button">ES</button>
 <button data-lang="hu" type="button">HU</button>
 </div>
-<a class="phone" href="tel:+36301234567">📞 <span data-i18n="call_now">Hívjon most</span></a>
+<a class="phone" href="tel:+34600123456">📞 <span data-i18n="call_now">Hívjon most</span></a>
 </div>
 </div>
 </header>
@@ -84,7 +78,7 @@
 <h1 data-i18n="hero_title">Megoldjuk a vízvezeték-problémát.</h1>
 <p class="hero-description" data-i18n="hero_description">Megbízható segítség otthonoknak és vállalkozásoknak. Gyors, precíz és korrekt munkavégzés, amikor igazán szükség van rá.</p>
 <div class="hero-buttons">
-<a class="btn btn-primary" href="tel:+36301234567">📞 <span data-i18n="call_now">Hívjon most</span></a>
+<a class="btn btn-primary" href="tel:+34600123456">📞 <span data-i18n="call_now">Hívjon most</span></a>
 <a class="btn btn-secondary" data-i18n="free_quote" href="#kapcsolat">Ingyenes ajánlat</a>
 </div>
 <div class="trust-row">
@@ -98,7 +92,7 @@
 <div class="emergency-card">
 <strong data-i18n="emergency_title">🚨 Sürgős probléma?</strong>
 <span data-i18n="emergency_text">Hívjon most, és egyeztessük a lehető leggyorsabb megoldást.</span>
-<a href="tel:+36301234567">+36 30 123 4567</a>
+<a href="tel:+34600123456">+34 600 123 456</a>
 </div>
 </div>
 </div>
@@ -149,7 +143,7 @@
 <section class="urgent">
 <div class="container urgent-inner">
 <div><p class="eyebrow" data-i18n="urgent_eyebrow">SÜRGŐS VÍZSZERELÉS</p><h2 data-i18n="urgent_title">Vízszivárgás? Csőtörés? Dugulás?</h2><p data-i18n="urgent_text">Ne várjon, amíg nagyobb lesz a probléma. Hívjon minket, és egyeztessük a következő lépést.</p></div>
-<a class="btn btn-light" href="tel:+36301234567">📞 <span data-i18n="call_now">Hívjon most</span></a>
+<a class="btn btn-light" href="tel:+34600123456">📞 <span data-i18n="call_now">Hívjon most</span></a>
 </div>
 </section>
 <section class="section section-light" id="rolunk">
@@ -188,8 +182,8 @@
 </section>
 <section class="contact" id="kapcsolat">
 <div class="container contact-grid">
-<div><p class="eyebrow" data-i18n="contact_eyebrow">KAPCSOLAT</p><h2 data-i18n="contact_title">Kérjen ajánlatot!</h2><p data-i18n="contact_text">Írjon nekünk vagy hívjon telefonon. A kész ügyféloldalon ezt a részt a vállalkozás valódi elérhetőségeire lehet szabni.</p><div class="contact-actions"><a class="btn btn-primary" href="tel:+36301234567">📞 +36 30 123 4567</a><a class="btn btn-outline-light" href="mailto:info@mesterfix.hu">✉ <span data-i18n="send_email">E-mail küldése</span></a></div></div>
-<form action="#" class="contact-form" method="post" onsubmit="return demoForm(event)"><h3 data-i18n="form_title">Gyors ajánlatkérés</h3><label data-i18n="form_name" for="name">Név</label><input data-i18n-placeholder="form_name_placeholder" id="name" name="name" placeholder="Az Ön neve" required="" type="text"/><label data-i18n="form_phone" for="phone-input">Telefonszám</label><input data-i18n-placeholder="form_phone_placeholder" id="phone-input" name="phone" placeholder="+36 ..." required="" type="tel"/><label data-i18n="form_message" for="message">Miben segíthetünk?</label><textarea data-i18n-placeholder="form_message_placeholder" id="message" name="message" placeholder="Röviden írja le a problémát..." rows="4"></textarea><button class="btn btn-primary form-submit" data-i18n="form_button" type="submit">Ajánlatot kérek →</button><small data-i18n="form_note">Demo űrlap – a végleges oldalon az ügyfél e-mail címére vagy CRM rendszerébe köthető.</small></form>
+<div><p class="eyebrow" data-i18n="contact_eyebrow">KAPCSOLAT</p><h2 data-i18n="contact_title">Kérjen ajánlatot!</h2><p data-i18n="contact_text">Írjon nekünk vagy hívjon telefonon. A kész ügyféloldalon ezt a részt a vállalkozás valódi elérhetőségeire lehet szabni.</p><div class="contact-actions"><a class="btn btn-primary" href="tel:+34600123456">📞 +34 600 123 456</a><a class="btn btn-outline-light" href="mailto:info@mesterfix.hu">✉ <span data-i18n="send_email">E-mail küldése</span></a></div></div>
+<form action="#" class="contact-form" method="post" onsubmit="return demoForm(event)"><h3 data-i18n="form_title">Gyors ajánlatkérés</h3><label data-i18n="form_name" for="name">Név</label><input data-i18n-placeholder="form_name_placeholder" id="name" name="name" placeholder="Az Ön neve" required="" type="text"/><label data-i18n="form_phone" for="phone-input">Telefonszám</label><input data-i18n-placeholder="form_phone_placeholder" id="phone-input" name="phone" placeholder="+34 ..." required="" type="tel"/><label data-i18n="form_message" for="message">Miben segíthetünk?</label><textarea data-i18n-placeholder="form_message_placeholder" id="message" name="message" placeholder="Röviden írja le a problémát..." rows="4"></textarea><button class="btn btn-primary form-submit" data-i18n="form_button" type="submit">Ajánlatot kérek →</button><small data-i18n="form_note">Demo űrlap – a végleges oldalon az ügyfél e-mail címére vagy CRM rendszerébe köthető.</small></form>
 </div>
 </section>
 <section class="sales-cta" id="ajanlat">
@@ -199,7 +193,7 @@
 <footer class="footer">
 <div class="container footer-grid">
 <div><a class="logo footer-logo" href="#top">Mester<span>Fix</span></a><p data-i18n="footer_desc">Vízvezeték-szerelés • Gyors segítség • Korrekt kommunikáció</p></div>
-<div><strong data-i18n="footer_contact">Kapcsolat</strong><a href="tel:+36301234567">📞 +36 30 123 4567</a><a href="mailto:info@mesterfix.hu">✉ info@mesterfix.hu</a></div>
+<div><strong data-i18n="footer_contact">Kapcsolat</strong><a href="tel:+34600123456">📞 +34 600 123 456</a><a href="mailto:info@mesterfix.hu">✉ info@mesterfix.hu</a></div>
 <div>
 <strong data-i18n="footer_sources">Képforrások</strong>
 <a class="footer-source-link" href="image-sources.html">
@@ -209,7 +203,7 @@
 </div>
 <div class="container footer-bottom"><p data-i18n="footer_copy">© 2026 MesterFix – Vízvezeték-szerelés</p><p data-i18n="footer_demo">Ez egy bemutató / demo weboldal vízszerelőknek.</p></div>
 </footer>
-<div class="mobile-bar"><a href="tel:+36301234567">📞 <span data-i18n="mobile_call">HÍVJ MOST</span></a><a href="#kapcsolat">📝 <span data-i18n="mobile_quote">AJÁNLATKÉRÉS</span></a></div>
+<div class="mobile-bar"><a href="tel:+34600123456">📞 <span data-i18n="mobile_call">HÍVJ MOST</span></a><a href="#kapcsolat">📝 <span data-i18n="mobile_quote">AJÁNLATKÉRÉS</span></a></div>
 <script src="script.js"></script>
 </body>
 </html>
