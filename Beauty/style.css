@@ -100,24 +100,35 @@ input,textarea,select{min-width:0}
 .source-card small{display:block;color:#667085;line-height:1.5}
 @media(max-width:700px){.source-card>img{height:220px}.source-card-body,.source-body,.source-content{padding:20px}}
 
-/* Final HERO headline sizing: consistent, calmer scale in ES / EN / HU */
-.hero h1{
-  display:block !important;
+
+/* BEAUTY intro redesign: full-width headline and balanced supporting copy */
+.intro-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:24px;
+  align-items:start;
+}
+.intro-grid .micro{
+  margin:0;
+}
+.intro h2{
   width:100%;
-  max-width:860px;
-  font-size:clamp(2.6rem,4vw,4rem) !important;
-  line-height:1.04;
+  max-width:none;
+  font-size:clamp(2.25rem,4.15vw,3.8rem);
+  line-height:1.06;
   letter-spacing:-.04em;
+  margin:0;
   text-wrap:balance;
 }
-.hero h1 span,
-.hero h1 em{
-  display:inline !important;
-  margin-left:0 !important;
+.intro-grid>p:last-child{
+  width:100%;
+  max-width:780px;
+  margin:0;
 }
 @media(max-width:620px){
-  .hero h1{
-    font-size:clamp(2.2rem,8vw,3rem) !important;
-    line-height:1.06;
+  .intro-grid{gap:18px}
+  .intro h2{
+    font-size:clamp(2rem,7.4vw,2.8rem);
+    line-height:1.08;
   }
 }
