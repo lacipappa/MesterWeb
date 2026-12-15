@@ -99,3 +99,25 @@ input,textarea,select{min-width:0}
 .source-links a,.source-actions a{display:inline-flex;align-items:center;max-width:100%;padding:9px 12px;border-radius:8px;background:#1677d2;color:#fff;font-weight:800;font-size:13px}
 .source-card small{display:block;color:#667085;line-height:1.5}
 @media(max-width:700px){.source-card>img{height:220px}.source-card-body,.source-body,.source-content{padding:20px}}
+
+/* Final HERO headline sizing: consistent, calmer scale in ES / EN / HU */
+.hero h1{
+  display:block !important;
+  width:100%;
+  max-width:860px;
+  font-size:clamp(2.6rem,4vw,4rem) !important;
+  line-height:1.04;
+  letter-spacing:-.04em;
+  text-wrap:balance;
+}
+.hero h1 span,
+.hero h1 em{
+  display:inline !important;
+  margin-left:0 !important;
+}
+@media(max-width:620px){
+  .hero h1{
+    font-size:clamp(2.2rem,8vw,3rem) !important;
+    line-height:1.06;
+  }
+}
