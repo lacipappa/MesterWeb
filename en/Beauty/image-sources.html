@@ -1,34 +1,92 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>LUMÉA – Képforrások</title><link href="style.css" rel="stylesheet"/><link href="../../site-common.css?v=20261018-nyelv" rel="stylesheet"/><script defer="True" src="../../site-common.js?v=20261018-nyelv"></script><meta content="noindex, follow" name="robots"/>
+<html lang="en"><head><link href="style.css" rel="stylesheet"/><link href="../../site-common.css?v=20261018-nyelv" rel="stylesheet"/><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>LUMÉA – Képforrások</title><script defer="True" src="../../site-common.js?v=20261018-nyelv"></script><meta content="noindex, follow" name="robots"/>
 <link rel="canonical" href="https://lnkr.es/en/Beauty/image-sources.html"/>
 <link rel="alternate" hreflang="es" href="https://lnkr.es/Beauty/image-sources.html"/>
 <link rel="alternate" hreflang="en" href="https://lnkr.es/en/Beauty/image-sources.html"/>
 <link rel="alternate" hreflang="hu" href="https://lnkr.es/hu/Beauty/image-sources.html"/>
 <link rel="alternate" hreflang="x-default" href="https://lnkr.es/Beauty/image-sources.html"/>
-<script data-mesterweb-language-routing="Beauty">(function(){
-  var parts=location.pathname.split('/').filter(Boolean);
-  var prefix=(parts[0]==='en'||parts[0]==='hu')?parts.shift():'';
-  var forced=prefix||'es';
+<script data-mesterweb-language-routing="fixed">(function(){
+  var valid=['en','hu'];
+  var pathParts=location.pathname.split('/').filter(Boolean);
+  var forced=(valid.indexOf(pathParts[0])>=0)?pathParts[0]:'es';
   try{
     var originalGet=Storage.prototype.getItem;
     Storage.prototype.getItem=function(key){
-      if(/lang|language|idioma/i.test(String(key))) return forced;
+      if(/lang|language|idioma/i.test(String(key)))return forced;
       return originalGet.call(this,key);
     };
   }catch(e){}
   document.addEventListener('click',function(event){
     var button=event.target&&event.target.closest?event.target.closest('[data-lang]'):null;
-    if(!button) return;
+    if(!button)return;
     var selected=button.getAttribute('data-lang');
-    if(selected!=='es'&&selected!=='en'&&selected!=='hu') return;
+    if(['es','en','hu'].indexOf(selected)<0)return;
     event.preventDefault();
     event.stopImmediatePropagation();
     var route=location.pathname.split('/').filter(Boolean);
-    if(route[0]==='en'||route[0]==='hu') route.shift();
-    var site=route.shift()||'Beauty';
-    var tail=route.length?route.join('/')+'/':'';
-    var target='/' + (selected==='es'?'':selected+'/') + site + '/' + tail;
+    if(valid.indexOf(route[0])>=0)route.shift();
+    var site=route.shift();
+    if(!site)return;
+    var tail='';
+    if(route.length){
+      tail=route.join('/');
+      if(!/\.[a-z0-9]+$/i.test(route[route.length-1]))tail+='/';
+    }
+    var target='/' +(selected==='es'?'':selected+'/')+site+'/';
+    if(tail)target+=tail;
     location.href=target+location.search+location.hash;
   },true);
 })();</script>
-</head><body class="sources-page"><header class="source-head"><div class="container source-nav"><a class="logo" href="index.html">LUMÉA<span>•</span></a><a class="source-back" href="index.html">← Vissza / Back / Volver</a></div></header><main><section class="sources-hero"><div class="container"><p class="micro">LUMÉA HAIR &amp; BEAUTY</p><h1>Képforrások · Image credits · Créditos de imágenes</h1><p>HU: A demóoldalon használt Unsplash képek nyilvános forráslistája.<br/>EN: Public source list for the Unsplash images used on this demo website.<br/>ES: Lista pública de fuentes de las imágenes de Unsplash utilizadas en esta web demo.</p></div></section><section class="section"><div class="container sources-grid"><article class="source-card"><img alt="Modern hair salon interior" src="https://images.unsplash.com/photo-1706629503603-e47c37722776?auto=format&amp;fit=crop&amp;fm=jpg&amp;q=88&amp;w=2400"/><div class="source-body"><span class="micro dark">01</span><h2>Modern hair salon interior</h2><p><strong>Fotós / Photographer / Fotógrafo:</strong> Tile Merchant Ireland</p><div class="source-links"><a href="https://unsplash.com/@tilemerchant" rel="noopener noreferrer" target="_blank">Unsplash profil →</a><a href="https://unsplash.com/photos/a-room-with-a-bunch-of-chairs-and-lights-4hWaTsyoNaM" rel="noopener noreferrer" target="_blank">Fotó / Photo →</a></div><small>Unsplash ID: 4hWaTsyoNaM · Free to use under the Unsplash License</small></div></article><article class="source-card"><img alt="Hair styling" src="https://unsplash.com/photos/bDqzUic9Y68/download?force=true&amp;w=1400"/><div class="source-body"><span class="micro dark">02</span><h2>Hair styling</h2><p><strong>Fotós / Photographer / Fotógrafo:</strong> Alexander Mass</p><div class="source-links"><a href="https://unsplash.com/@alexandermassph" rel="noopener noreferrer" target="_blank">Unsplash profil →</a><a href="https://unsplash.com/photos/a-tattooed-hairstylist-styles-a-womans-hair-bDqzUic9Y68" rel="noopener noreferrer" target="_blank">Fotó / Photo →</a></div><small>Unsplash ID: bDqzUic9Y68 · Free to use under the Unsplash License</small></div></article><article class="source-card"><img alt="Facial treatment" src="https://unsplash.com/photos/RbIcMsh0NSk/download?force=true&amp;w=1400"/><div class="source-body"><span class="micro dark">03</span><h2>Facial treatment</h2><p><strong>Fotós / Photographer / Fotógrafo:</strong> kimia kazemi</p><div class="source-links"><a href="https://unsplash.com/@kimia_kazemi" rel="noopener noreferrer" target="_blank">Unsplash profil →</a><a href="https://unsplash.com/photos/a-person-receiving-a-facial-treatment-RbIcMsh0NSk" rel="noopener noreferrer" target="_blank">Fotó / Photo →</a></div><small>Unsplash ID: RbIcMsh0NSk · Free to use under the Unsplash License</small></div></article><article class="source-card"><img alt="Lash treatment" src="https://unsplash.com/photos/ToLhVLEbiRg/download?force=true&amp;w=1400"/><div class="source-body"><span class="micro dark">04</span><h2>Lash treatment</h2><p><strong>Fotós / Photographer / Fotógrafo:</strong> Cipriano Bala</p><div class="source-links"><a href="https://unsplash.com/@qcrllz" rel="noopener noreferrer" target="_blank">Unsplash profil →</a><a href="https://unsplash.com/photos/beautician-applying-eyelash-extensions-to-a-client-ToLhVLEbiRg" rel="noopener noreferrer" target="_blank">Fotó / Photo →</a></div><small>Unsplash ID: ToLhVLEbiRg · Free to use under the Unsplash License</small></div></article><article class="source-card"><img alt="Make-up" src="https://unsplash.com/photos/24x4t3pFvUk/download?force=true&amp;w=1400"/><div class="source-body"><span class="micro dark">05</span><h2>Make-up</h2><p><strong>Fotós / Photographer / Fotógrafo:</strong> Rodrigo Rodrigues | WOLF Λ R T</p><div class="source-links"><a href="https://unsplash.com/@wolfart32" rel="noopener noreferrer" target="_blank">Unsplash profil →</a><a href="https://unsplash.com/photos/woman-smiling-while-applying-eyelashes-with-a-brush-24x4t3pFvUk" rel="noopener noreferrer" target="_blank">Fotó / Photo →</a></div><small>Unsplash ID: 24x4t3pFvUk · Free to use under the Unsplash License</small></div></article><article class="source-card"><img alt="Salon stylist" src="https://unsplash.com/photos/UnSFmJCCrW0/download?force=true&amp;w=1400"/><div class="source-body"><span class="micro dark">06</span><h2>Salon stylist</h2><p><strong>Fotós / Photographer / Fotógrafo:</strong> Land O'Lakes, Inc.</p><div class="source-links"><a href="https://unsplash.com/@landolakesinc" rel="noopener noreferrer" target="_blank">Unsplash profil →</a><a href="https://unsplash.com/photos/stylist-drapes-client-with-a-black-cape-in-salon-UnSFmJCCrW0" rel="noopener noreferrer" target="_blank">Fotó / Photo →</a></div><small>Unsplash ID: UnSFmJCCrW0 · Free to use under the Unsplash License</small></div></article></div></section></main><footer><div class="container footer-bottom"><span>© 2026 LUMÉA Demo</span><span>Unsplash License</span></div></footer></body></html>
+</head><body class="sources-page"><header class="site-header">
+<div class="container nav">
+<a class="logo" href="index.html#top">LUMÉA<span>•</span></a>
+<nav>
+<a data-i18n="nav_services" href="index.html#services">Szolgáltatások</a>
+<a data-i18n="nav_prices" href="index.html#prices">Árak</a>
+<a data-i18n="nav_studio" href="index.html#studio">A szalon</a>
+<a href="index.html#faq">FAQ</a>
+</nav>
+<div class="nav-tools">
+<div class="lang">
+<button data-lang="hu">HU</button>
+<button data-lang="en">EN</button>
+<button class="active" data-lang="es">ES</button>
+</div>
+<a class="book-pill" data-i18n="nav_book" href="index.html#booking">Időpontkérés</a>
+</div>
+</div>
+</header><main><section class="sources-hero"><div class="container"><p class="micro">LUMÉA HAIR &amp; BEAUTY</p><h1>Képforrások · Image credits · Créditos de imágenes</h1><p>HU: A demóoldalon használt Unsplash képek nyilvános forráslistája.<br/>EN: Public source list for the Unsplash images used on this demo website.<br/>ES: Lista pública de fuentes de las imágenes de Unsplash utilizadas en esta web demo.</p></div></section><section class="section"><div class="container sources-grid"><article class="source-card"><img alt="Modern hair salon interior" src="https://images.unsplash.com/photo-1706629503603-e47c37722776?auto=format&amp;fit=crop&amp;fm=jpg&amp;q=88&amp;w=2400"/><div class="source-body"><span class="micro dark">01</span><h2>Modern hair salon interior</h2><p><strong>Fotós / Photographer / Fotógrafo:</strong> Tile Merchant Ireland</p><div class="source-links"><a href="https://unsplash.com/@tilemerchant" rel="noopener noreferrer" target="_blank">Unsplash profil →</a><a href="https://unsplash.com/photos/a-room-with-a-bunch-of-chairs-and-lights-4hWaTsyoNaM" rel="noopener noreferrer" target="_blank">Fotó / Photo →</a></div><small>Unsplash ID: 4hWaTsyoNaM · Free to use under the Unsplash License</small></div></article><article class="source-card"><img alt="Hair styling" src="https://unsplash.com/photos/bDqzUic9Y68/download?force=true&amp;w=1400"/><div class="source-body"><span class="micro dark">02</span><h2>Hair styling</h2><p><strong>Fotós / Photographer / Fotógrafo:</strong> Alexander Mass</p><div class="source-links"><a href="https://unsplash.com/@alexandermassph" rel="noopener noreferrer" target="_blank">Unsplash profil →</a><a href="https://unsplash.com/photos/a-tattooed-hairstylist-styles-a-womans-hair-bDqzUic9Y68" rel="noopener noreferrer" target="_blank">Fotó / Photo →</a></div><small>Unsplash ID: bDqzUic9Y68 · Free to use under the Unsplash License</small></div></article><article class="source-card"><img alt="Facial treatment" src="https://unsplash.com/photos/RbIcMsh0NSk/download?force=true&amp;w=1400"/><div class="source-body"><span class="micro dark">03</span><h2>Facial treatment</h2><p><strong>Fotós / Photographer / Fotógrafo:</strong> kimia kazemi</p><div class="source-links"><a href="https://unsplash.com/@kimia_kazemi" rel="noopener noreferrer" target="_blank">Unsplash profil →</a><a href="https://unsplash.com/photos/a-person-receiving-a-facial-treatment-RbIcMsh0NSk" rel="noopener noreferrer" target="_blank">Fotó / Photo →</a></div><small>Unsplash ID: RbIcMsh0NSk · Free to use under the Unsplash License</small></div></article><article class="source-card"><img alt="Lash treatment" src="https://unsplash.com/photos/ToLhVLEbiRg/download?force=true&amp;w=1400"/><div class="source-body"><span class="micro dark">04</span><h2>Lash treatment</h2><p><strong>Fotós / Photographer / Fotógrafo:</strong> Cipriano Bala</p><div class="source-links"><a href="https://unsplash.com/@qcrllz" rel="noopener noreferrer" target="_blank">Unsplash profil →</a><a href="https://unsplash.com/photos/beautician-applying-eyelash-extensions-to-a-client-ToLhVLEbiRg" rel="noopener noreferrer" target="_blank">Fotó / Photo →</a></div><small>Unsplash ID: ToLhVLEbiRg · Free to use under the Unsplash License</small></div></article><article class="source-card"><img alt="Make-up" src="https://unsplash.com/photos/24x4t3pFvUk/download?force=true&amp;w=1400"/><div class="source-body"><span class="micro dark">05</span><h2>Make-up</h2><p><strong>Fotós / Photographer / Fotógrafo:</strong> Rodrigo Rodrigues | WOLF Λ R T</p><div class="source-links"><a href="https://unsplash.com/@wolfart32" rel="noopener noreferrer" target="_blank">Unsplash profil →</a><a href="https://unsplash.com/photos/woman-smiling-while-applying-eyelashes-with-a-brush-24x4t3pFvUk" rel="noopener noreferrer" target="_blank">Fotó / Photo →</a></div><small>Unsplash ID: 24x4t3pFvUk · Free to use under the Unsplash License</small></div></article><article class="source-card"><img alt="Salon stylist" src="https://unsplash.com/photos/UnSFmJCCrW0/download?force=true&amp;w=1400"/><div class="source-body"><span class="micro dark">06</span><h2>Salon stylist</h2><p><strong>Fotós / Photographer / Fotógrafo:</strong> Land O'Lakes, Inc.</p><div class="source-links"><a href="https://unsplash.com/@landolakesinc" rel="noopener noreferrer" target="_blank">Unsplash profil →</a><a href="https://unsplash.com/photos/stylist-drapes-client-with-a-black-cape-in-salon-UnSFmJCCrW0" rel="noopener noreferrer" target="_blank">Fotó / Photo →</a></div><small>Unsplash ID: UnSFmJCCrW0 · Free to use under the Unsplash License</small></div></article></div></section></main><footer><div class="container footer-bottom"><span>© 2026 LUMÉA Demo</span><span>Unsplash License</span></div></footer><script>
+(function(){
+ var p=location.pathname.split('/').filter(Boolean);
+ var lang=(p[0]==='en'||p[0]==='hu')?p[0]:'es';
+ var buttons=document.querySelectorAll('[data-lang]');
+ function apply(lang){
+   document.documentElement.lang=lang;
+   document.querySelectorAll('[data-es]').forEach(function(el){
+     var v=el.getAttribute('data-'+lang);
+     if(v!==null)el.textContent=v;
+   });
+   buttons.forEach(function(b){
+     var active=b.getAttribute('data-lang')===lang;
+     b.setAttribute('aria-pressed',String(active));
+     b.classList.toggle('active',active);
+   });
+   var titles={es:'Fuentes de las imágenes',en:'Image sources',hu:'Képek forrásai'};
+   document.title=titles[lang]+' | '+document.title.split('|').slice(-1)[0].trim();
+   fetch('lang/'+lang+'.json').then(function(r){return r.ok?r.json():null;}).then(function(data){
+     if(!data)return;
+     document.querySelectorAll('header [data-i18n]').forEach(function(el){
+       var v=data[el.getAttribute('data-i18n')];
+       if(v!==undefined)el.textContent=v;
+     });
+   }).catch(function(){});
+ }
+ apply(lang);
+ var menu=document.querySelector('.menu-button, .menu-btn');
+ var nav=document.querySelector('header .nav, header nav');
+ if(menu&&nav)menu.addEventListener('click',function(){
+   nav.classList.toggle('open');
+   menu.setAttribute('aria-expanded',String(nav.classList.contains('open')));
+ });
+})();
+</script></body></html>
