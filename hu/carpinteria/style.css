@@ -3,3 +3,25 @@
 @media(max-width:900px){.site-header{grid-template-columns:1fr auto auto;min-height:84px}.brand{justify-self:start}.brand small{display:none}.menu-toggle{display:block;grid-column:2;width:42px;height:38px;padding:9px}.menu-toggle span{display:block;width:24px;height:1px;background:#fff;margin:7px}.main-nav{position:absolute;top:84px;left:0;right:0;background:var(--brown);display:none;flex-direction:column;gap:0;padding:15px 22px}.main-nav.open{display:flex}.main-nav a{padding:14px 0;border-bottom:1px solid rgba(255,255,255,.12)}.language-switcher{grid-column:3;margin-left:10px}.service-ticker span:nth-of-type(n+4),.service-ticker i:nth-of-type(n+3){display:none}.split-heading,.contact-cta{align-items:flex-start;flex-direction:column}.value-grid{grid-template-columns:1fr 1fr}.process-section{grid-template-columns:1fr}.process-image{min-height:520px}.faq-section{grid-template-columns:1fr;gap:45px}.footer{grid-template-columns:1.4fr 1fr}.footer>div:last-of-type{grid-column:1/-1}}
 @media(max-width:620px){.site-header{padding-inline:15px}.brand strong{font-size:.85rem}.brand span{font-size:1.4rem}.language-switcher button{font-size:.6rem;padding:5px}.hero{min-height:700px}.hero h1{font-size:2.75rem}.hero-copy{font-size:.96rem}.service-ticker{gap:15px;padding:18px 8px;font-size:.8rem}.section{padding:82px 0}.section h2,.values-section h2,.process-copy h2,.contact-cta h2{font-size:2.45rem}.intro-grid{grid-template-columns:1fr;gap:24px;margin-top:45px}.portrait-image{height:450px}.wide-image{grid-column:1;height:300px}.value-grid{grid-template-columns:1fr}.value-card{margin-right:0}.service-grid{grid-template-columns:1fr}.service-card img{height:300px}.process-image{min-height:390px}.process-copy{padding:75px 20px}.project-grid{grid-template-columns:1fr;grid-template-rows:repeat(3,420px)}.project.large{grid-row:auto}.faq-section{gap:35px}.contact-cta{padding-top:75px;padding-bottom:75px}.footer{grid-template-columns:1fr}.footer>div:last-of-type{grid-column:auto}.menu-toggle{width:34px}.menu-toggle span{width:20px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}}
+
+/* Persistent contrast panel for the language selector on both dark and light sections. */
+.site-header .language-switcher{
+  position:relative;
+  z-index:20;
+  background:rgba(38,28,21,.82);
+  padding:6px 8px;
+  border:1px solid rgba(255,255,255,.28);
+  border-radius:999px;
+  box-shadow:0 4px 16px rgba(0,0,0,.22);
+}
+.site-header .language-switcher button{
+  min-width:34px;
+  border:1px solid rgba(255,255,255,.55);
+  border-radius:999px;
+  color:#fff;
+}
+.site-header .language-switcher button.active{
+  background:#fff;
+  color:var(--ink);
+  border-color:#fff;
+}
