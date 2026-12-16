@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <base href="/en/peluqueria-hero/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Aura Cobre Hair Studio: corte, color, tratamientos y peinados personalizados en Alicante.">
+  <meta name="theme-color" content="#251a2d">
+  <meta name="robots" content="noindex,follow">
+  <title>Aura Cobre | Hair Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+<script id="mesterweb-preview-language-sync">
+(function () {
+  try {
+    var requested = new URLSearchParams(window.location.search).get("lang");
+    if (!["es", "en", "hu"].includes(requested)) return;
+    var originalGetItem = Storage.prototype.getItem;
+    var used = false;
+    Storage.prototype.getItem = function (key) {
+      if (!used && typeof key === "string" && /(lang|language)/i.test(key)) {
+        used = true;
+        Storage.prototype.getItem = originalGetItem;
+        return requested;
+      }
+      return originalGetItem.call(this, key);
+    };
+  } catch (error) {
+    // If storage is unavailable, the demo keeps its own default language.
+  }
+})();
+</script>
+
+<link rel="canonical" href="https://lnkr.es/en/peluqueria-hero/">
+<link rel="alternate" hreflang="es" href="https://lnkr.es/peluqueria-hero/">
+<link rel="alternate" hreflang="en" href="https://lnkr.es/en/peluqueria-hero/">
+<link rel="alternate" hreflang="hu" href="https://lnkr.es/hu/peluqueria-hero/">
+<link rel="alternate" hreflang="x-default" href="https://lnkr.es/peluqueria-hero/">
+<script id="mesterweb-hero-folder-language-routing">
+(function () {
+  try {
+    var originalGetItem = Storage.prototype.getItem;
+    Storage.prototype.getItem = function (key) {
+      if (typeof key === "string" && /(lang|language)/i.test(key)) {
+        Storage.prototype.getItem = originalGetItem;
+        return "en";
+      }
+      return originalGetItem.call(this, key);
+    };
+  } catch (e) {}
+  document.addEventListener("click", function (event) {
+    var control = event.target.closest("[data-lang]");
+    if (!control) return;
+    var targetLang = control.getAttribute("data-lang");
+    if (!["es", "en", "hu"].includes(targetLang)) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    var prefix = targetLang === "es" ? "" : targetLang + "/";
+    window.location.href = "/" + prefix + "peluqueria-hero/";
+  }, true);
+})();
+</script>
+
+</head>
+<body>
+  <header class="header">
+    <a class="brand" href="#inicio" aria-label="Aura Cobre Hair Studio">
+      <span class="brand-mark">A<span>✳</span></span>
+      <span class="brand-copy"><b>AURA <i>COBRE</i></b><small data-i18n="brandSub">HAIR STUDIO · ALICANTE</small></span>
+    </a>
+    <nav class="navigation" aria-label="Main navigation">
+      <a href="#servicios" data-i18n="navServices">Servicios</a>
+      <a href="#contacto" data-i18n="navContact">Contacto</a>
+    </nav>
+    <div class="languages" aria-label="Language selector">
+      <button class="lang active" type="button" data-lang="es" aria-pressed="true">ES</button>
+      <button class="lang" type="button" data-lang="en" aria-pressed="false">EN</button>
+      <button class="lang" type="button" data-lang="hu" aria-pressed="false">HU</button>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-star">✳</span><span data-i18n="eyebrow">CORTE · COLOR · CUIDADO</span></p>
+        <h1 data-i18n="heroTitle">Tu cabello. Tu firma.</h1>
+        <p class="hero-lead" data-i18n="heroText">Un estilo que habla de ti. Escuchamos tus ideas y creamos cortes, color y tratamientos pensados para tu cabello y tu día a día.</p>
+        <div class="hero-actions">
+          <a class="button button-main" href="#contacto"><span data-i18n="heroButton">Pedir una cita</span><i>↗</i></a>
+          <a class="button button-quiet" href="#servicios" data-i18n="heroSecondary">Descubrir servicios</a>
+        </div>
+
+        <div class="contact-panel" id="contacto">
+          <p class="contact-heading"><span></span><b data-i18n="contactEyebrow">RESERVA TU MOMENTO</b></p>
+          <div class="contact-links">
+            <a class="contact-link phone" href="tel:+34600345678">
+              <span class="contact-icon">↗</span>
+              <span><small data-i18n="phoneLabel">TELÉFONO</small><b>+34 600 34 56 78</b></span>
+            </a>
+            <a class="contact-link whatsapp" href="https://wa.me/34600345678" target="_blank" rel="noopener noreferrer">
+              <span class="contact-icon">◉</span>
+              <span><small data-i18n="whatsappLabel">WHATSAPP</small><b>WhatsApp</b></span>
+            </a>
+            <a class="contact-link email" href="mailto:citas@example.com">
+              <span class="contact-icon">✉</span>
+              <span><small data-i18n="emailLabel">EMAIL</small><b>citas@example.com</b></span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="visual-backdrop"></div>
+        <div class="photo-main">
+          <img src="https://unsplash.com/photos/Xr12kfinkYA/download?force=true&w=1700" alt="Estilista cortando el cabello de una clienta" fetchpriority="high">
+          <div class="photo-shade"></div>
+          <div class="photo-caption"><span class="caption-no">01</span><b data-i18n="imageLabel">TU ESTILO, SIN REGLAS</b></div>
+        </div>
+        <div class="photo-detail">
+          <img src="https://unsplash.com/photos/u-jq0g_ZdZE/download?force=true&w=800" alt="Interior elegante de un salón de peluquería">
+        </div>
+        <div class="floating-note"><span>✦</span><b data-i18n="imageNote">Una nueva versión de ti</b></div>
+        <div class="vertical-label" aria-hidden="true">AURA / COBRE / HAIR</div>
+      </div>
+    </section>
+
+    <section class="services" id="servicios">
+      <div class="services-heading">
+        <p data-i18n="servicesEyebrow">EL MENÚ DEL ESTUDIO</p>
+        <h2 data-i18n="servicesTitle">Un buen look empieza aquí</h2>
+      </div>
+      <div class="service-list">
+        <article class="service-item"><span class="service-no">01</span><b data-i18n="s1Title">Corte y estilo</b><strong data-i18n="s1Price">Desde 28 €</strong></article>
+        <article class="service-item"><span class="service-no">02</span><b data-i18n="s2Title">Color y reflejos</b><strong data-i18n="s2Price">Desde 45 €</strong></article>
+        <article class="service-item"><span class="service-no">03</span><b data-i18n="s3Title">Tratamientos</b><strong data-i18n="s3Price">Desde 25 €</strong></article>
+        <article class="service-item"><span class="service-no">04</span><b data-i18n="s4Title">Peinados y eventos</b><strong data-i18n="s4Price">Según propuesta</strong></article>
+      </div>
+      <p class="price-note" data-i18n="priceNote">Precios orientativos y ficticios para esta web de demostración.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="footer-brand" href="#inicio"><span class="footer-symbol">A</span> AURA COBRE</a>
+    <p data-i18n="footerText">Corte, color y cuidado con una mirada personal.</p>
+    <small data-i18n="demoNote">Aura Cobre y los datos de contacto son ficticios para esta web de demostración.</small>
+    <small>© <span id="year"></span> Aura Cobre · Demo</small>
+  </footer>
+
+  <a class="mobile-whatsapp" href="https://wa.me/34600345678" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">◉ <span>WhatsApp</span></a>
+  <script src="script.js"></script>
+</body>
+</html>
