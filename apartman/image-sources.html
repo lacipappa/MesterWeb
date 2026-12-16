@@ -36,7 +36,7 @@
     var route=location.pathname.split('/').filter(Boolean);
     if(route[0]==='en'||route[0]==='hu') route.shift();
     var site=route.shift()||'apartman';
-    var tail=route.length?route.join('/')+'/':'';
+    var tail=route.length?route.join(''):'';
     var target='/' + (selected==='es'?'':selected+'/') + site + '/' + tail;
     location.href=target+location.search+location.hash;
   },true);
