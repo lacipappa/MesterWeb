@@ -13,36 +13,22 @@
 <link rel="alternate" hreflang="en" href="https://lnkr.es/en/electricista/"/>
 <link rel="alternate" hreflang="hu" href="https://lnkr.es/hu/electricista/"/>
 <link rel="alternate" hreflang="x-default" href="https://lnkr.es/electricista/"/>
-<script data-mesterweb-language-routing="fixed">(function(){
-  var valid=['en','hu'];
-  var pathParts=location.pathname.split('/').filter(Boolean);
-  var forced=(valid.indexOf(pathParts[0])>=0)?pathParts[0]:'es';
-  try{
-    var originalGet=Storage.prototype.getItem;
-    Storage.prototype.getItem=function(key){
-      if(/lang|language|idioma/i.test(String(key)))return forced;
-      return originalGet.call(this,key);
-    };
-  }catch(e){}
+<script data-mesterweb-language-routing="electricista">(function(){
+  var parts=location.pathname.split('/').filter(Boolean);
+  var lang=(parts[0]==='en'||parts[0]==='hu')?parts[0]:'es';
+  try { localStorage.setItem('voltex_lang', lang); } catch(e) {}
   document.addEventListener('click',function(event){
     var button=event.target&&event.target.closest?event.target.closest('[data-lang]'):null;
-    if(!button)return;
+    if(!button) return;
     var selected=button.getAttribute('data-lang');
-    if(['es','en','hu'].indexOf(selected)<0)return;
-    event.preventDefault();
-    event.stopImmediatePropagation();
+    if(['es','en','hu'].indexOf(selected)===-1) return;
+    event.preventDefault(); event.stopImmediatePropagation();
     var route=location.pathname.split('/').filter(Boolean);
-    if(valid.indexOf(route[0])>=0)route.shift();
-    var site=route.shift();
-    if(!site)return;
-    var tail='';
-    if(route.length){
-      tail=route.join('/');
-      if(!/\.[a-z0-9]+$/i.test(route[route.length-1]))tail+='/';
-    }
-    var target='/' +(selected==='es'?'':selected+'/')+site+'/';
-    if(tail)target+=tail;
-    location.href=target+location.search+location.hash;
+    if(route[0]==='en'||route[0]==='hu') route.shift();
+    var site=route.shift()||'electricista';
+    var tail=route.length?route.join('/')+'/':'';
+    var prefix=selected==='es'?'':selected+'/';
+    location.href='/'+prefix+site+'/'+tail+location.search+location.hash;
   },true);
 })();</script>
 </head>
