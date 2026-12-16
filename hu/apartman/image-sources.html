@@ -1,162 +1,138 @@
 <!DOCTYPE html>
 
 <html lang="hu">
-<head><link href="/hu/apartman/style.css" rel="stylesheet"/><link href="../../site-common.css?v=20261018-nyelv" rel="stylesheet"/>
+<head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="Fuentes de las imágenes utilizadas en la demo CostaLuz Apartamento." name="description"/>
+<meta content="A CostaLuz apartmanbemutatóban használt képek forrásai és fotósai." name="description"/>
 <meta content="#0B5D7A" name="theme-color"/>
-<title>Képforrások · Image credits · Créditos de imágenes | CostaLuz</title>
+<title>Képforrások | CostaLuz</title>
 <link href="https://images.unsplash.com" rel="preconnect"/>
-
-<script defer="True" src="../../site-common.js?v=20261018-nyelv"></script><meta content="noindex, follow" name="robots"/>
+<link href="/hu/apartman/style.css" rel="stylesheet"/>
+<link href="../../site-common.css?v=20261018-nyelv" rel="stylesheet"/><script defer="True" src="../../site-common.js?v=20261018-nyelv"></script><meta content="noindex, follow" name="robots"/>
 <link rel="canonical" href="https://lnkr.es/hu/apartman/image-sources.html"/>
 <link rel="alternate" hreflang="es" href="https://lnkr.es/apartman/image-sources.html"/>
 <link rel="alternate" hreflang="en" href="https://lnkr.es/en/apartman/image-sources.html"/>
 <link rel="alternate" hreflang="hu" href="https://lnkr.es/hu/apartman/image-sources.html"/>
 <link rel="alternate" hreflang="x-default" href="https://lnkr.es/apartman/image-sources.html"/>
-<script data-mesterweb-language-routing="fixed">(function(){
-  var valid=['en','hu'];
-  var pathParts=location.pathname.split('/').filter(Boolean);
-  var forced=(valid.indexOf(pathParts[0])>=0)?pathParts[0]:'es';
+<script data-mesterweb-language-routing="apartman">(function(){
+  var parts=location.pathname.split('/').filter(Boolean);
+  var prefix=(parts[0]==='en'||parts[0]==='hu')?parts.shift():'';
+  var forced=prefix||'es';
   try{
     var originalGet=Storage.prototype.getItem;
     Storage.prototype.getItem=function(key){
-      if(/lang|language|idioma/i.test(String(key)))return forced;
+      if(/lang|language|idioma/i.test(String(key))) return forced;
       return originalGet.call(this,key);
     };
   }catch(e){}
   document.addEventListener('click',function(event){
     var button=event.target&&event.target.closest?event.target.closest('[data-lang]'):null;
-    if(!button)return;
+    if(!button) return;
     var selected=button.getAttribute('data-lang');
-    if(['es','en','hu'].indexOf(selected)<0)return;
+    if(selected!=='es'&&selected!=='en'&&selected!=='hu') return;
     event.preventDefault();
     event.stopImmediatePropagation();
     var route=location.pathname.split('/').filter(Boolean);
-    if(valid.indexOf(route[0])>=0)route.shift();
-    var site=route.shift();
-    if(!site)return;
-    var tail='';
-    if(route.length){
-      tail=route.join('/');
-      if(!/\.[a-z0-9]+$/i.test(route[route.length-1]))tail+='/';
-    }
-    var target='/' +(selected==='es'?'':selected+'/')+site+'/';
-    if(tail)target+=tail;
+    if(route[0]==='en'||route[0]==='hu') route.shift();
+    var site=route.shift()||'apartman';
+    var tail=route.length?route.join('/')+'/':'';
+    var target='/' + (selected==='es'?'':selected+'/') + site + '/' + tail;
     location.href=target+location.search+location.hash;
   },true);
 })();</script>
 </head>
 <body class="sources-page">
 <header class="header">
-<div class="container nav">
-<a aria-label="CostaLuz" class="logo" href="index.html#top">Costa<span>Luz</span></a>
-<nav>
-<a data-i18n="nav_apartment" href="index.html#apartment">Apartamento</a>
-<a data-i18n="nav_gallery" href="index.html#gallery">Galería</a>
-<a data-i18n="nav_amenities" href="index.html#amenities">Servicios</a>
-<a data-i18n="nav_location" href="index.html#location">Ubicación</a>
-<a data-i18n="nav_faq" href="index.html#faq">FAQ</a>
-</nav>
-<div class="nav-right">
-<div aria-label="Language selector" class="lang-switcher">
-<button class="active" data-lang="es">ES</button>
-<button data-lang="en">EN</button>
-<button data-lang="hu">HU</button>
-</div>
-<a class="btn btn-small" data-i18n="nav_book" href="index.html#booking">Reservar</a>
-</div>
+<div class="container sources-nav">
+<a aria-label="CostaLuz" class="logo" href="/hu/apartman/">Costa<span>Luz</span></a>
+<a class="sources-back" href="/hu/apartman/">← Vissza</a>
 </div>
 </header>
 <main>
 <section class="sources-hero">
 <div class="container narrow">
-<p class="eyebrow">COSTALUZ APARTAMENTO</p>
-<h1>Képforrások · Image credits · Créditos de imágenes</h1>
+<p class="eyebrow">COSTALUZ APARTMAN</p>
+<h1>Képforrások</h1>
 <p>
-          HU: A demo oldalon használt képek forrásai és fotósai.<br/>
-          EN: Sources and photographers of the images used on this demo website.<br/>
-          ES: Fuentes y fotógrafos de las imágenes utilizadas en esta web de demostración.
+          A bemutató weboldalon használt képek forrásai és fotósai.
         </p>
 </div>
 </section>
 <section class="section section-soft">
 <div class="container sources-grid">
 <article class="source-card">
-<img alt="Vista al mar desde Altea" src="https://images.unsplash.com/photo-1686953377385-c26161ce0971?auto=format&amp;fit=crop&amp;w=900&amp;q=82"/>
+<img alt="Tengeri kilátás Altea városából" src="https://images.unsplash.com/photo-1686953377385-c26161ce0971?auto=format&amp;fit=crop&amp;w=900&amp;q=82"/>
 <div class="source-card-body">
 <span class="source-number">01</span>
-<h2>Hero / tengeri kilátás · Altea, Spain</h2>
-<p><strong>Fotós / Photographer:</strong> Alejandro Hikari</p>
+<h2>Tengeri kilátás · Altea, Spanyolország</h2>
+<p><strong>Fotós:</strong> Alejandro Hikari</p>
 <div class="source-links">
-<a href="https://unsplash.com/@kareraisu" rel="noopener noreferrer" target="_blank">Unsplash profil →</a>
-<a href="https://unsplash.com/photos/a-balcony-with-a-view-of-the-ocean-YWF9sR7b5dE" rel="noopener noreferrer" target="_blank">Fotó oldala →</a>
+<a href="https://unsplash.com/@kareraisu" rel="noopener noreferrer" target="_blank">Unsplash-profil →</a>
+<a href="https://unsplash.com/photos/a-balcony-with-a-view-of-the-ocean-YWF9sR7b5dE" rel="noopener noreferrer" target="_blank">A fotó oldala →</a>
 </div>
-<small>Azonosító / ID: YWF9sR7b5dE · Unsplash License</small>
+<small>Azonosító: YWF9sR7b5dE · Unsplash-licenc</small>
 </div>
 </article>
 <article class="source-card">
-<img alt="Modern kitchen and living room" src="https://images.unsplash.com/photo-1723470917105-d175964de3f9?auto=format&amp;fit=crop&amp;w=900&amp;q=82"/>
+<img alt="Modern konyha és nappali" src="https://images.unsplash.com/photo-1723470917105-d175964de3f9?auto=format&amp;fit=crop&amp;w=900&amp;q=82"/>
 <div class="source-card-body">
 <span class="source-number">02</span>
-<h2>Konyha + nappali · Kitchen &amp; living room</h2>
-<p><strong>Fotós / Photographer:</strong> Alex Tyson</p>
+<h2>Konyha és nappali</h2>
+<p><strong>Fotós:</strong> Alex Tyson</p>
 <div class="source-links">
-<a href="https://unsplash.com/@alextyson195" rel="noopener noreferrer" target="_blank">Unsplash profil →</a>
-<a href="https://unsplash.com/photos/a-large-open-floor-plan-with-a-kitchen-and-living-room-OohD4cW9R7M" rel="noopener noreferrer" target="_blank">Fotó oldala →</a>
+<a href="https://unsplash.com/@alextyson195" rel="noopener noreferrer" target="_blank">Unsplash-profil →</a>
+<a href="https://unsplash.com/photos/a-large-open-floor-plan-with-a-kitchen-and-living-room-OohD4cW9R7M" rel="noopener noreferrer" target="_blank">A fotó oldala →</a>
 </div>
-<small>Azonosító / ID: OohD4cW9R7M · Unsplash License</small>
+<small>Azonosító: OohD4cW9R7M · Unsplash-licenc</small>
 </div>
 </article>
 <article class="source-card">
-<img alt="Modern living room" src="https://images.unsplash.com/photo-1776303054657-4d21e2a6ef18?auto=format&amp;fit=crop&amp;w=900&amp;q=82"/>
+<img alt="Modern nappali" src="https://images.unsplash.com/photo-1776303054657-4d21e2a6ef18?auto=format&amp;fit=crop&amp;w=900&amp;q=82"/>
 <div class="source-card-body">
 <span class="source-number">03</span>
-<h2>Nappali · Living room</h2>
-<p><strong>Fotós / Photographer:</strong> jason hu</p>
+<h2>Modern nappali</h2>
+<p><strong>Fotós:</strong> jason hu</p>
 <div class="source-links">
-<a href="https://unsplash.com/@hujason" rel="noopener noreferrer" target="_blank">Unsplash profil →</a>
-<a href="https://unsplash.com/photos/modern-living-room-with-stylish-furniture-and-ambient-lighting-O085J-xsM70" rel="noopener noreferrer" target="_blank">Fotó oldala →</a>
+<a href="https://unsplash.com/@hujason" rel="noopener noreferrer" target="_blank">Unsplash-profil →</a>
+<a href="https://unsplash.com/photos/modern-living-room-with-stylish-furniture-and-ambient-lighting-O085J-xsM70" rel="noopener noreferrer" target="_blank">A fotó oldala →</a>
 </div>
-<small>Azonosító / ID: O085J-xsM70 · Unsplash License</small>
+<small>Azonosító: O085J-xsM70 · Unsplash-licenc</small>
 </div>
 </article>
 <article class="source-card">
-<img alt="Modern bedroom" src="https://images.unsplash.com/photo-1774716926071-fc03e73d0806?auto=format&amp;fit=crop&amp;w=900&amp;q=82"/>
+<img alt="Modern hálószoba" src="https://images.unsplash.com/photo-1774716926071-fc03e73d0806?auto=format&amp;fit=crop&amp;w=900&amp;q=82"/>
 <div class="source-card-body">
 <span class="source-number">04</span>
-<h2>Hálószoba · Bedroom</h2>
-<p><strong>Fotós / Photographer:</strong> Lukáš Parničan</p>
+<h2>Modern hálószoba</h2>
+<p><strong>Fotós:</strong> Lukáš Parničan</p>
 <div class="source-links">
-<a href="https://unsplash.com/@lukasparnican" rel="noopener noreferrer" target="_blank">Unsplash profil →</a>
-<a href="https://unsplash.com/photos/a-modern-bedroom-with-a-bed-and-built-in-lighting-LZ3IQuhGbQE" rel="noopener noreferrer" target="_blank">Fotó oldala →</a>
+<a href="https://unsplash.com/@lukasparnican" rel="noopener noreferrer" target="_blank">Unsplash-profil →</a>
+<a href="https://unsplash.com/photos/a-modern-bedroom-with-a-bed-and-built-in-lighting-LZ3IQuhGbQE" rel="noopener noreferrer" target="_blank">A fotó oldala →</a>
 </div>
-<small>Azonosító / ID: LZ3IQuhGbQE · Unsplash License</small>
+<small>Azonosító: LZ3IQuhGbQE · Unsplash-licenc</small>
 </div>
 </article>
 <article class="source-card">
-<img alt="Apartment interior" src="https://images.unsplash.com/photo-1759691555010-7f3f8674d2f2?auto=format&amp;fit=crop&amp;w=900&amp;q=82"/>
+<img alt="Apartmanbelső" src="https://images.unsplash.com/photo-1759691555010-7f3f8674d2f2?auto=format&amp;fit=crop&amp;w=900&amp;q=82"/>
 <div class="source-card-body">
 <span class="source-number">05</span>
-<h2>Apartman enteriőr · Apartment interior</h2>
-<p><strong>Fotós / Photographer:</strong> Raphael (Ajani Kamali Akio) Merchant</p>
+<h2>Apartmanbelső</h2>
+<p><strong>Fotós:</strong> Raphael (Ajani Kamali Akio) Merchant</p>
 <div class="source-links">
-<a href="https://unsplash.com/@akasm" rel="noopener noreferrer" target="_blank">Unsplash profil →</a>
-<a href="https://unsplash.com/photos/modern-living-room-with-sofa-and-chairs-uJcEc76dzH8" rel="noopener noreferrer" target="_blank">Fotó oldala →</a>
+<a href="https://unsplash.com/@akasm" rel="noopener noreferrer" target="_blank">Unsplash-profil →</a>
+<a href="https://unsplash.com/photos/modern-living-room-with-sofa-and-chairs-uJcEc76dzH8" rel="noopener noreferrer" target="_blank">A fotó oldala →</a>
 </div>
-<small>Azonosító / ID: uJcEc76dzH8 · Unsplash License</small>
+<small>Azonosító: uJcEc76dzH8 · Unsplash-licenc</small>
 </div>
 </article>
 </div>
 </section>
 <section class="sources-note">
 <div class="container narrow">
-<h2>Megjegyzés · Note · Nota</h2>
+<h2>Megjegyzés</h2>
 <p>
-          HU: A képek bemutató/illusztrációs célúak. Valódi ügyféloldalon az adott apartman saját fotóira cserélendők.<br/><br/>
-          EN: The images are used for demo/illustration purposes. On a real client website they should be replaced with photographs of the actual property.<br/><br/>
-          ES: Las imágenes se utilizan con fines de demostración/ilustración. En la web real del cliente deben sustituirse por fotografías del alojamiento real.
+          A képek bemutató és illusztrációs célokat szolgálnak. Valódi ügyféloldalon az adott apartman saját fotóira kell cserélni őket.
         </p>
 <a class="btn" href="/hu/apartman/">← CostaLuz</a>
 </div>
@@ -165,42 +141,8 @@
 <footer class="footer sources-footer">
 <div class="container footer-bottom">
 <span>© 2026 CostaLuz Demo</span>
-<span>Képforrások · Image credits · Créditos de imágenes</span>
+<span>Képforrások</span>
 </div>
 </footer>
-<script>
-(function(){
- var p=location.pathname.split('/').filter(Boolean);
- var lang=(p[0]==='en'||p[0]==='hu')?p[0]:'es';
- var buttons=document.querySelectorAll('[data-lang]');
- function apply(lang){
-   document.documentElement.lang=lang;
-   document.querySelectorAll('[data-es]').forEach(function(el){
-     var v=el.getAttribute('data-'+lang);
-     if(v!==null)el.textContent=v;
-   });
-   buttons.forEach(function(b){
-     var active=b.getAttribute('data-lang')===lang;
-     b.setAttribute('aria-pressed',String(active));
-     b.classList.toggle('active',active);
-   });
-   var titles={es:'Fuentes de las imágenes',en:'Image sources',hu:'Képek forrásai'};
-   document.title=titles[lang]+' | '+document.title.split('|').slice(-1)[0].trim();
-   fetch('lang/'+lang+'.json').then(function(r){return r.ok?r.json():null;}).then(function(data){
-     if(!data)return;
-     document.querySelectorAll('header [data-i18n]').forEach(function(el){
-       var v=data[el.getAttribute('data-i18n')];
-       if(v!==undefined)el.textContent=v;
-     });
-   }).catch(function(){});
- }
- apply(lang);
- var menu=document.querySelector('.menu-button, .menu-btn');
- var nav=document.querySelector('header .nav, header nav');
- if(menu&&nav)menu.addEventListener('click',function(){
-   nav.classList.toggle('open');
-   menu.setAttribute('aria-expanded',String(nav.classList.contains('open')));
- });
-})();
-</script></body>
+</body>
 </html>
