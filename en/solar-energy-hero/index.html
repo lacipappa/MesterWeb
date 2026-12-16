@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <base href="/en/solar-energy-hero/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SOLARIS Energy: napelemes rendszerek, energiatárolás, hibrid megoldások, tervezés és telepítés.">
+  <meta name="theme-color" content="#eff2ee">
+  <meta name="robots" content="noindex,follow">
+  <title>SOLARIS Energy | Napelemes rendszerek és energiatárolás</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+<script id="mesterweb-preview-language-sync">
+(function () {
+  try {
+    var requested = new URLSearchParams(window.location.search).get("lang");
+    if (!["es", "en", "hu"].includes(requested)) return;
+    var originalGetItem = Storage.prototype.getItem;
+    var used = false;
+    Storage.prototype.getItem = function (key) {
+      if (!used && typeof key === "string" && /(lang|language)/i.test(key)) {
+        used = true;
+        Storage.prototype.getItem = originalGetItem;
+        return requested;
+      }
+      return originalGetItem.call(this, key);
+    };
+  } catch (error) {
+    // If storage is unavailable, the demo keeps its own default language.
+  }
+})();
+</script>
+
+<link rel="canonical" href="https://lnkr.es/en/solar-energy-hero/">
+<link rel="alternate" hreflang="es" href="https://lnkr.es/solar-energy-hero/">
+<link rel="alternate" hreflang="en" href="https://lnkr.es/en/solar-energy-hero/">
+<link rel="alternate" hreflang="hu" href="https://lnkr.es/hu/solar-energy-hero/">
+<link rel="alternate" hreflang="x-default" href="https://lnkr.es/solar-energy-hero/">
+<script id="mesterweb-hero-folder-language-routing">
+(function () {
+  try {
+    var originalGetItem = Storage.prototype.getItem;
+    Storage.prototype.getItem = function (key) {
+      if (typeof key === "string" && /(lang|language)/i.test(key)) {
+        Storage.prototype.getItem = originalGetItem;
+        return "en";
+      }
+      return originalGetItem.call(this, key);
+    };
+  } catch (e) {}
+  document.addEventListener("click", function (event) {
+    var control = event.target.closest("[data-lang]");
+    if (!control) return;
+    var targetLang = control.getAttribute("data-lang");
+    if (!["es", "en", "hu"].includes(targetLang)) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    var prefix = targetLang === "es" ? "" : targetLang + "/";
+    window.location.href = "/" + prefix + "solar-energy-hero/";
+  }, true);
+})();
+</script>
+
+</head>
+<body>
+  <header class="header">
+    <a class="brand" href="#inicio" aria-label="SOLARIS Energy">
+      <span class="brand-symbol"><i></i><b></b></span>
+      <span class="brand-copy"><strong>SOLARIS</strong><small data-i18n="brandSub">SOLAR ENERGY SOLUTIONS</small></span>
+    </a>
+    <nav class="navigation" aria-label="Fő navigáció">
+      <a href="#szolgaltatasok" data-i18n="navServices">Megoldásaink</a>
+      <a href="#kapcsolat" data-i18n="navContact">Kapcsolat</a>
+    </nav>
+    <div class="languages" aria-label="Nyelvválasztás">
+      <button class="lang active" type="button" data-lang="hu" aria-pressed="true">HU</button>
+      <button class="lang" type="button" data-lang="en" aria-pressed="false">EN</button>
+      <button class="lang" type="button" data-lang="es" aria-pressed="false">ES</button>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="sun-mark">✳</span><span data-i18n="eyebrow">NAPENERGIA · OKOS TECHNOLÓGIA · FÜGGETLENSÉG</span></p>
+        <h1 data-i18n="heroTitle">A nap ereje. Energia a saját ritmusában.</h1>
+        <p class="hero-lead" data-i18n="heroText">Tervezzen tudatosabban otthona vagy vállalkozása energiafelhasználásával. Napelemes, akkumulátoros és hibrid megoldások az ingatlan adottságaihoz és az Ön céljaihoz igazítva.</p>
+        <a class="hero-button" href="#kapcsolat"><span data-i18n="heroButton">Kérjen személyre szabott ajánlatot</span><i>↗</i></a>
+
+        <div class="contact-panel" id="kapcsolat">
+          <p class="contact-heading"><span class="contact-line"></span><span data-i18n="contactEyebrow">BESZÉLJÜNK AZ ENERGIAIGÉNYEIRŐL</span></p>
+          <div class="contact-links">
+            <a class="contact-link phone" href="tel:+34600000000">
+              <span class="contact-icon">↗</span>
+              <span><small data-i18n="phoneLabel">TELEFON</small><b>+34 600 00 00 00</b></span>
+            </a>
+            <a class="contact-link whatsapp" href="https://wa.me/34600000000" target="_blank" rel="noopener noreferrer">
+              <span class="contact-icon">◉</span>
+              <span><small data-i18n="whatsappLabel">WHATSAPP</small><b>WhatsApp</b></span>
+            </a>
+            <a class="contact-link email" href="mailto:info@example.com">
+              <span class="contact-icon">✉</span>
+              <span><small data-i18n="emailLabel">E-MAIL</small><b>info@example.com</b></span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="sun-disc" aria-hidden="true"></div>
+        <div class="solar-photo">
+          <img src="https://images.unsplash.com/photo-1655300283246-1ef0317a565d?auto=format&fit=crop&w=1800&q=88" alt="Családi ház tetőre szerelt napelemekkel" fetchpriority="high">
+          <div class="photo-overlay"></div>
+          <div class="photo-topline"><span>SOLARIS / ENERGY SYSTEMS</span><b>01—03</b></div>
+          <div class="photo-bottomline"><span class="solar-dot"></span><b data-i18n="imageLabel">ENERGIA A JÖVŐNEK</b></div>
+        </div>
+        <div class="solar-detail">
+          <img src="https://images.unsplash.com/photo-1624397640148-949b1732bb0a?auto=format&fit=crop&w=850&q=82" alt="Napelem telepítése tetőn">
+          <span>PV / INSTALL</span>
+        </div>
+        <div class="energy-note"><span class="note-icon">↗</span><b data-i18n="heroNote">TERVEZÉSTŐL A BEÜZEMELÉSIG</b></div>
+        <div class="system-types">
+          <span data-i18n="systemGrid">HÁLÓZATRA KAPCSOLT</span>
+          <span data-i18n="systemOff">HÁLÓZATTÓL FÜGGETLEN</span>
+          <span data-i18n="systemHybrid">HIBRID RENDSZER</span>
+        </div>
+        <div class="visual-coordinate">SOLAR / 24 <i>✳</i></div>
+      </div>
+    </section>
+
+    <section class="services" id="szolgaltatasok">
+      <div class="services-heading">
+        <p data-i18n="servicesEyebrow">TELJES KÖRŰ ENERGIA MEGOLDÁSOK</p>
+        <h2 data-i18n="servicesTitle">A tervezéstől a hosszú távú támogatásig</h2>
+      </div>
+      <div class="service-grid">
+        <article class="service-card"><span>01</span><i>☼</i><b data-i18n="s1">Napelemes rendszerek</b></article>
+        <article class="service-card"><span>02</span><i>▣</i><b data-i18n="s2">Energiatárolás</b></article>
+        <article class="service-card"><span>03</span><i>⌁</i><b data-i18n="s3">Hibrid rendszerek</b></article>
+        <article class="service-card"><span>04</span><i>⌖</i><b data-i18n="s4">Tervezés és tanácsadás</b></article>
+        <article class="service-card"><span>05</span><i>↗</i><b data-i18n="s5">Telepítés és beüzemelés</b></article>
+        <article class="service-card"><span>06</span><i>◉</i><b data-i18n="s6">Karbantartás és felügyelet</b></article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="footer-brand" href="#inicio"><span class="footer-logo">S</span> SOLARIS ENERGY</a>
+    <p data-i18n="footerText">Napelemes rendszerek és megújulóenergia-megoldások.</p>
+    <small data-i18n="demoNote">A SOLARIS név és az elérhetőségek bemutatóadatok, publikálás előtt cserélendők.</small>
+    <small>© <span id="year"></span> SOLARIS Energy · Demo</small>
+  </footer>
+
+  <a class="mobile-whatsapp" href="https://wa.me/34600000000" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">◉ <span>WhatsApp</span></a>
+  <script src="script.js"></script>
+</body>
+</html>
