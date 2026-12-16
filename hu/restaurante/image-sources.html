@@ -1,51 +1,34 @@
 <!DOCTYPE html>
 
 <html lang="hu">
-<head><link href="style.css" rel="stylesheet"/><link href="../../site-common.css?v=20261018-nyelv" rel="stylesheet"/>
+<head>
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
 <title>CASA BRASA – Képforrások</title>
-
+<link href="style.css" rel="stylesheet"/>
 <style>
     .source-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1rem}
     .source-actions a{display:inline-block}
     .source-body code{font-size:.82em;overflow-wrap:anywhere}
   </style>
-<script defer="True" src="../../site-common.js?v=20261018-nyelv"></script><meta content="noindex, follow" name="robots"/>
+<link href="../../site-common.css?v=20261018-nyelv" rel="stylesheet"/><script defer="True" src="../../site-common.js?v=20261018-nyelv"></script><meta content="noindex, follow" name="robots"/>
 <link rel="canonical" href="https://lnkr.es/hu/restaurante/image-sources.html"/>
 <link rel="alternate" hreflang="es" href="https://lnkr.es/restaurante/image-sources.html"/>
 <link rel="alternate" hreflang="en" href="https://lnkr.es/en/restaurante/image-sources.html"/>
 <link rel="alternate" hreflang="hu" href="https://lnkr.es/hu/restaurante/image-sources.html"/>
 <link rel="alternate" hreflang="x-default" href="https://lnkr.es/restaurante/image-sources.html"/>
-<script data-mesterweb-language-routing="fixed">(function(){
-  var valid=['en','hu'];
-  var pathParts=location.pathname.split('/').filter(Boolean);
-  var forced=(valid.indexOf(pathParts[0])>=0)?pathParts[0]:'es';
-  try{
-    var originalGet=Storage.prototype.getItem;
-    Storage.prototype.getItem=function(key){
-      if(/lang|language|idioma/i.test(String(key)))return forced;
-      return originalGet.call(this,key);
-    };
-  }catch(e){}
+<script data-mesterweb-language-routing="restaurante">(function(){
   document.addEventListener('click',function(event){
     var button=event.target&&event.target.closest?event.target.closest('[data-lang]'):null;
-    if(!button)return;
+    if(!button) return;
     var selected=button.getAttribute('data-lang');
-    if(['es','en','hu'].indexOf(selected)<0)return;
+    if(selected!=='es'&&selected!=='en'&&selected!=='hu') return;
     event.preventDefault();
     event.stopImmediatePropagation();
-    var route=location.pathname.split('/').filter(Boolean);
-    if(valid.indexOf(route[0])>=0)route.shift();
-    var site=route.shift();
-    if(!site)return;
-    var tail='';
-    if(route.length){
-      tail=route.join('/');
-      if(!/\.[a-z0-9]+$/i.test(route[route.length-1]))tail+='/';
-    }
-    var target='/' +(selected==='es'?'':selected+'/')+site+'/';
-    if(tail)target+=tail;
+    var parts=location.pathname.split('/').filter(Boolean);
+    if(parts[0]==='en'||parts[0]==='hu') parts.shift();
+    var prefix=selected==='es'?'':selected+'/';
+    var target='/'+prefix+parts.join('/');
     location.href=target+location.search+location.hash;
   },true);
 })();</script>
@@ -55,31 +38,27 @@
 <div class="container nav">
 <a class="logo" href="index.html#top">CASA <span>BRASA</span></a>
 <nav>
-<a data-i18n="nav_story" href="index.html#story">Történet</a>
-<a data-i18n="nav_menu" href="index.html#menu">Étlap</a>
-<a data-i18n="nav_experience" href="index.html#experience">Élmény</a>
-<a data-i18n="nav_reserve" href="index.html#reserve">Asztalfoglalás</a>
+<a href="index.html#story">TÖRTÉNET</a>
+<a href="index.html#menu">ÉTLAP</a>
+<a href="index.html#experience">ÉLMÉNY</a>
+<a href="index.html#reserve">ASZTALFOGLALÁS</a>
 </nav>
 <div class="nav-tools">
 <div class="lang">
-<button data-lang="hu">HU</button>
+<button data-lang="hu" class="active">HU</button>
 <button data-lang="en">EN</button>
-<button class="active" data-lang="es">ES</button>
+<button data-lang="es">ES</button>
 </div>
-<a class="reserve-btn" data-i18n="nav_book" href="index.html#reserve">Foglalás</a>
+<a class="reserve-btn" href="index.html#reserve">FOGLALÁS</a>
 </div>
 </div>
 </header>
 <main>
 <section class="source-hero">
 <div class="container">
-<p class="eyebrow light">CASA BRASA / IMAGE CREDITS</p>
-<h1>Képforrások · Image credits · Créditos de imágenes</h1>
-<p>
-      HU: A demooldalon használt képek pontos, nyilvános forráslistája.<br/>
-      EN: Exact public source list for the images used on this demo website.<br/>
-      ES: Lista pública exacta de las imágenes utilizadas en esta web demo.
-    </p>
+<p class="eyebrow light">CASA BRASA / KÉPFORRÁSOK</p>
+<h1>Képforrások</h1>
+<p>A demóoldalon használt képek pontos, nyilvános forráslistája.</p>
 </div>
 </section>
 <section class="section">
@@ -157,39 +136,5 @@
 <span>Unsplash image sources</span>
 </div>
 </footer>
-<script>
-(function(){
- var p=location.pathname.split('/').filter(Boolean);
- var lang=(p[0]==='en'||p[0]==='hu')?p[0]:'es';
- var buttons=document.querySelectorAll('[data-lang]');
- function apply(lang){
-   document.documentElement.lang=lang;
-   document.querySelectorAll('[data-es]').forEach(function(el){
-     var v=el.getAttribute('data-'+lang);
-     if(v!==null)el.textContent=v;
-   });
-   buttons.forEach(function(b){
-     var active=b.getAttribute('data-lang')===lang;
-     b.setAttribute('aria-pressed',String(active));
-     b.classList.toggle('active',active);
-   });
-   var titles={es:'Fuentes de las imágenes',en:'Image sources',hu:'Képek forrásai'};
-   document.title=titles[lang]+' | '+document.title.split('|').slice(-1)[0].trim();
-   fetch('lang/'+lang+'.json').then(function(r){return r.ok?r.json():null;}).then(function(data){
-     if(!data)return;
-     document.querySelectorAll('header [data-i18n]').forEach(function(el){
-       var v=data[el.getAttribute('data-i18n')];
-       if(v!==undefined)el.textContent=v;
-     });
-   }).catch(function(){});
- }
- apply(lang);
- var menu=document.querySelector('.menu-button, .menu-btn');
- var nav=document.querySelector('header .nav, header nav');
- if(menu&&nav)menu.addEventListener('click',function(){
-   nav.classList.toggle('open');
-   menu.setAttribute('aria-expanded',String(nav.classList.contains('open')));
- });
-})();
-</script></body>
+</body>
 </html>
