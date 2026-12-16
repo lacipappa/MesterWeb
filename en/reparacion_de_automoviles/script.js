@@ -1,19 +1,17 @@
-const translations = {};
-let current = localStorage.getItem('torq_auto_hero_lang') || 'es';
+// The URL is the source of truth for the selected language.
+const LANG = location.pathname.split('/').filter(Boolean).includes('hu') ? 'hu' : (location.pathname.split('/').filter(Boolean).includes('en') ? 'en' : 'es');
+const ROOTS = { es: '/reparacion_de_automoviles/', en: '/en/reparacion_de_automoviles/', hu: '/hu/reparacion_de_automoviles/' };
+const cache = {};
+let current = LANG;
 async function setLang(lang) {
-  if (!['es','en','hu'].includes(lang)) lang='es';
-  if (!translations[lang]) {
-    try { const response=await fetch(`lang/${lang}.json`,{cache:'no-store'}); if(!response.ok) throw new Error(`Language file unavailable: ${lang}`); translations[lang]=await response.json(); }
-    catch(error){ console.error(error); return; }
-  }
-  const words=translations[lang]; document.documentElement.lang=lang;
-  document.querySelectorAll('[data-i18n]').forEach(el=>{const key=el.dataset.i18n;if(words[key]!==undefined)el.textContent=words[key];});
-  document.querySelectorAll('[data-i18n-aria]').forEach(el=>{const key=el.dataset.i18nAria;if(words[key]!==undefined)el.setAttribute('aria-label',words[key]);});
-  document.querySelectorAll('[data-lang]').forEach(btn=>{btn.classList.toggle('active',btn.dataset.lang===lang);btn.setAttribute('aria-pressed',btn.dataset.lang===lang?'true':'false');});
-  current=lang; localStorage.setItem('torq_auto_hero_lang',lang);
+  if (!['hu','en','es'].includes(lang)) return;
+  if (!cache[lang]) { const response = await fetch(`lang/${lang}.json`, {cache:'no-store'}); if (!response.ok) throw new Error('Language file not found: '+lang); cache[lang] = await response.json(); }
+  const t = cache[lang]; document.documentElement.lang = lang;
+  document.querySelectorAll('[data-i18n]').forEach(el => { const key=el.dataset.i18n; if (t[key] !== undefined) el.textContent=t[key]; });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => { const key=el.dataset.i18nPlaceholder; if (t[key] !== undefined) el.placeholder=t[key]; });
+  document.querySelectorAll('[data-lang]').forEach(button => button.classList.toggle('active', button.dataset.lang===lang));
+  current=lang;
 }
-document.querySelectorAll('[data-lang]').forEach(btn=>btn.addEventListener('click',()=>setLang(btn.dataset.lang)));
-const range=document.getElementById('compareRange'), before=document.getElementById('compareBefore'), line=document.getElementById('compareLine');
-function updateCompare(){if(!range||!before||!line)return;const value=Math.max(0,Math.min(100,Number(range.value)));before.style.clipPath=`inset(0 ${100-value}% 0 0)`;line.style.left=`${value}%`;range.setAttribute('aria-valuetext',`${value}%`);}
-if(range){range.addEventListener('input',updateCompare);range.addEventListener('change',updateCompare);updateCompare();}
-setLang(current);
+document.querySelectorAll('[data-lang]').forEach(button => button.addEventListener('click', () => { const target=button.dataset.lang; if(target!==LANG) location.href=ROOTS[target]; }));
+setLang(LANG).catch(console.error);
+const form=document.getElementById('quoteForm'); if(form) form.addEventListener('submit', event => { event.preventDefault(); alert((cache[current]||{}).form_success || 'Demo form'); });
