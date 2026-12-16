@@ -5,7 +5,6 @@
   <base href="/event-dj-hero/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="NOVA Events: DJ profesional, dirección musical, sonido e iluminación para bodas y eventos privados y de empresa.">
-  <link rel="canonical" href="https://lnkr.es/event-dj-hero/">
   <meta name="theme-color" content="#090b17">
   <meta name="robots" content="noindex,follow">
   <title>NOVA Events | DJ, sonido e iluminación</title>
@@ -33,6 +32,37 @@
   }
 })();
 </script>
+
+<link rel="canonical" href="https://lnkr.es/event-dj-hero/">
+<link rel="alternate" hreflang="es" href="https://lnkr.es/event-dj-hero/">
+<link rel="alternate" hreflang="en" href="https://lnkr.es/en/event-dj-hero/">
+<link rel="alternate" hreflang="hu" href="https://lnkr.es/hu/event-dj-hero/">
+<link rel="alternate" hreflang="x-default" href="https://lnkr.es/event-dj-hero/">
+<script id="mesterweb-hero-folder-language-routing">
+(function () {
+  try {
+    var originalGetItem = Storage.prototype.getItem;
+    Storage.prototype.getItem = function (key) {
+      if (typeof key === "string" && /(lang|language)/i.test(key)) {
+        Storage.prototype.getItem = originalGetItem;
+        return "es";
+      }
+      return originalGetItem.call(this, key);
+    };
+  } catch (e) {}
+  document.addEventListener("click", function (event) {
+    var control = event.target.closest("[data-lang]");
+    if (!control) return;
+    var targetLang = control.getAttribute("data-lang");
+    if (!["es", "en", "hu"].includes(targetLang)) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    var prefix = targetLang === "es" ? "" : targetLang + "/";
+    window.location.href = "/" + prefix + "event-dj-hero/";
+  }, true);
+})();
+</script>
+
 </head>
 <body>
   <header class="header">
