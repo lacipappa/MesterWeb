@@ -1,95 +1,35 @@
 <!DOCTYPE html>
-<html lang="es"><head><link href="style.css" rel="stylesheet"/><link href="../site-common.css?v=20261018-nyelv" rel="stylesheet"/><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1.0" name="viewport"/><title>TisztaPont – Képforrások</title><script defer="True" src="../site-common.js?v=20261018-nyelv"></script><meta content="noindex, follow" name="robots"/>
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1.0" name="viewport"/><title>TisztaPont – Fuentes de imágenes</title><link href="style.css" rel="stylesheet"/><link href="../site-common.css?v=20261018-nyelv" rel="stylesheet"/><script defer="True" src="../site-common.js?v=20261018-nyelv"></script><meta content="noindex, follow" name="robots"/>
 <link rel="canonical" href="https://lnkr.es/limpieza/image-sources.html"/>
 <link rel="alternate" hreflang="es" href="https://lnkr.es/limpieza/image-sources.html"/>
 <link rel="alternate" hreflang="en" href="https://lnkr.es/en/limpieza/image-sources.html"/>
 <link rel="alternate" hreflang="hu" href="https://lnkr.es/hu/limpieza/image-sources.html"/>
 <link rel="alternate" hreflang="x-default" href="https://lnkr.es/limpieza/image-sources.html"/>
-<script data-mesterweb-language-routing="fixed">(function(){
-  var valid=['en','hu'];
-  var pathParts=location.pathname.split('/').filter(Boolean);
-  var forced=(valid.indexOf(pathParts[0])>=0)?pathParts[0]:'es';
-  try{
-    var originalGet=Storage.prototype.getItem;
-    Storage.prototype.getItem=function(key){
-      if(/lang|language|idioma/i.test(String(key)))return forced;
-      return originalGet.call(this,key);
-    };
-  }catch(e){}
+<script data-mesterweb-language-routing="limpieza">(function(){
+  var path=location.pathname.replace(/\/index\.html$/i,'/');
+  var parts=path.split('/').filter(Boolean);
+  var prefix=(parts[0]==='en'||parts[0]==='hu')?parts.shift():'';
+  var forced=prefix||'es';
+  try{var originalGet=Storage.prototype.getItem;Storage.prototype.getItem=function(key){if(/lang|language|idioma/i.test(String(key)))return forced;return originalGet.call(this,key);};}catch(e){}
   document.addEventListener('click',function(event){
     var button=event.target&&event.target.closest?event.target.closest('[data-lang]'):null;
     if(!button)return;
     var selected=button.getAttribute('data-lang');
-    if(['es','en','hu'].indexOf(selected)<0)return;
-    event.preventDefault();
-    event.stopImmediatePropagation();
-    var route=location.pathname.split('/').filter(Boolean);
-    if(valid.indexOf(route[0])>=0)route.shift();
-    var site=route.shift();
-    if(!site)return;
-    var tail='';
-    if(route.length){
-      tail=route.join('/');
-      if(!/\.[a-z0-9]+$/i.test(route[route.length-1]))tail+='/';
-    }
-    var target='/' +(selected==='es'?'':selected+'/')+site+'/';
-    if(tail)target+=tail;
+    if(selected!=='es'&&selected!=='en'&&selected!=='hu')return;
+    event.preventDefault();event.stopImmediatePropagation();
+    var current=location.pathname.replace(/\/index\.html$/i,'/').split('/').filter(Boolean);
+    if(current[0]==='en'||current[0]==='hu')current.shift();
+    var site=current.shift()||'limpieza';
+    var tail=current.length?current.join('/')+(current[current.length-1].indexOf('.')>=0?'':'/') : '';
+    var target='/' +(selected==='es'?'':selected+'/')+site+'/'+tail;
     location.href=target+location.search+location.hash;
   },true);
 })();</script>
-</head><body class="sources-page"><header class="header">
-<div class="container nav">
+</head><body class="sources-page"><header class="header"><div class="container nav">
 <a class="brand" href="index.html#top">Tiszta<span>Pont</span></a>
-<nav>
-<a data-i18n="nav_services" href="index.html#szolgaltatasok">Szolgáltatások</a>
-<a data-i18n="nav_why" href="index.html#miert">Miért mi?</a>
-<a data-i18n="nav_process" href="index.html#folyamat">Hogyan működik?</a>
-<a href="index.html#faq">FAQ</a>
-</nav>
-<div class="nav-actions">
-<div class="lang">
-<button data-lang="hu">HU</button>
-<button data-lang="en">EN</button>
-<button class="active" data-lang="es">ES</button>
-</div>
-<a class="btn btn-small" data-i18n="nav_quote" href="index.html#ajanlat">Ajánlatot kérek</a>
-</div>
-</div>
-</header><main><section class="sources-hero"><div class="container"><p class="kicker">TISZTAPONT DEMO</p><h1>Képforrások · Image credits · Créditos de imágenes</h1><p>HU: A demóban használt Unsplash képek nyilvános forráslistája.<br/>EN: Public source list for the Unsplash images used in this demo.<br/>ES: Lista pública de fuentes de las imágenes de Unsplash utilizadas en esta demo.</p></div></section><section class="section"><div class="container sources-grid"><article class="source-card"><img alt="Takarítószer / Cleaning spray" src="https://images.unsplash.com/photo-1563453392212-326f5e854473?auto=format&amp;fit=crop&amp;w=1800&amp;q=86"/><div class="source-body"><span class="number">01</span><h2>Takarítószer / Cleaning spray</h2><p><strong>Fotós / Photographer / Fotógrafo:</strong> JESHOOTS.COM</p><div class="source-links"><a href="https://unsplash.com/@jeshoots" rel="noopener noreferrer" target="_blank">Unsplash profil →</a><a href="https://unsplash.com/photos/__ZMnefoI3k" rel="noopener noreferrer" target="_blank">Fotó / Photo →</a></div><small>Unsplash ID: __ZMnefoI3k · Unsplash License</small></div></article><article class="source-card"><img alt="Tiszta konyha / Clean kitchen" src="https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&amp;fit=crop&amp;w=1500&amp;q=86"/><div class="source-body"><span class="number">02</span><h2>Tiszta konyha / Clean kitchen</h2><p><strong>Fotós / Photographer / Fotógrafo:</strong> Naomi Hébert</p><div class="source-links"><a href="https://unsplash.com/@naomish" rel="noopener noreferrer" target="_blank">Unsplash profil →</a><a href="https://unsplash.com/photos/MP0bgaS_d1c" rel="noopener noreferrer" target="_blank">Fotó / Photo →</a></div><small>Unsplash ID: MP0bgaS_d1c · Unsplash License</small></div></article><article class="source-card"><img alt="Ablak / Window cleaning" src="https://images.unsplash.com/photo-1527352774566-e4916e36c645?auto=format&amp;fit=crop&amp;w=1400&amp;q=86"/><div class="source-body"><span class="number">03</span><h2>Ablak / Window cleaning</h2><p><strong>Fotós / Photographer / Fotógrafo:</strong> Nicolas Solerieu</p><div class="source-links"><a href="https://unsplash.com/@nicolassolerieu" rel="noopener noreferrer" target="_blank">Unsplash profil →</a><a href="https://unsplash.com/photos/4gRNmhGzYZE" rel="noopener noreferrer" target="_blank">Fotó / Photo →</a></div><small>Unsplash ID: 4gRNmhGzYZE · Unsplash License</small></div></article><article class="source-card"><img alt="Kárpittisztítás / Upholstery cleaning" src="https://unsplash.com/photos/5TXz228u4eo/download?force=true"/><div class="source-body"><span class="number">04</span><h2>Kárpittisztítás / Upholstery cleaning</h2><p><strong>Fotós / Photographer / Fotógrafo:</strong> Giorgio Trovato</p><div class="source-links"><a href="https://unsplash.com/@giorgiotrovato" rel="noopener noreferrer" target="_blank">Unsplash profil →</a><a href="https://unsplash.com/photos/5TXz228u4eo" rel="noopener noreferrer" target="_blank">Fotó / Photo →</a></div><small>Unsplash ID: 5TXz228u4eo · Unsplash License</small></div></article><article class="source-card"><img alt="Professzionális takarítás / Professional cleaning" src="https://unsplash.com/photos/Iu6parQAO-U/download?force=true"/><div class="source-body"><span class="number">05</span><h2>Professzionális takarítás / Professional cleaning</h2><p><strong>Fotós / Photographer / Fotógrafo:</strong> Ashwini Chaudhary (Monty)</p><div class="source-links"><a href="https://unsplash.com/@suicide_chewbacca" rel="noopener noreferrer" target="_blank">Unsplash profil →</a><a href="https://unsplash.com/photos/Iu6parQAO-U" rel="noopener noreferrer" target="_blank">Fotó / Photo →</a></div><small>Unsplash ID: Iu6parQAO-U · Unsplash License</small></div></article><article class="source-card"><img alt="Kanapé / Sofa" src="https://unsplash.com/photos/FBXuXp57eM0/download?force=true"/><div class="source-body"><span class="number">06</span><h2>Kanapé / Sofa</h2><p><strong>Fotós / Photographer / Fotógrafo:</strong> Nathan Fertig</p><div class="source-links"><a href="https://unsplash.com/@nathanfertig" rel="noopener noreferrer" target="_blank">Unsplash profil →</a><a href="https://unsplash.com/photos/FBXuXp57eM0" rel="noopener noreferrer" target="_blank">Fotó / Photo →</a></div><small>Unsplash ID: FBXuXp57eM0 · Unsplash License</small></div></article><article class="source-card"><img alt="Tisztítószer / Cleaning product" src="https://unsplash.com/photos/9gzU1mtTzWM/download?force=true"/><div class="source-body"><span class="number">07</span><h2>Tisztítószer / Cleaning product</h2><p><strong>Fotós / Photographer / Fotógrafo:</strong> Crystal Chabot</p><div class="source-links"><a href="https://unsplash.com/@crystalchabot" rel="noopener noreferrer" target="_blank">Unsplash profil →</a><a href="https://unsplash.com/photos/9gzU1mtTzWM" rel="noopener noreferrer" target="_blank">Fotó / Photo →</a></div><small>Unsplash ID: 9gzU1mtTzWM · Unsplash License</small></div></article>
-<article class="source-card"><img alt="Szőnyegtisztítás" src="https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?auto=format&amp;fit=crop&amp;w=1400&amp;q=86"/><div class="source-body"><span class="number">08</span><h2>Szőnyegtisztítás / Carpet cleaning</h2><p><strong>Fotós / Photographer / Fotógrafo:</strong> The Creative Exchange</p><div class="source-links"><a href="https://unsplash.com/@thecreative_exchange" rel="noopener noreferrer" target="_blank">Unsplash profil →</a><a href="https://unsplash.com/photos/a-person-using-a-vacuum-to-clean-a-carpet-cpIgNaazQ6w" rel="noopener noreferrer" target="_blank">Fotó / Photo →</a></div><small>Unsplash · Free to use under the Unsplash License</small></div></article>
-<article class="source-card"><img alt="Iroda takarítás" src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&amp;fit=crop&amp;w=1400&amp;q=86"/><div class="source-body"><span class="number">09</span><h2>Iroda és üzlethelyiség / Office cleaning</h2><p><strong>Fotós / Photographer / Fotógrafo:</strong> Nastuh Abootalebi</p><div class="source-links"><a href="https://unsplash.com/@sunday_digital" rel="noopener noreferrer" target="_blank">Unsplash profil →</a><a href="https://unsplash.com/photos/green-leafed-plant-beside-white-wooden-table-eHD8Y1Znfpk" rel="noopener noreferrer" target="_blank">Fotó / Photo →</a></div><small>Unsplash · Image used as an office/commercial-cleaning illustration</small></div></article>
-</div></section></main><footer class="footer"><div class="container footer-bottom"><span>© 2026 TisztaPont Demo</span><span>Unsplash License</span></div></footer><script>
-(function(){
- var p=location.pathname.split('/').filter(Boolean);
- var lang=(p[0]==='en'||p[0]==='hu')?p[0]:'es';
- var buttons=document.querySelectorAll('[data-lang]');
- function apply(lang){
-   document.documentElement.lang=lang;
-   document.querySelectorAll('[data-es]').forEach(function(el){
-     var v=el.getAttribute('data-'+lang);
-     if(v!==null)el.textContent=v;
-   });
-   buttons.forEach(function(b){
-     var active=b.getAttribute('data-lang')===lang;
-     b.setAttribute('aria-pressed',String(active));
-     b.classList.toggle('active',active);
-   });
-   var titles={es:'Fuentes de las imágenes',en:'Image sources',hu:'Képek forrásai'};
-   document.title=titles[lang]+' | '+document.title.split('|').slice(-1)[0].trim();
-   fetch('lang/'+lang+'.json').then(function(r){return r.ok?r.json():null;}).then(function(data){
-     if(!data)return;
-     document.querySelectorAll('header [data-i18n]').forEach(function(el){
-       var v=data[el.getAttribute('data-i18n')];
-       if(v!==undefined)el.textContent=v;
-     });
-   }).catch(function(){});
- }
- apply(lang);
- var menu=document.querySelector('.menu-button, .menu-btn');
- var nav=document.querySelector('header .nav, header nav');
- if(menu&&nav)menu.addEventListener('click',function(){
-   nav.classList.toggle('open');
-   menu.setAttribute('aria-expanded',String(nav.classList.contains('open')));
- });
-})();
-</script></body></html>
+<nav><a href="index.html#szolgaltatasok">Servicios</a><a href="index.html#miert">¿Por qué nosotros?</a><a href="index.html#folyamat">Cómo funciona</a><a href="index.html#faq">FAQ</a></nav>
+<div class="nav-actions"><div class="lang"><button data-lang="hu" >HU</button><button data-lang="en" >EN</button><button data-lang="es" class="active">ES</button></div><a class="btn btn-small" href="index.html#ajanlat">Solicitar presupuesto</a></div>
+</div></header><main><section class="sources-hero"><div class="container"><p class="kicker">FUENTES DE IMÁGENES · TISZTAPONT</p><h1>Fuentes de imágenes</h1><p>Lista pública de las imágenes de Unsplash utilizadas en esta demostración.</p></div></section><section class="section"><div class="container sources-grid"><article class="source-card"><img alt="Producto de limpieza" src="https://images.unsplash.com/photo-1563453392212-326f5e854473?auto=format&amp;fit=crop&amp;w=1800&amp;q=86"/><div class="source-body"><span class="number">01</span><h2>Producto de limpieza</h2><p><strong>Fotógrafo:</strong> JESHOOTS.COM</p><div class="source-links"><a href="https://unsplash.com/@jeshoots" rel="noopener noreferrer" target="_blank">Perfil de Unsplash →</a><a href="https://unsplash.com/photos/__ZMnefoI3k" rel="noopener noreferrer" target="_blank">Foto →</a></div><small>Unsplash ID: __ZMnefoI3k · Unsplash License</small></div></article><article class="source-card"><img alt="Cocina limpia" src="https://images.unsplash.com/photo-1484154218962-a197022b5858?auto=format&amp;fit=crop&amp;w=1500&amp;q=86"/><div class="source-body"><span class="number">02</span><h2>Cocina limpia</h2><p><strong>Fotógrafo:</strong> Naomi Hébert</p><div class="source-links"><a href="https://unsplash.com/@naomish" rel="noopener noreferrer" target="_blank">Perfil de Unsplash →</a><a href="https://unsplash.com/photos/MP0bgaS_d1c" rel="noopener noreferrer" target="_blank">Foto →</a></div><small>Unsplash ID: MP0bgaS_d1c · Unsplash License</small></div></article><article class="source-card"><img alt="Limpieza de ventanas" src="https://images.unsplash.com/photo-1527352774566-e4916e36c645?auto=format&amp;fit=crop&amp;w=1400&amp;q=86"/><div class="source-body"><span class="number">03</span><h2>Limpieza de ventanas</h2><p><strong>Fotógrafo:</strong> Nicolas Solerieu</p><div class="source-links"><a href="https://unsplash.com/@nicolassolerieu" rel="noopener noreferrer" target="_blank">Perfil de Unsplash →</a><a href="https://unsplash.com/photos/4gRNmhGzYZE" rel="noopener noreferrer" target="_blank">Foto →</a></div><small>Unsplash ID: 4gRNmhGzYZE · Unsplash License</small></div></article><article class="source-card"><img alt="Limpieza de tapicería" src="https://unsplash.com/photos/5TXz228u4eo/download?force=true"/><div class="source-body"><span class="number">04</span><h2>Limpieza de tapicería</h2><p><strong>Fotógrafo:</strong> Giorgio Trovato</p><div class="source-links"><a href="https://unsplash.com/@giorgiotrovato" rel="noopener noreferrer" target="_blank">Perfil de Unsplash →</a><a href="https://unsplash.com/photos/5TXz228u4eo" rel="noopener noreferrer" target="_blank">Foto →</a></div><small>Unsplash ID: 5TXz228u4eo · Unsplash License</small></div></article><article class="source-card"><img alt="Limpieza profesional" src="https://unsplash.com/photos/Iu6parQAO-U/download?force=true"/><div class="source-body"><span class="number">05</span><h2>Limpieza profesional</h2><p><strong>Fotógrafo:</strong> Ashwini Chaudhary (Monty)</p><div class="source-links"><a href="https://unsplash.com/@suicide_chewbacca" rel="noopener noreferrer" target="_blank">Perfil de Unsplash →</a><a href="https://unsplash.com/photos/Iu6parQAO-U" rel="noopener noreferrer" target="_blank">Foto →</a></div><small>Unsplash ID: Iu6parQAO-U · Unsplash License</small></div></article><article class="source-card"><img alt="Sofá" src="https://unsplash.com/photos/FBXuXp57eM0/download?force=true"/><div class="source-body"><span class="number">06</span><h2>Sofá</h2><p><strong>Fotógrafo:</strong> Nathan Fertig</p><div class="source-links"><a href="https://unsplash.com/@nathanfertig" rel="noopener noreferrer" target="_blank">Perfil de Unsplash →</a><a href="https://unsplash.com/photos/FBXuXp57eM0" rel="noopener noreferrer" target="_blank">Foto →</a></div><small>Unsplash ID: FBXuXp57eM0 · Unsplash License</small></div></article><article class="source-card"><img alt="Producto de limpieza" src="https://unsplash.com/photos/9gzU1mtTzWM/download?force=true"/><div class="source-body"><span class="number">07</span><h2>Producto de limpieza</h2><p><strong>Fotógrafo:</strong> Crystal Chabot</p><div class="source-links"><a href="https://unsplash.com/@crystalchabot" rel="noopener noreferrer" target="_blank">Perfil de Unsplash →</a><a href="https://unsplash.com/photos/9gzU1mtTzWM" rel="noopener noreferrer" target="_blank">Foto →</a></div><small>Unsplash ID: 9gzU1mtTzWM · Unsplash License</small></div></article>
+<article class="source-card"><img alt="Limpieza de alfombras" src="https://images.unsplash.com/photo-1527515637462-cff94eecc1ac?auto=format&amp;fit=crop&amp;w=1400&amp;q=86"/><div class="source-body"><span class="number">08</span><h2>Limpieza de alfombras</h2><p><strong>Fotógrafo:</strong> The Creative Exchange</p><div class="source-links"><a href="https://unsplash.com/@thecreative_exchange" rel="noopener noreferrer" target="_blank">Perfil de Unsplash →</a><a href="https://unsplash.com/photos/a-person-using-a-vacuum-to-clean-a-carpet-cpIgNaazQ6w" rel="noopener noreferrer" target="_blank">Foto →</a></div><small>Unsplash · Free to use under the Unsplash License</small></div></article>
+<article class="source-card"><img alt="Limpieza de oficinas y locales" src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&amp;fit=crop&amp;w=1400&amp;q=86"/><div class="source-body"><span class="number">09</span><h2>Limpieza de oficinas y locales</h2><p><strong>Fotógrafo:</strong> Nastuh Abootalebi</p><div class="source-links"><a href="https://unsplash.com/@sunday_digital" rel="noopener noreferrer" target="_blank">Perfil de Unsplash →</a><a href="https://unsplash.com/photos/green-leafed-plant-beside-white-wooden-table-eHD8Y1Znfpk" rel="noopener noreferrer" target="_blank">Foto →</a></div><small>Unsplash · Image used as an office/commercial-cleaning illustration</small></div></article>
+</div></section></main><footer class="footer"><div class="container footer-bottom"><span>© 2026 TisztaPont Demo</span><span>Unsplash License</span></div></footer></body></html>
