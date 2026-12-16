@@ -29,9 +29,8 @@ li{margin:18px 0;padding-bottom:18px;border-bottom:1px solid #ddd}a{color:#7b4f2
 <link rel="alternate" hreflang="hu" href="https://lnkr.es/hu/carpinteria/image-sources.html"/>
 <link rel="alternate" hreflang="x-default" href="https://lnkr.es/carpinteria/image-sources.html"/>
 <script data-mesterweb-language-routing="carpinteria">(function(){
-  var parts=location.pathname.split('/').filter(Boolean);
-  var prefix=(parts[0]==='en'||parts[0]==='hu')?parts.shift():'';
-  var forced=prefix||'es';
+  var path=location.pathname;
+  var forced=path.indexOf('/en/carpinteria/')===0?'en':(path.indexOf('/hu/carpinteria/')===0?'hu':'es');
   try{
     var originalGet=Storage.prototype.getItem;
     Storage.prototype.getItem=function(key){
@@ -43,15 +42,11 @@ li{margin:18px 0;padding-bottom:18px;border-bottom:1px solid #ddd}a{color:#7b4f2
     var button=event.target&&event.target.closest?event.target.closest('[data-lang]'):null;
     if(!button) return;
     var selected=button.getAttribute('data-lang');
-    if(selected!=='es'&&selected!=='en'&&selected!=='hu') return;
+    var targets={es:'/carpinteria/image-sources.html',en:'/en/carpinteria/image-sources.html',hu:'/hu/carpinteria/image-sources.html'};
+    if(!targets[selected]) return;
     event.preventDefault();
     event.stopImmediatePropagation();
-    var route=location.pathname.split('/').filter(Boolean);
-    if(route[0]==='en'||route[0]==='hu') route.shift();
-    var site=route.shift()||'carpinteria';
-    var tail=route.length?route.join('/')+'/':'';
-    var target='/' + (selected==='es'?'':selected+'/') + site + '/' + tail;
-    location.href=target+location.search+location.hash;
+    location.href=targets[selected]+location.search+location.hash;
   },true);
 })();</script>
 </head>
