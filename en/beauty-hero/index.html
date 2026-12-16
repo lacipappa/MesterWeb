@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#241720">
+  <meta name="description" content="LUMÉA · Peluquería, estética y cuidado personal en un espacio tranquilo y contemporáneo.">
+  <title data-i18n="meta_title">LUMÉA Hair &amp; Beauty</title>
+  <base href="/en/beauty-hero/">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../../site-common.css?v=20261126">
+  <script defer src="../../site-common.js?v=20261126"></script>
+  <meta name="robots" content="noindex,follow">
+<script id="mesterweb-preview-language-sync">
+(function () {
+  try {
+    var requested = new URLSearchParams(window.location.search).get("lang");
+    if (!["es", "en", "hu"].includes(requested)) return;
+    var originalGetItem = Storage.prototype.getItem;
+    var used = false;
+    Storage.prototype.getItem = function (key) {
+      if (!used && typeof key === "string" && /(lang|language)/i.test(key)) {
+        used = true;
+        Storage.prototype.getItem = originalGetItem;
+        return requested;
+      }
+      return originalGetItem.call(this, key);
+    };
+  } catch (error) {
+    // If storage is unavailable, the demo keeps its own default language.
+  }
+})();
+</script>
+
+<link rel="canonical" href="https://lnkr.es/en/beauty-hero/">
+<link rel="alternate" hreflang="es" href="https://lnkr.es/beauty-hero/">
+<link rel="alternate" hreflang="en" href="https://lnkr.es/en/beauty-hero/">
+<link rel="alternate" hreflang="hu" href="https://lnkr.es/hu/beauty-hero/">
+<link rel="alternate" hreflang="x-default" href="https://lnkr.es/beauty-hero/">
+<script id="mesterweb-hero-folder-language-routing">
+(function () {
+  try {
+    var originalGetItem = Storage.prototype.getItem;
+    Storage.prototype.getItem = function (key) {
+      if (typeof key === "string" && /(lang|language)/i.test(key)) {
+        Storage.prototype.getItem = originalGetItem;
+        return "en";
+      }
+      return originalGetItem.call(this, key);
+    };
+  } catch (e) {}
+  document.addEventListener("click", function (event) {
+    var control = event.target.closest("[data-lang]");
+    if (!control) return;
+    var targetLang = control.getAttribute("data-lang");
+    if (!["es", "en", "hu"].includes(targetLang)) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    var prefix = targetLang === "es" ? "" : targetLang + "/";
+    window.location.href = "/" + prefix + "beauty-hero/";
+  }, true);
+})();
+</script>
+
+</head>
+<body>
+<header class="topbar"><div class="container nav">
+  <a class="brand" href="#top"><span class="brand-mark">L</span> LUMÉA<span class="brand-dot">•</span></a>
+  <nav aria-label="Main navigation">
+    <a href="#services" data-i18n="nav_services">Servicios</a>
+    <a href="#lookbook" data-i18n="nav_lookbook">Galería</a>
+    <a href="#contact" data-i18n="nav_contact">Contacto</a>
+  </nav>
+  <div class="right">
+    <div class="lang" aria-label="Language">
+      <button type="button" data-lang="es" class="active" aria-pressed="true">ES</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      <button type="button" data-lang="hu" aria-pressed="false">HU</button>
+    </div>
+    <a class="call" href="#contact" data-i18n="nav_call">Pedir cita</a>
+  </div>
+</div></header>
+
+<main id="top">
+  <section class="hero"><div class="container hero-grid">
+    <div class="hero-copy">
+      <p class="kicker" data-i18n="hero_micro">HAIR • BEAUTY • SKIN</p>
+      <h1><span data-i18n="hero_line1">La belleza</span><span data-i18n="hero_line2">a otro ritmo.</span></h1>
+      <p class="lead" data-i18n="hero_text">Cuidado personalizado del cabello y la belleza en un espacio tranquilo y contemporáneo.</p>
+      <div class="actions">
+        <a class="btn primary" href="#contact" data-i18n="hero_book">Pedir cita</a>
+        <a class="text-link" href="#services" data-i18n="hero_explore">Descubrir servicios ↓</a>
+      </div>
+      <div class="trust">
+        <span data-i18n="trust1">✓ Atención personalizada</span>
+        <span data-i18n="trust2">✓ Un espacio tranquilo</span>
+        <span data-i18n="trust3">✓ Belleza a tu estilo</span>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <img class="hero-main" src="https://images.unsplash.com/photo-1706629503603-e47c37722776?auto=format&amp;fit=crop&amp;fm=jpg&amp;q=88&amp;w=1800" alt="Interior elegante de un salón de peluquería y belleza">
+      <div class="hero-photo-card">
+        <img src="https://unsplash.com/photos/bDqzUic9Y68/download?force=true&amp;w=900" alt="Trabajo de peluquería en el salón">
+        <span>LUMÉA / HAIR &amp; BEAUTY</span>
+      </div>
+      <p class="image-note" data-i18n="image_note">Imágenes ilustrativas · Unsplash</p>
+    </div>
+  </div></section>
+
+  <section class="services-section" id="services"><div class="container services-wrap">
+    <div>
+      <p class="eyebrow" data-i18n="services_kicker">SERVICIOS</p>
+      <h2 data-i18n="services_heading">Un lugar. Muchas formas de brillar.</h2>
+      <p class="services-intro" data-i18n="services_intro_full">Peluquería y belleza reunidas en un espacio tranquilo y contemporáneo.</p>
+    </div>
+    <div class="service-list">
+      <article>
+        <img src="https://unsplash.com/photos/bDqzUic9Y68/download?force=true&amp;w=1000" alt="Servicio de peluquería" loading="lazy">
+        <div><span>01 / HAIR</span><h3 data-i18n="hair_title">Hair Studio</h3><p data-i18n="hair_detail">Corte femenino y masculino, styling, color, balayage y tratamientos capilares.</p></div>
+      </article>
+      <article>
+        <img src="https://unsplash.com/photos/RbIcMsh0NSk/download?force=true&amp;w=1000" alt="Tratamiento facial" loading="lazy">
+        <div><span>02 / SKIN</span><h3 data-i18n="skin_title">Estética &amp; cuidado facial</h3><p data-i18n="skin_detail">Tratamientos faciales personalizados, hidratación y rituales de cuidado de la piel.</p></div>
+      </article>
+      <article>
+        <img src="https://unsplash.com/photos/ToLhVLEbiRg/download?force=true&amp;w=1000" alt="Tratamiento de pestañas" loading="lazy">
+        <div><span>03 / BEAUTY</span><h3 data-i18n="beauty_title">Pestañas, cejas &amp; maquillaje</h3><p data-i18n="beauty_detail">Pestañas, cejas y maquillaje para realzar los detalles y acompañarte en ocasiones especiales.</p></div>
+      </article>
+    </div>
+  </div></section>
+
+  <section class="lookbook" id="lookbook"><div class="container lookbook-inner">
+    <div><p class="kicker" data-i18n="look_micro">EL UNIVERSO LUMÉA</p><h2 data-i18n="look_title">La belleza está en los detalles.</h2></div>
+    <div class="lookbook-images">
+      <img src="https://unsplash.com/photos/24x4t3pFvUk/download?force=true&amp;w=1200" alt="Inspiración de maquillaje" loading="lazy">
+      <img src="https://unsplash.com/photos/UnSFmJCCrW0/download?force=true&amp;w=1200" alt="Estilista atendiendo a una clienta" loading="lazy">
+    </div>
+  </div></section>
+
+  <section class="contact-strip" id="contact"><div class="container contact-inner">
+    <div>
+      <p class="eyebrow light" data-i18n="contact_kicker">¿LISTA PARA TU PRÓXIMA CITA?</p>
+      <h2 data-i18n="contact_title_full">Un momento para ti.</h2>
+      <p data-i18n="contact_text_full">Ponte en contacto con LUMÉA para consultar los servicios de peluquería y belleza o hablar de tu próxima visita.</p>
+      <p class="demo-contact-note" data-i18n="demo_contact">El teléfono y el correo electrónico son datos ficticios de demostración; deben sustituirse antes de publicar.</p>
+    </div>
+    <div class="contact-actions">
+      <a class="btn primary" href="tel:+34600123456" data-i18n="contact_call">Llamar · +34 600 123 456</a>
+      <a class="email-link" href="mailto:hola@lumea-demo.es">hola@lumea-demo.es</a>
+      <a class="whatsapp-link" href="https://wa.me/34600123456" target="_blank" rel="noopener noreferrer" data-i18n="whatsapp_label">Enviar mensaje por WhatsApp</a>
+    </div>
+  </div></section>
+</main>
+
+<footer><div class="container footer-inner">
+  <div><a class="brand" href="#top"><span class="brand-mark">L</span> LUMÉA<span class="brand-dot">•</span></a><p data-i18n="footer_desc">Hair &amp; Beauty Studio · Web demo</p></div>
+  <a href="image-sources.html" data-i18n="footer_source_link">Fuentes de imágenes y fotógrafos →</a>
+  <span data-i18n="footer_note_full">LUMÉA Hair &amp; Beauty · Web de demostración</span>
+</div></footer>
+<div class="mobile-cta"><a href="#contact" data-i18n="mobile_cta">PEDIR CITA</a></div>
+<script src="script.js"></script>
+</body></html>
