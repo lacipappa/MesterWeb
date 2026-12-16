@@ -5,7 +5,6 @@
   <base href="/mesterfix-hero/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="MesterFix: fontanería, reparaciones, desatascos, grifería, calentadores y trabajos de baño.">
-  <link rel="canonical" href="https://lnkr.es/mesterfix-hero/">
   <meta name="theme-color" content="#17232e">
   <meta name="robots" content="noindex,follow">
   <title>MesterFix | Fontanería y reparaciones</title>
@@ -33,6 +32,37 @@
   }
 })();
 </script>
+
+<link rel="canonical" href="https://lnkr.es/mesterfix-hero/">
+<link rel="alternate" hreflang="es" href="https://lnkr.es/mesterfix-hero/">
+<link rel="alternate" hreflang="en" href="https://lnkr.es/en/mesterfix-hero/">
+<link rel="alternate" hreflang="hu" href="https://lnkr.es/hu/mesterfix-hero/">
+<link rel="alternate" hreflang="x-default" href="https://lnkr.es/mesterfix-hero/">
+<script id="mesterweb-hero-folder-language-routing">
+(function () {
+  try {
+    var originalGetItem = Storage.prototype.getItem;
+    Storage.prototype.getItem = function (key) {
+      if (typeof key === "string" && /(lang|language)/i.test(key)) {
+        Storage.prototype.getItem = originalGetItem;
+        return "es";
+      }
+      return originalGetItem.call(this, key);
+    };
+  } catch (e) {}
+  document.addEventListener("click", function (event) {
+    var control = event.target.closest("[data-lang]");
+    if (!control) return;
+    var targetLang = control.getAttribute("data-lang");
+    if (!["es", "en", "hu"].includes(targetLang)) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    var prefix = targetLang === "es" ? "" : targetLang + "/";
+    window.location.href = "/" + prefix + "mesterfix-hero/";
+  }, true);
+})();
+</script>
+
 </head>
 <body>
   <div class="topline">

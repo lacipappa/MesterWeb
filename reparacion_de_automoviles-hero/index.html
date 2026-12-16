@@ -26,6 +26,37 @@
   }
 })();
 </script>
+
+<link rel="canonical" href="https://lnkr.es/reparacion_de_automoviles-hero/">
+<link rel="alternate" hreflang="es" href="https://lnkr.es/reparacion_de_automoviles-hero/">
+<link rel="alternate" hreflang="en" href="https://lnkr.es/en/reparacion_de_automoviles-hero/">
+<link rel="alternate" hreflang="hu" href="https://lnkr.es/hu/reparacion_de_automoviles-hero/">
+<link rel="alternate" hreflang="x-default" href="https://lnkr.es/reparacion_de_automoviles-hero/">
+<script id="mesterweb-hero-folder-language-routing">
+(function () {
+  try {
+    var originalGetItem = Storage.prototype.getItem;
+    Storage.prototype.getItem = function (key) {
+      if (typeof key === "string" && /(lang|language)/i.test(key)) {
+        Storage.prototype.getItem = originalGetItem;
+        return "es";
+      }
+      return originalGetItem.call(this, key);
+    };
+  } catch (e) {}
+  document.addEventListener("click", function (event) {
+    var control = event.target.closest("[data-lang]");
+    if (!control) return;
+    var targetLang = control.getAttribute("data-lang");
+    if (!["es", "en", "hu"].includes(targetLang)) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    var prefix = targetLang === "es" ? "" : targetLang + "/";
+    window.location.href = "/" + prefix + "reparacion_de_automoviles-hero/";
+  }, true);
+})();
+</script>
+
 </head>
 <body>
 <header class="topbar"><div class="container nav">

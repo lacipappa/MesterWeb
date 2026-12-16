@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="hu">
+<html lang="es">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,7 +7,6 @@
   <title>CLEARVIEW Window Care | Professzionális ablaktisztítás</title>
   <meta name="description" content="Professzionális ablaktisztítás otthonok, üzletek és irodák számára.">
   <meta name="robots" content="noindex,follow">
-  <link rel="canonical" href="https://lnkr.es/window-cleaning-hero/">
   <meta name="theme-color" content="#071f3c">
   <link rel="preconnect" href="https://images.unsplash.com">
   <link rel="stylesheet" href="style.css">
@@ -32,6 +31,37 @@
   }
 })();
 </script>
+
+<link rel="canonical" href="https://lnkr.es/window-cleaning-hero/">
+<link rel="alternate" hreflang="es" href="https://lnkr.es/window-cleaning-hero/">
+<link rel="alternate" hreflang="en" href="https://lnkr.es/en/window-cleaning-hero/">
+<link rel="alternate" hreflang="hu" href="https://lnkr.es/hu/window-cleaning-hero/">
+<link rel="alternate" hreflang="x-default" href="https://lnkr.es/window-cleaning-hero/">
+<script id="mesterweb-hero-folder-language-routing">
+(function () {
+  try {
+    var originalGetItem = Storage.prototype.getItem;
+    Storage.prototype.getItem = function (key) {
+      if (typeof key === "string" && /(lang|language)/i.test(key)) {
+        Storage.prototype.getItem = originalGetItem;
+        return "es";
+      }
+      return originalGetItem.call(this, key);
+    };
+  } catch (e) {}
+  document.addEventListener("click", function (event) {
+    var control = event.target.closest("[data-lang]");
+    if (!control) return;
+    var targetLang = control.getAttribute("data-lang");
+    if (!["es", "en", "hu"].includes(targetLang)) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    var prefix = targetLang === "es" ? "" : targetLang + "/";
+    window.location.href = "/" + prefix + "window-cleaning-hero/";
+  }, true);
+})();
+</script>
+
 </head>
 <body>
   <div class="topline"><span>CLEARVIEW / WINDOW CARE</span><span class="topline-right">BRIGHTER SPACES. BETTER VIEWS.</span></div>
