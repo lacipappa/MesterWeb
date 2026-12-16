@@ -1,77 +1,51 @@
 <!DOCTYPE html>
 
 <html lang="en">
-<head><link href="css/style.css" rel="stylesheet"/><link href="../../site-common.css?v=20261018-nyelv" rel="stylesheet"/>
+<head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Image Sources · Eurelia Cosmetic Studio</title>
 <meta content="Unsplash image sources used by Eurelia Cosmetic Studio." name="description"/>
-
-<script defer="True" src="../../site-common.js?v=20261018-nyelv"></script><meta content="noindex, follow" name="robots"/>
+<link href="css/style.css" rel="stylesheet"/>
+<link href="../../site-common.css?v=20261018-nyelv" rel="stylesheet"/><script defer="True" src="../../site-common.js?v=20261018-nyelv"></script><meta content="noindex, follow" name="robots"/>
 <link rel="canonical" href="https://lnkr.es/en/Cosmetic-Studio/image-sources.html"/>
 <link rel="alternate" hreflang="es" href="https://lnkr.es/Cosmetic-Studio/image-sources.html"/>
 <link rel="alternate" hreflang="en" href="https://lnkr.es/en/Cosmetic-Studio/image-sources.html"/>
 <link rel="alternate" hreflang="hu" href="https://lnkr.es/hu/Cosmetic-Studio/image-sources.html"/>
 <link rel="alternate" hreflang="x-default" href="https://lnkr.es/Cosmetic-Studio/image-sources.html"/>
-<script data-mesterweb-language-routing="fixed">(function(){
-  var valid=['en','hu'];
-  var pathParts=location.pathname.split('/').filter(Boolean);
-  var forced=(valid.indexOf(pathParts[0])>=0)?pathParts[0]:'es';
+<script data-mesterweb-language-routing="Cosmetic-Studio">(function(){
+  var parts=location.pathname.split('/').filter(Boolean);
+  var prefix=(parts[0]==='en'||parts[0]==='hu')?parts.shift():'';
+  var forced=prefix||'es';
   try{
     var originalGet=Storage.prototype.getItem;
     Storage.prototype.getItem=function(key){
-      if(/lang|language|idioma/i.test(String(key)))return forced;
+      if(/lang|language|idioma/i.test(String(key))) return forced;
       return originalGet.call(this,key);
     };
   }catch(e){}
   document.addEventListener('click',function(event){
     var button=event.target&&event.target.closest?event.target.closest('[data-lang]'):null;
-    if(!button)return;
+    if(!button) return;
     var selected=button.getAttribute('data-lang');
-    if(['es','en','hu'].indexOf(selected)<0)return;
+    if(selected!=='es'&&selected!=='en'&&selected!=='hu') return;
     event.preventDefault();
     event.stopImmediatePropagation();
     var route=location.pathname.split('/').filter(Boolean);
-    if(valid.indexOf(route[0])>=0)route.shift();
-    var site=route.shift();
-    if(!site)return;
-    var tail='';
-    if(route.length){
-      tail=route.join('/');
-      if(!/\.[a-z0-9]+$/i.test(route[route.length-1]))tail+='/';
-    }
-    var target='/' +(selected==='es'?'':selected+'/')+site+'/';
-    if(tail)target+=tail;
+    if(route[0]==='en'||route[0]==='hu') route.shift();
+    var site=route.shift()||'Cosmetic-Studio';
+    var tail=route.length?route.join('/')+'/':'';
+    var target='/' + (selected==='es'?'':selected+'/') + site + '/' + tail;
     location.href=target+location.search+location.hash;
   },true);
 })();</script>
+
+<style id="cosmetic-image-sources-language-clean">
+.mw-lang-only{display:none!important}
+html[lang="hu"] .mw-lang-hu,html[lang="en"] .mw-lang-en,html[lang="es"] .mw-lang-es{display:inline!important}
+</style>
 </head>
-<body class="source-page"><header class="site-header">
-<a class="brand" href="index.html">
-<span class="brand-mark">E</span>
-<span><strong>EURELIA</strong><small>Cosmetic Studio</small></span>
-</a>
-<button aria-label="Open menu" class="menu-toggle"><span></span><span></span><span></span></button>
-<nav class="main-nav">
-<a class="active" data-i18n="nav.home" href="index.html">Home</a>
-<a class="" data-i18n="nav.about" href="about.html">About</a>
-<a class="" data-i18n="nav.services" href="services.html">Services</a>
-<a class="" data-i18n="nav.gallery" href="gallery.html">Gallery</a>
-<a class="" data-i18n="nav.blog" href="blog.html">Journal</a>
-<a class="" data-i18n="nav.contact" href="contact.html">Contact</a>
-</nav>
-<div class="header-actions">
-<div class="lang-switcher">
-<button class="lang-current">EN ▾</button>
-<div class="lang-menu">
-<button data-lang="en">English</button>
-<button class="active" data-lang="es">Español</button>
-<button data-lang="hu">Magyar</button>
-</div>
-</div>
-<a class="btn btn-dark btn-small" data-i18n="nav.book" href="contact.html">Book now</a>
-</div>
-</header>
+<body class="source-page">
 <div class="source-top">
 <a class="source-back" data-i18n="sources.back" href="index.html">← Back to the website</a>
 <div class="lang-switcher">
@@ -90,15 +64,15 @@
 <p data-i18n="sources.intro">The demo photos used on the Eurelia Cosmetic Studio website are loaded directly from Unsplash. Below you can see every image used on the site and its direct source.</p>
 </section>
 <section class="source-grid">
-<article class="source-card"><div class="source-preview" style="background-image:url('https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&amp;fit=crop&amp;w=1600&amp;q=85')"></div><div class="source-copy"><h2>Unsplash · 01</h2><p><strong>Fotós / Photographer / Fotógrafo:</strong> Rosa Rafael</p><p><strong>Téma / Subject / Tema:</strong> Arckezelés / Facial treatment / Tratamiento facial</p><div class="source-links"><a href="https://unsplash.com/photos/woman-receiving-facial-mask-treatment-at-spa-Pe9IXUuC6QU" rel="noopener noreferrer" target="_blank">Eredeti fotóoldal / Original photo / Foto original →</a><a href="https://unsplash.com/license" rel="noopener noreferrer" target="_blank">Unsplash License →</a></div></div></article>
-<article class="source-card"><div class="source-preview" style="background-image:url('https://images.unsplash.com/photo-1761718209793-cb6d348831e0?auto=format&amp;fit=crop&amp;w=1600&amp;q=85')"></div><div class="source-copy"><h2>Unsplash · 02</h2><p><strong>Fotós / Photographer / Fotógrafo:</strong> kimia kazemi</p><p><strong>Téma / Subject / Tema:</strong> Ecsetes arckezelés / Facial treatment with brush / Tratamiento facial con brocha</p><div class="source-links"><a href="https://unsplash.com/photos/woman-receiving-a-facial-treatment-with-a-brush-wYrnlhDQaIA" rel="noopener noreferrer" target="_blank">Eredeti fotóoldal / Original photo / Foto original →</a><a href="https://unsplash.com/license" rel="noopener noreferrer" target="_blank">Unsplash License →</a></div></div></article>
-<article class="source-card"><div class="source-preview" style="background-image:url('https://images.unsplash.com/photo-1775642548902-2f60a0aa1405?auto=format&amp;fit=crop&amp;w=1600&amp;q=85')"></div><div class="source-copy"><h2>Unsplash · 03</h2><p><strong>Fotós / Photographer / Fotógrafo:</strong> Christian Agbede</p><p><strong>Téma / Subject / Tema:</strong> Arcmaszk / Sheet-mask skincare / Mascarilla facial</p><div class="source-links"><a href="https://unsplash.com/photos/woman-applying-a-sheet-mask-to-her-face-BAPMUZJNyGs" rel="noopener noreferrer" target="_blank">Eredeti fotóoldal / Original photo / Foto original →</a><a href="https://unsplash.com/license" rel="noopener noreferrer" target="_blank">Unsplash License →</a></div></div></article>
-<article class="source-card"><div class="source-preview" style="background-image:url('https://images.unsplash.com/photo-1731355771317-b2ab72c79124?auto=format&amp;fit=crop&amp;w=1600&amp;q=85')"></div><div class="source-copy"><h2>Unsplash · 04</h2><p><strong>Fotós / Photographer / Fotógrafo:</strong> Studio Michael França</p><p><strong>Téma / Subject / Tema:</strong> Kozmetikai kezelés / Cosmetic facial treatment / Tratamiento cosmético</p><div class="source-links"><a href="https://unsplash.com/photos/a-woman-getting-a-facial-mask-on-her-face-aZliw_XDfUU" rel="noopener noreferrer" target="_blank">Eredeti fotóoldal / Original photo / Foto original →</a><a href="https://unsplash.com/license" rel="noopener noreferrer" target="_blank">Unsplash License →</a></div></div></article>
-<article class="source-card"><div class="source-preview" style="background-image:url('https://images.unsplash.com/photo-1677682692769-e7250eda8a8b?auto=format&amp;fit=crop&amp;w=1600&amp;q=85')"></div><div class="source-copy"><h2>Unsplash · 05</h2><p><strong>Fotós / Photographer / Fotógrafo:</strong> Iwaria Inc.</p><p><strong>Téma / Subject / Tema:</strong> Arcmaszkos kezelés / Facial mask treatment / Tratamiento con mascarilla</p><div class="source-links"><a href="https://unsplash.com/photos/a-woman-getting-a-facial-mask-on-her-face-TLLro7iVLtk" rel="noopener noreferrer" target="_blank">Eredeti fotóoldal / Original photo / Foto original →</a><a href="https://unsplash.com/license" rel="noopener noreferrer" target="_blank">Unsplash License →</a></div></div></article>
+<article class="source-card"><div class="source-preview" style="background-image:url('https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&amp;fit=crop&amp;w=1600&amp;q=85')"></div><div class="source-copy"><h2>Unsplash · 01</h2><p><strong><span class="mw-lang-only mw-lang-hu">Fotós:</span><span class="mw-lang-only mw-lang-en">Photographer:</span><span class="mw-lang-only mw-lang-es">Fotógrafo:</span></strong> Rosa Rafael</p><p><strong><span class="mw-lang-only mw-lang-hu">Téma:</span><span class="mw-lang-only mw-lang-en">Subject:</span><span class="mw-lang-only mw-lang-es">Tema:</span></strong> <span class="mw-lang-only mw-lang-hu">Arckezelés</span><span class="mw-lang-only mw-lang-en">Facial treatment</span><span class="mw-lang-only mw-lang-es">Tratamiento facial</span></p><div class="source-links"><a href="https://unsplash.com/photos/woman-receiving-facial-mask-treatment-at-spa-Pe9IXUuC6QU" rel="noopener noreferrer" target="_blank"><span class="mw-lang-only mw-lang-hu">Eredeti fotóoldal →</span><span class="mw-lang-only mw-lang-en">Original photo page →</span><span class="mw-lang-only mw-lang-es">Página de la foto original →</span></a><a href="https://unsplash.com/license" rel="noopener noreferrer" target="_blank">Unsplash License →</a></div></div></article>
+<article class="source-card"><div class="source-preview" style="background-image:url('https://images.unsplash.com/photo-1761718209793-cb6d348831e0?auto=format&amp;fit=crop&amp;w=1600&amp;q=85')"></div><div class="source-copy"><h2>Unsplash · 02</h2><p><strong><span class="mw-lang-only mw-lang-hu">Fotós:</span><span class="mw-lang-only mw-lang-en">Photographer:</span><span class="mw-lang-only mw-lang-es">Fotógrafo:</span></strong> kimia kazemi</p><p><strong><span class="mw-lang-only mw-lang-hu">Téma:</span><span class="mw-lang-only mw-lang-en">Subject:</span><span class="mw-lang-only mw-lang-es">Tema:</span></strong> <span class="mw-lang-only mw-lang-hu">Ecsetes arckezelés</span><span class="mw-lang-only mw-lang-en">Facial treatment with brush</span><span class="mw-lang-only mw-lang-es">Tratamiento facial con brocha</span></p><div class="source-links"><a href="https://unsplash.com/photos/woman-receiving-a-facial-treatment-with-a-brush-wYrnlhDQaIA" rel="noopener noreferrer" target="_blank"><span class="mw-lang-only mw-lang-hu">Eredeti fotóoldal →</span><span class="mw-lang-only mw-lang-en">Original photo page →</span><span class="mw-lang-only mw-lang-es">Página de la foto original →</span></a><a href="https://unsplash.com/license" rel="noopener noreferrer" target="_blank">Unsplash License →</a></div></div></article>
+<article class="source-card"><div class="source-preview" style="background-image:url('https://images.unsplash.com/photo-1775642548902-2f60a0aa1405?auto=format&amp;fit=crop&amp;w=1600&amp;q=85')"></div><div class="source-copy"><h2>Unsplash · 03</h2><p><strong><span class="mw-lang-only mw-lang-hu">Fotós:</span><span class="mw-lang-only mw-lang-en">Photographer:</span><span class="mw-lang-only mw-lang-es">Fotógrafo:</span></strong> Christian Agbede</p><p><strong><span class="mw-lang-only mw-lang-hu">Téma:</span><span class="mw-lang-only mw-lang-en">Subject:</span><span class="mw-lang-only mw-lang-es">Tema:</span></strong> <span class="mw-lang-only mw-lang-hu">Arcmaszk</span><span class="mw-lang-only mw-lang-en">Sheet-mask skincare</span><span class="mw-lang-only mw-lang-es">Mascarilla facial</span></p><div class="source-links"><a href="https://unsplash.com/photos/woman-applying-a-sheet-mask-to-her-face-BAPMUZJNyGs" rel="noopener noreferrer" target="_blank"><span class="mw-lang-only mw-lang-hu">Eredeti fotóoldal →</span><span class="mw-lang-only mw-lang-en">Original photo page →</span><span class="mw-lang-only mw-lang-es">Página de la foto original →</span></a><a href="https://unsplash.com/license" rel="noopener noreferrer" target="_blank">Unsplash License →</a></div></div></article>
+<article class="source-card"><div class="source-preview" style="background-image:url('https://images.unsplash.com/photo-1731355771317-b2ab72c79124?auto=format&amp;fit=crop&amp;w=1600&amp;q=85')"></div><div class="source-copy"><h2>Unsplash · 04</h2><p><strong><span class="mw-lang-only mw-lang-hu">Fotós:</span><span class="mw-lang-only mw-lang-en">Photographer:</span><span class="mw-lang-only mw-lang-es">Fotógrafo:</span></strong> Studio Michael França</p><p><strong><span class="mw-lang-only mw-lang-hu">Téma:</span><span class="mw-lang-only mw-lang-en">Subject:</span><span class="mw-lang-only mw-lang-es">Tema:</span></strong> <span class="mw-lang-only mw-lang-hu">Kozmetikai kezelés</span><span class="mw-lang-only mw-lang-en">Cosmetic facial treatment</span><span class="mw-lang-only mw-lang-es">Tratamiento cosmético</span></p><div class="source-links"><a href="https://unsplash.com/photos/a-woman-getting-a-facial-mask-on-her-face-aZliw_XDfUU" rel="noopener noreferrer" target="_blank"><span class="mw-lang-only mw-lang-hu">Eredeti fotóoldal →</span><span class="mw-lang-only mw-lang-en">Original photo page →</span><span class="mw-lang-only mw-lang-es">Página de la foto original →</span></a><a href="https://unsplash.com/license" rel="noopener noreferrer" target="_blank">Unsplash License →</a></div></div></article>
+<article class="source-card"><div class="source-preview" style="background-image:url('https://images.unsplash.com/photo-1677682692769-e7250eda8a8b?auto=format&amp;fit=crop&amp;w=1600&amp;q=85')"></div><div class="source-copy"><h2>Unsplash · 05</h2><p><strong><span class="mw-lang-only mw-lang-hu">Fotós:</span><span class="mw-lang-only mw-lang-en">Photographer:</span><span class="mw-lang-only mw-lang-es">Fotógrafo:</span></strong> Iwaria Inc.</p><p><strong><span class="mw-lang-only mw-lang-hu">Téma:</span><span class="mw-lang-only mw-lang-en">Subject:</span><span class="mw-lang-only mw-lang-es">Tema:</span></strong> <span class="mw-lang-only mw-lang-hu">Arcmaszkos kezelés</span><span class="mw-lang-only mw-lang-en">Facial mask treatment</span><span class="mw-lang-only mw-lang-es">Tratamiento con mascarilla</span></p><div class="source-links"><a href="https://unsplash.com/photos/a-woman-getting-a-facial-mask-on-her-face-TLLro7iVLtk" rel="noopener noreferrer" target="_blank"><span class="mw-lang-only mw-lang-hu">Eredeti fotóoldal →</span><span class="mw-lang-only mw-lang-en">Original photo page →</span><span class="mw-lang-only mw-lang-es">Página de la foto original →</span></a><a href="https://unsplash.com/license" rel="noopener noreferrer" target="_blank">Unsplash License →</a></div></div></article>
 </section>
 <section class="source-note">
 <h2 data-i18n="sources.noteTitle">About image use</h2>
-<p data-i18n="sources.note">HU: Az itt felsorolt fotók eredeti Unsplash-oldalai és fotósai a fenti gombokkal ellenőrizhetők. Mind az öt kép az Unsplash oldalán „Free to use under the Unsplash License” jelöléssel szerepel.<br/><br/>EN: The original Unsplash pages and photographers are linked above. All five photos are marked “Free to use under the Unsplash License” on Unsplash.<br/><br/>ES: Las páginas originales de Unsplash y los fotógrafos están enlazados arriba. Las cinco fotos aparecen como “Free to use under the Unsplash License” en Unsplash.</p>
+<p data-i18n="sources.note"><span class="mw-lang-only mw-lang-hu">Az itt felsorolt fotók eredeti Unsplash-oldalai és fotósai a fenti hivatkozásokon érhetők el. Mind az öt kép az Unsplash License feltételei szerint használható.</span><span class="mw-lang-only mw-lang-en">The original Unsplash pages and photographers are available through the links above. All five photos are available under the Unsplash License.</span><span class="mw-lang-only mw-lang-es">Las páginas originales de Unsplash y los fotógrafos están disponibles en los enlaces anteriores. Las cinco fotos se pueden utilizar bajo la licencia de Unsplash.</span></p>
 </section>
 </main>
 <section class="mesterweb-cta">
@@ -116,39 +90,5 @@
 </div>
 </footer>
 <script src="js/script.js"></script>
-<script>
-(function(){
- var p=location.pathname.split('/').filter(Boolean);
- var lang=(p[0]==='en'||p[0]==='hu')?p[0]:'es';
- var buttons=document.querySelectorAll('[data-lang]');
- function apply(lang){
-   document.documentElement.lang=lang;
-   document.querySelectorAll('[data-es]').forEach(function(el){
-     var v=el.getAttribute('data-'+lang);
-     if(v!==null)el.textContent=v;
-   });
-   buttons.forEach(function(b){
-     var active=b.getAttribute('data-lang')===lang;
-     b.setAttribute('aria-pressed',String(active));
-     b.classList.toggle('active',active);
-   });
-   var titles={es:'Fuentes de las imágenes',en:'Image sources',hu:'Képek forrásai'};
-   document.title=titles[lang]+' | '+document.title.split('|').slice(-1)[0].trim();
-   fetch('lang/'+lang+'.json').then(function(r){return r.ok?r.json():null;}).then(function(data){
-     if(!data)return;
-     document.querySelectorAll('header [data-i18n]').forEach(function(el){
-       var v=data[el.getAttribute('data-i18n')];
-       if(v!==undefined)el.textContent=v;
-     });
-   }).catch(function(){});
- }
- apply(lang);
- var menu=document.querySelector('.menu-button, .menu-btn');
- var nav=document.querySelector('header .nav, header nav');
- if(menu&&nav)menu.addEventListener('click',function(){
-   nav.classList.toggle('open');
-   menu.setAttribute('aria-expanded',String(nav.classList.contains('open')));
- });
-})();
-</script></body>
+</body>
 </html>
