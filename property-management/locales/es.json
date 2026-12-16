@@ -27,7 +27,13 @@
       "tag": "Créditos",
       "title": "Fuentes de imágenes",
       "text": "Todas las fotografías de esta demo se cargan directamente desde images.unsplash.com. Cada imagen incluye su autor y el enlace a la página original de Unsplash.",
-      "note": "Las fotografías se utilizan como imágenes de demostración. Consulte siempre la página original y la licencia vigente antes de utilizar una imagen en un proyecto comercial."
+      "note": "Las fotografías se utilizan como imágenes de demostración. Consulte siempre la página original y la licencia vigente antes de utilizar una imagen en un proyecto comercial.",
+      "imageTitle1": "Villa blanca moderna con piscina",
+      "imageTitle2": "Mano sosteniendo llaves con llavero de casa",
+      "imageTitle3": "Manos limpiando una superficie",
+      "imageTitle4": "Herramientas de mantenimiento",
+      "imageTitle5": "Salón y cocina modernos",
+      "imageTitle6": "Piscina mediterránea con vistas al mar"
     },
     "about": {
       "cta": "Solicitar información",

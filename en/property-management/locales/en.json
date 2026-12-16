@@ -27,7 +27,13 @@
       "tag": "Credits",
       "title": "Image sources",
       "text": "All photographs in this demo are loaded directly from images.unsplash.com. Each image includes the photographer and a link to its original Unsplash page.",
-      "note": "The photographs are used as demo imagery. Always check the original page and current licence before using an image in a commercial project."
+      "note": "The photographs are used as demo imagery. Always check the original page and current licence before using an image in a commercial project.",
+      "imageTitle1": "Modern white villa with swimming pool",
+      "imageTitle2": "Hand holding keys with house keychain",
+      "imageTitle3": "Hands cleaning a surface",
+      "imageTitle4": "Maintenance tools",
+      "imageTitle5": "Modern living room and kitchen",
+      "imageTitle6": "Mediterranean pool overlooking the sea"
     },
     "about": {
       "cta": "Request information",

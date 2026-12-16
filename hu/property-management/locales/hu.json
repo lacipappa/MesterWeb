@@ -27,7 +27,13 @@
       "tag": "Képkreditek",
       "title": "Képforrások",
       "text": "A demó fényképei közvetlenül az images.unsplash.com szerveréről töltődnek be. Minden kép mellett szerepel a fotós és az eredeti Unsplash-oldal elérhetősége.",
-      "note": "A fényképek bemutató célúak. Kereskedelmi felhasználás előtt mindig ellenőrizze az eredeti képoldalt és az aktuális licencfeltételeket."
+      "note": "A fényképek bemutató célúak. Kereskedelmi felhasználás előtt mindig ellenőrizze az eredeti képoldalt és az aktuális licencfeltételeket.",
+      "imageTitle1": "Modern fehér villa medencével",
+      "imageTitle2": "Házkulcsot tartó kéz",
+      "imageTitle3": "Felületet tisztító kezek",
+      "imageTitle4": "Karbantartó szerszámok",
+      "imageTitle5": "Modern nappali és konyha",
+      "imageTitle6": "Mediterrán medence tengeri kilátással"
     },
     "about": {
       "cta": "Információt kérek",
