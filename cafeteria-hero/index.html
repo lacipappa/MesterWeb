@@ -5,7 +5,6 @@
   <base href="/cafeteria-hero/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Miga y Sol Café: café recién hecho, desayunos mediterráneos, tostadas y repostería.">
-  <link rel="canonical" href="https://lnkr.es/cafeteria-hero/">
   <meta name="theme-color" content="#f5eee4">
   <meta name="robots" content="noindex,follow">
   <title>Miga y Sol Café | Un pequeño momento, un gran sabor</title>
@@ -33,6 +32,37 @@
   }
 })();
 </script>
+
+<link rel="canonical" href="https://lnkr.es/cafeteria-hero/">
+<link rel="alternate" hreflang="es" href="https://lnkr.es/cafeteria-hero/">
+<link rel="alternate" hreflang="en" href="https://lnkr.es/en/cafeteria-hero/">
+<link rel="alternate" hreflang="hu" href="https://lnkr.es/hu/cafeteria-hero/">
+<link rel="alternate" hreflang="x-default" href="https://lnkr.es/cafeteria-hero/">
+<script id="mesterweb-hero-folder-language-routing">
+(function () {
+  try {
+    var originalGetItem = Storage.prototype.getItem;
+    Storage.prototype.getItem = function (key) {
+      if (typeof key === "string" && /(lang|language)/i.test(key)) {
+        Storage.prototype.getItem = originalGetItem;
+        return "es";
+      }
+      return originalGetItem.call(this, key);
+    };
+  } catch (e) {}
+  document.addEventListener("click", function (event) {
+    var control = event.target.closest("[data-lang]");
+    if (!control) return;
+    var targetLang = control.getAttribute("data-lang");
+    if (!["es", "en", "hu"].includes(targetLang)) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    var prefix = targetLang === "es" ? "" : targetLang + "/";
+    window.location.href = "/" + prefix + "cafeteria-hero/";
+  }, true);
+})();
+</script>
+
 </head>
 <body>
   <header class="header">
