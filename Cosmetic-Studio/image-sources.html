@@ -2,6 +2,13 @@
 
 <html lang="es">
 <head>
+<script id="cosmetic-image-sources-url-language">
+(function(){
+  var lang = document.documentElement.getAttribute('lang') || 'es';
+  if (lang !== 'es' && lang !== 'en' && lang !== 'hu') lang = 'es';
+  try { localStorage.setItem('eureliaLang', lang); } catch (e) {}
+})();
+</script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <title>Image Sources · Eurelia Cosmetic Studio</title>
@@ -22,6 +29,7 @@
     event.preventDefault();
     event.stopImmediatePropagation();
     var target='/' + (selected==='es'?'':selected+'/') + 'Cosmetic-Studio/image-sources.html';
+    try { localStorage.setItem('eureliaLang', selected); } catch (e) {}
     window.location.assign(target+window.location.search+window.location.hash);
   },true);
 })();</script>
