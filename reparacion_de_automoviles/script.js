@@ -1,19 +1,12 @@
-const translations = {};
-let current = localStorage.getItem('torq_auto_hero_lang') || 'es';
-async function setLang(lang) {
-  if (!['es','en','hu'].includes(lang)) lang='es';
-  if (!translations[lang]) {
-    try { const response=await fetch(`lang/${lang}.json`,{cache:'no-store'}); if(!response.ok) throw new Error(`Language file unavailable: ${lang}`); translations[lang]=await response.json(); }
-    catch(error){ console.error(error); return; }
-  }
-  const words=translations[lang]; document.documentElement.lang=lang;
-  document.querySelectorAll('[data-i18n]').forEach(el=>{const key=el.dataset.i18n;if(words[key]!==undefined)el.textContent=words[key];});
-  document.querySelectorAll('[data-i18n-aria]').forEach(el=>{const key=el.dataset.i18nAria;if(words[key]!==undefined)el.setAttribute('aria-label',words[key]);});
-  document.querySelectorAll('[data-lang]').forEach(btn=>{btn.classList.toggle('active',btn.dataset.lang===lang);btn.setAttribute('aria-pressed',btn.dataset.lang===lang?'true':'false');});
-  current=lang; localStorage.setItem('torq_auto_hero_lang',lang);
+const cache={};let current=localStorage.getItem("torq_lang")||"es";
+async function setLang(lang){
+  if(!cache[lang]){const r=await fetch(`lang/${lang}.json`,{cache:"no-store"});cache[lang]=await r.json();}
+  const t=cache[lang];document.documentElement.lang=lang;
+  document.querySelectorAll("[data-i18n]").forEach(el=>{const k=el.dataset.i18n;if(t[k]!==undefined)el.textContent=t[k]});
+  document.querySelectorAll("[data-i18n-placeholder]").forEach(el=>{const k=el.dataset.i18nPlaceholder;if(t[k]!==undefined)el.placeholder=t[k]});
+  document.querySelectorAll("[data-lang]").forEach(b=>b.classList.toggle("active",b.dataset.lang===lang));
+  localStorage.setItem("torq_lang",lang);current=lang;
 }
-document.querySelectorAll('[data-lang]').forEach(btn=>btn.addEventListener('click',()=>setLang(btn.dataset.lang)));
-const range=document.getElementById('compareRange'), before=document.getElementById('compareBefore'), line=document.getElementById('compareLine');
-function updateCompare(){if(!range||!before||!line)return;const value=Math.max(0,Math.min(100,Number(range.value)));before.style.clipPath=`inset(0 ${100-value}% 0 0)`;line.style.left=`${value}%`;range.setAttribute('aria-valuetext',`${value}%`);}
-if(range){range.addEventListener('input',updateCompare);range.addEventListener('change',updateCompare);updateCompare();}
+document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.lang)));
+document.getElementById("quoteForm").addEventListener("submit",e=>{e.preventDefault();alert((cache[current]||{}).form_success||"Demo: az üzenet itt kerülne elküldésre.")});
 setLang(current);
