@@ -8,7 +8,6 @@ const T={
 hu:{
 back:'← Főoldal',
 nav_programs:'Windows-programok',
-nav_crm:'Digitális rendszerek',
 contact:'Kapcsolat',
 sources:'Képforrások',
 meta_title:'Laszlo-MesterWeb – Modern weboldalak vállalkozásoknak',
@@ -47,7 +46,6 @@ quote_builder_button:"Árajánlatkészítő megnyitása →",
 en:{
 back:'← Home',
 nav_programs:'Windows software',
-nav_crm:'Digital systems',
 contact:'Contact',
 sources:'Image sources',
 meta_title:'Laszlo-MesterWeb – Modern websites for small businesses',
@@ -86,7 +84,6 @@ quote_builder_button:"Open Quote Builder →",
 es:{
 back:'← Inicio',
 nav_programs:'Programas para Windows',
-nav_crm:'Sistemas digitales',
 contact:'Contacto',
 sources:'Fuentes de imágenes',
 meta_title:'Laszlo-MesterWeb – Páginas web para pequeños negocios en España',

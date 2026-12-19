@@ -11,5 +11,3 @@ A nyelvváltó mostantól valódi HTML linkekkel navigál az azonos aloldal nyel
 A HERO bemutatóoldalak és a teljes weboldal demók eredeti gyökérútvonalai változatlanok; az angol és magyar főoldalakról is a gyökérben elhelyezett demo mappák nyílnak meg.
 
 Kiadás előtti ellenőrzés: minden nyelvi HTML a megfelelő html lang értéket, önmagára mutató canonicalt, kölcsönös hreflang linkeket, nyelvhelyes title/description tartalmat és lokalizált belső navigációt tartalmaz.
-
-Megjegyzés a meglévő Digitális rendszerek oldalhoz: az eredeti forrás a /LaszloNyelv/ útvonalat és a /LaszloNyelv/pic/overview.jpg képet hivatkozza, de ez a könyvtár nem szerepelt a feldolgozott ZIP-ben. A linkeket változatlanul hagytam; GitHubon ellenőrizd, hogy ez a mappa külön jelen van-e a tárhelyen.

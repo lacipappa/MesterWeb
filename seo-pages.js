@@ -150,29 +150,7 @@
       "lead": "Ha más kérdésed van, az első konzultáción kötelezettség nélkül átbeszéljük."
     }
   },
-  "digital-systems.html": {
-    "es": {
-        "title": "Programas y sistemas digitales para negocios | Laszlo-MesterWeb",
-        "description": "Descubre LaszloSaldo, LaszloApartman y Laszlo Nyelvtanuló: programas para Windows para organizar las finanzas del hogar, gestionar apartamentos y aprender español–húngaro.",
-        "heading": "Soluciones claras para empresas y particulares.",
-        "eyebrow": "SISTEMAS DIGITALES",
-        "lead": "Sistemas personalizables para organizar clientes, trabajos y documentos profesionales, o para mantener bajo control la información importante del hogar y la familia."
-    },
-    "en": {
-        "title": "Digital Tools and Business Software | Laszlo-MesterWeb",
-        "description": "Explore LaszloSaldo, LaszloApartman and Laszlo Nyelvtanuló: Windows software for household finances, apartment management and Spanish–Hungarian learning.",
-        "heading": "Clear solutions for businesses and individuals.",
-        "eyebrow": "DIGITAL SYSTEMS",
-        "lead": "Customisable systems for organising clients, jobs and business documents, or keeping important household and family information under control."
-    },
-    "hu": {
-        "title": "Digitális rendszerek és vállalkozói programok | Laszlo-MesterWeb",
-        "description": "Ismerd meg a LaszloSaldo, LaszloApartman és Laszlo Nyelvtanuló Windows-programokat: családi pénzügyek, apartmankezelés és spanyol–magyar nyelvtanulás egy helyen.",
-        "heading": "Átlátható megoldások vállalkozásoknak és magánszemélyeknek.",
-        "eyebrow": "DIGITÁLIS RENDSZEREK",
-        "lead": "Személyre szabható rendszerek ügyfelek, munkák és vállalkozói dokumentumok kezelésére, valamint az otthoni és családi információk rendezésére."
-    }
-},
+
   "image-sources.html": {
     "es": {
         "title": "Créditos de imágenes | Laszlo-MesterWeb",
