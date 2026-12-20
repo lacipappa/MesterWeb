@@ -1,28 +1,29 @@
 <!doctype html>
-<html lang="hu">
+<html lang="es">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Ingyenes, mobilbarát lakásfestési árkalkulátor. Becsüld meg a festés, javítás, glettelés és anyagok költségét.">
 <meta name="theme-color" content="#10243b">
-<title>Lakásfestési árkalkulátor | MesterWeb</title>
+<title>Calculadora de presupuesto de pintura | MesterWeb</title>
 <style>
 :root{--navy:#10243b;--blue:#168de2;--cyan:#36bfd0;--ink:#17283a;--muted:#718096;--line:#e4ebf1;--pale:#f3f7fa;--green:#1f9d79;--shadow:0 18px 55px rgba(16,36,59,.08)}
 *{box-sizing:border-box}body{margin:0;background:#f4f7fa;color:var(--ink);font:14px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
 .topbar{height:72px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(20px,calc((100vw - 1300px)/2));gap:18px}
 .brand{font-size:19px;font-weight:900;letter-spacing:-.6px;color:var(--navy);text-decoration:none}.brand span{color:var(--blue)}
 .topbar-right{display:flex;align-items:center;gap:18px}.back-link{font-weight:750;color:var(--navy);text-decoration:none;font-size:12px}
-.lang{display:flex;background:#f0f4f7;border-radius:99px;padding:4px}.lang button{border:0;background:transparent;padding:7px 10px;border-radius:99px;color:#5d7084;font-weight:800;font-size:10px}
+.lang{display:flex;background:#f0f4f7;border-radius:99px;padding:4px}.lang a{display:inline-block;text-decoration:none;padding:7px 10px;border-radius:99px;color:#5d7084;font-weight:800;font-size:10px}.lang a[aria-current=page]{background:#fff;color:#167fc0;box-shadow:0 1px 4px #10243b18}
 .page{max-width:1300px;margin:auto;padding:34px 28px 55px}.intro{text-align:center;max-width:780px;margin:0 auto 28px}.eyebrow{color:#1683c9;font-size:10px;font-weight:900;letter-spacing:1.4px}.dot{display:inline-block;width:7px;height:7px;background:var(--cyan);border-radius:50%;margin-right:8px}
 h1{font-size:clamp(29px,4vw,44px);line-height:1.1;letter-spacing:-1.4px;color:var(--navy);margin:12px 0}.intro p{font-size:14px;color:#627488;margin:0 auto 15px;max-width:690px}
 .privacy-pill{display:inline-block;border:1px solid #d5ece7;background:#f1faf7;color:#287c67;padding:7px 13px;border-radius:99px;font-size:11px;font-weight:750}
 .workspace{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(360px,.92fr);gap:22px;align-items:start}.panel{background:#fff;border:1px solid #e6edf2;border-radius:17px;box-shadow:var(--shadow)}.editor{padding:24px 25px}.preview{padding:21px;position:sticky;top:15px}
 .heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px}.kicker{font-size:9px;font-weight:900;letter-spacing:1.2px;color:#168bd2}.heading h2{margin:3px 0 0;color:var(--navy);font-size:20px}.reset{border:0;background:#edf7fd;color:#127ec0;border-radius:8px;padding:8px 11px;font-size:11px;font-weight:800;cursor:pointer}
 .section{border-top:1px solid #edf1f4;padding:18px 0}.section-title{display:flex;align-items:center;gap:10px;margin-bottom:12px}.num{width:25px;height:25px;border-radius:8px;background:#eaf5fc;color:#1785c9;font-size:10px;font-weight:900;display:grid;place-items:center}.section-title h3{margin:0;color:#1b334d;font-size:14px}
-.paint-result{margin-top:16px;padding:17px 18px;border:2px solid #b9e3f5;border-radius:13px;background:linear-gradient(120deg,#f0f9ff,#f2fbfa);display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px 16px}.paint-result-label{font-size:10px;font-weight:900;letter-spacing:.7px;color:#46647b}.paint-result-number{font-size:clamp(28px,4vw,38px);line-height:1.1;font-weight:950;letter-spacing:-1px;color:#087dbb;font-variant-numeric:tabular-nums}.paint-result-number small{font-size:15px;letter-spacing:0}.paint-result-details{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 18px;color:#587184;font-size:11px}.paint-result-details strong{color:#203d53}.paint-result-note{grid-column:1/-1;color:#8193a1;font-size:9px}
+.subheading{grid-column:1/-1;margin:8px 0 0;padding-top:13px;border-top:1px dashed #dce6ed;color:#1b334d;font-size:12px;font-weight:900}.special-note{grid-column:1/-1;margin:-4px 0 2px;color:#8292a0;font-size:9px;line-height:1.45}
+.paint-result{margin-top:16px;padding:17px 18px;border:2px solid #b9e3f5;border-radius:13px;background:linear-gradient(120deg,#f0f9ff,#f2fbfa);display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px 16px}.paint-result-label{font-size:10px;font-weight:900;letter-spacing:.7px;color:#46647b}.paint-result-number{font-size:clamp(28px,4vw,38px);line-height:1.1;font-weight:950;letter-spacing:-1px;color:#087udsb;font-variant-numeric:tabular-nums}.paint-result-number small{font-size:15px;letter-spacing:0}.paint-result-details{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 18px;color:#587184;font-size:11px}.paint-result-details strong{color:#203d53}.paint-result-note{grid-column:1/-1;color:#8193a1;font-size:9px}
 @media(max-width:600px){.paint-result{padding:15px}.paint-result-number{font-size:32px}}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.field{display:flex;flex-direction:column;gap:5px;min-width:0;color:#63768a;font-size:10px;font-weight:750}.field.full{grid-column:1/-1}.field input,.field select,.field textarea{width:100%;border:1px solid #dce5ec;background:#fbfcfd;color:#21364c;border-radius:8px;padding:10px 11px;font:inherit;font-size:12px;font-weight:500;min-height:39px;outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:#5aaddd;box-shadow:0 0 0 3px #168de21a;background:#fff}.hint{font-size:9px;color:#8a98a6;font-weight:500}.checkrow{display:flex;align-items:center;gap:9px;color:#52677b;font-size:11px;margin-top:8px}.checkrow input{accent-color:#168de2}
 .quote{border:1px solid #e5ebef;padding:22px;background:#fff;min-height:570px;display:flex;flex-direction:column;color:#24374a}.quote-top{display:flex;justify-content:space-between;border-bottom:3px solid var(--blue);padding-bottom:9px;color:#1888cf;font-size:9px;letter-spacing:1px;font-weight:900}.quote-title{display:flex;justify-content:space-between;gap:12px;padding:20px 0 15px}.quote-title h3{font-size:17px;margin:4px 0;color:#182f47;overflow-wrap:anywhere}.quote-title p{font-size:9px;color:#758597;margin:2px 0;overflow-wrap:anywhere}.quote-label{font-size:8px;color:#8b9aaa;font-weight:900;letter-spacing:1px}.datebox{text-align:right;font-size:9px;color:#32485d;min-width:70px}.issuer{border-top:1px solid #edf1f4;border-bottom:1px solid #edf1f4;padding:10px 0;margin-bottom:14px;display:flex;flex-direction:column;font-size:9px;color:#8492a0;overflow-wrap:anywhere}.issuer strong{font-size:11px;color:#1b344c}
-.breakdown{width:100%;border-collapse:collapse}.breakdown th{text-align:left;font-size:7px;letter-spacing:.4px;color:#8191a0;text-transform:uppercase;padding:7px 4px;border-bottom:1px solid #dfe7ed}.breakdown td{font-size:8px;color:#43576b;padding:8px 4px;border-bottom:1px solid #edf1f4;vertical-align:top}.breakdown th:last-child,.breakdown td:last-child{text-align:right}.totals{width:min(250px,100%);margin:16px 0 0 auto}.totalrow{display:flex;justify-content:space-between;gap:10px;font-size:8px;color:#7a8a99;padding:4px 0}.grand{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:7px;padding:10px;background:#eef7fc;border-radius:6px;color:#167fc0;font-size:9px;font-weight:900}.grand strong{font-size:14px;color:#123e5e}.notes{font-size:8px;color:#7d8d9b;white-space:pre-wrap;margin-top:14px}.quote-footer{margin-top:auto;padding-top:20px;border-top:1px solid #edf1f4;display:flex;justify-content:space-between;color:#99a5af;font-size:8px}.actions{display:flex;gap:10px;justify-content:space-between;padding-top:16px;border-top:1px solid #edf1f4}.btn{border:0;border-radius:9px;padding:12px 16px;font-size:11px;font-weight:850;cursor:pointer}.primary{background:linear-gradient(110deg,#127ec5,#14a9bf);color:white;box-shadow:0 7px 16px #148dbe2e}.secondary{border:1px solid #dce5ec;background:white;color:#6d7e8f}
+.breakdown{width:100%;border-collapse:collapse}.breakdown th{text-align:left;font-size:7px;letter-spacing:.4px;color:#8191a0;text-transform:uppercase;padding:7px 4px;border-bottom:1px solid #dfe7ed}.breakdown td{font-size:8px;color:#43576b;padding:8px 4px;border-bottom:1px solid #edf1f4;vertical-align:top}.breakdown th:last-child,.breakdown td:last-child{text-align:right}.totals{width:min(250px,100%);margin:16px 0 0 auto}.totalrow{display:flex;justify-content:space-between;gap:10px;font-size:8px;color:#7a8a99;padding:4px 0}.grand{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:7px;padding:10px;background:#eef7fc;border-radius:6px;color:#167fc0;font-size:9px;font-weight:900}.grand strong{font-size:14px;color:#123e5e}.notes{font-size:8px;color:#7d8d9b;white-space:pre-wrap;margin-top:14px}.quote-footer{margin-top:auto;padding-top:20px;border-top:1px solid #edf1f4;display:flex;justify-content:space-between;color:#99a5af;font-size:8px}.actions{display:flex;gap:10px;justify-content:space-between;padding-top:16px;border-top:1px solid #edf1f4}.btn{border:0;border-radius:9px;padding:12px 16px;font-size:11px;font-weight:850;cursor:pointer}.primary{background:linear-gradient(110deg,#127ec5,#14a9bf);color:white;box-shadow:0 7px 16px #148udse2e}.secondary{border:1px solid #dce5ec;background:white;color:#6d7e8f}
 .privacy{max-width:900px;margin:24px auto 0;background:#eef7f5;border:1px solid #d9eee8;border-radius:13px;padding:16px 19px;display:flex;gap:13px;color:#5f8279}.privacy strong{display:block;color:#236b5b;font-size:12px}.privacy p{font-size:10px;margin:3px 0 0}.footer{text-align:center;color:#91a0ad;font-size:10px;padding:0 15px 25px}.footer a{color:#1889cb;text-decoration:none;font-weight:800}
 @media(max-width:950px){.workspace{grid-template-columns:1fr}.preview{position:static}.quote{max-width:650px;margin:auto}}
 @media(max-width:600px){.topbar{height:62px;padding:0 14px}.brand{font-size:16px}.back-link{display:none}.page{padding:24px 12px 34px}.intro p{font-size:12px}.editor{padding:17px 13px}.preview{padding:13px}.grid{grid-template-columns:1fr 1fr}.field.full{grid-column:1/-1}.actions{flex-direction:column-reverse}.actions button{width:100%}.quote{padding:17px 13px;min-height:520px}}
@@ -31,81 +32,98 @@ h1{font-size:clamp(29px,4vw,44px);line-height:1.1;letter-spacing:-1.4px;color:va
 @media print{body{background:#fff}.topbar,.intro,.editor,.preview>.heading,.privacy,.footer{display:none!important}.page{padding:0;margin:0;max-width:none}.workspace{display:block}.preview{padding:0;border:0;box-shadow:none}.quote{border:0;padding:0;min-height:0}.quote-top,.quote-title,.issuer,.breakdown,.totals,.notes{break-inside:avoid}.quote-footer{margin-top:20px}}
 </style></head>
 <body>
-<header class="topbar"><a class="brand" href="https://lnkr.es/hu/">Mester<span>Web</span></a><div class="topbar-right"><a class="back-link" href="https://lnkr.es/hu/">← Vissza a weboldalra</a><div class="lang"><button type="button" aria-current="page">HU</button><button type="button" disabled title="Később">EN</button><button type="button" disabled title="Később">ES</button></div></div></header>
+<header class="topbar"><a class="brand" href="https://lnkr.es/es/">Mester<span>Web</span></a><div class="topbar-right"><a class="back-link" href="https://lnkr.es/es/">← Volver a la web</a><div class="lang"><a href="/hu/festes-kalkulator/">HU</a><a href="/en/festes-kalkulator/">EN</a><a href="/es/festes-kalkulator/" aria-current="page">ES</a></div></div></header>
 <main class="page">
-<section class="intro"><div class="eyebrow"><span class="dot"></span>INGYENES · REGISZTRÁCIÓ NÉLKÜL</div><h1>Lakásfestési árkalkulátor</h1><p>Becsüld meg a lakásfestés, a repedésjavítás, a glettelés és az anyagok várható költségét. A kalkulációt a böngésződben készítheted el, telefonon és számítógépen egyaránt.</p><span class="privacy-pill">✓ Az adatok nem kerülnek szerverre és nem tároljuk őket</span></section>
+<section class="intro"><div class="eyebrow"><span class="dot"></span>GRATIS · SIN REGISTRO</div><h1>Calculadora de presupuesto de pintura</h1><p>Calcula el coste aproximado de pintura, reparación de grietas, alisado y materiales. Utiliza la calculadora desde el móvil o el ordenador.</p><span class="privacy-pill">✓ Tus datos no se envían ni se guardan en nuestro servidor</span></section>
 <div class="workspace">
 <section class="panel editor">
-<div class="heading"><div><div class="kicker">1. LÉPÉS</div><h2>A munka adatai</h2></div><button class="reset" id="reset">Alaphelyzet</button></div>
-<div class="section"><div class="section-title"><span class="num">01</span><h3>Lakás és felületek</h3></div>
+<div class="heading"><div><div class="kicker">PASO 1</div><h2>Datos del trabajo</h2></div><button class="reset" id="reset">Restablecer</button></div>
+<div class="section"><div class="section-title"><span class="num">01</span><h3>Vivienda y superficies</h3></div>
 <div class="grid">
-<label class="field">Lakás alapterülete (m²)<input id="floorArea" type="number" min="0" value="70" step="1"></label>
-<label class="field">Festendő felület (m²)<input id="paintArea" type="number" min="0" value="189" step="1"><span class="hint">Kiindulásként alapterület × 2,7; módosítható.</span></label>
-<label class="field">Település<input id="location" value="Torrevieja"></label>
+<label class="field">Superficie de la vivienda (m²)<input id="floorArea" type="number" min="0" value="70" step="1"></label>
+<label class="field">Superficie que se va a pintar (m²)<input id="paintArea" type="number" min="0" value="189" step="1"><span class="hint">Estimación inicial: superficie de la vivienda × 2,7; editable.</span></label>
+<label class="field">Localidad<input id="location" value="Torrevieja"></label>
 
-<label class="field">Lakás berendezése<select id="furniture"><option value="empty">Üres lakás</option><option value="furnished">Bútorozott lakás (+15% munkadíj)</option></select></label>
-<label class="field">Repedésjavítással érintett terület (m²)<input id="repairArea" type="number" min="0" value="12" step="1"></label>
-<label class="field">Gletteléssel érintett terület (m²)<input id="puttyArea" type="number" min="0" value="25" step="1"></label>
-<label class="field">Glettelés típusa<select id="puttyType"><option value="none">Nincs</option><option value="partial" selected>Részleges glettelés</option><option value="full">Teljes felületű glettelés</option><option value="heavy">Jelentős glettelés</option></select></label>
-<label class="field full">Alapozás<select id="primer"><option value="none">Nem szükséges</option><option value="repairs" selected>Csak javított / glettelt részeken</option><option value="full">Teljes festendő felületen</option></select></label>
+<label class="field">Estado de la vivienda<select id="furniture"><option value="empty">Vivienda vacía</option><option value="furnished">Vivienda amueblada (+15% mano de obra)</option></select></label>
+<label class="field full">Imprimación<select id="primer"><option value="none">No necesaria</option><option value="repairs" selected>Solo zonas reparadas / alisadas</option><option value="full">Toda la superficie que se va a pintar</option></select></label>
 </div></div>
-<div class="section"><div class="section-title"><span class="num">02</span><h3>Árazás és anyagköltség</h3></div>
+<div class="section"><div class="section-title"><span class="num">02</span><h3>Precios y costes de materiales</h3></div>
 <div class="grid">
-<label class="field">Festési munkadíj (€/m²)<input id="paintRate" type="number" min="0" step=".1" value="3.5"></label>
-<label class="field">Repedésjavítás (€/m²)<input id="repairRate" type="number" min="0" step=".1" value="2.5"></label>
-<label class="field">Glettelési munkadíj (€/m²)<input id="puttyRate" type="number" min="0" step=".1" value="4"></label>
-<label class="field">Alapozás munkadíja (€/m²)<input id="primerRate" type="number" min="0" step=".1" value="1.1"></label>
-<label class="field">Festék ára (€/liter)<input id="paintPrice" type="number" min="0" step=".1" value="5"></label>
-<label class="field">Festék fedőképessége (m²/liter/réteg)<input id="coverage" type="number" min="1" step=".5" value="10"></label>
-<label class="field">Rétegek száma<input id="coats" type="number" min="1" max="5" step="1" value="2"></label>
-<label class="field">Anyagráhagyás (%)<input id="waste" type="number" min="0" max="50" step="1" value="12"></label>
-<label class="field">Egyéb anyagköltség (€)<input id="otherMaterials" type="number" min="0" step=".01" value="0"></label>
-<label class="field">Egyéb munkadíj / extra (€)<input id="extra" type="number" min="0" step=".01" value="0"></label>
-<label class="field">Utazási távolság – egy irány (km)<input id="distance" type="number" min="0" step="1" value="10"></label>
-<label class="field">Utazási díj (€/km 10 km felett)<input id="travelRate" type="number" min="0" step=".05" value=".70"></label>
-<label class="field">ÁFA kulcs<select id="vat"><option value="21" selected>21% – általános</option><option value="10">10% – csak ha a feltételek teljesülnek</option></select><span class="hint">A 10%-os kulcs alkalmazhatóságát számlázás előtt gestorral ellenőrizd.</span></label>
+<label class="field">Superficie con reparación de grietas (m²)<input id="repairArea" type="number" min="0" value="12" step="1"></label>
+<label class="field">Superficie que requiere alisado (m²)<input id="puttyArea" type="number" min="0" value="25" step="1"></label>
+<label class="field">Tipo de alisado<select id="puttyType"><option value="none">Ninguno</option><option value="partial" selected>Alisado parcial</option><option value="full">Alisado de toda la superficie</option><option value="heavy">Alisado intensivo</option></select></label>
+<label class="field">Mano de obra de pintura (€/m²)<input id="paintRate" type="number" min="0" step=".1" value="3.5"></label>
+<label class="field">Reparación de grietas (€/m²)<input id="repairRate" type="number" min="0" step=".1" value="2.5"></label>
+<label class="field">Mano de obra de alisado (€/m²)<input id="puttyRate" type="number" min="0" step=".1" value="4"></label>
+<label class="field">Imprimación munkadíja (€/m²)<input id="primerRate" type="number" min="0" step=".1" value="1.1"></label>
+<div class="subheading">B. Trabajos especiales – opcionales</div>
+<p class="special-note">Introduce superficie y precio unitario solo para los trabajos adicionales necesarios en esta vivienda. Las reparaciones normales de grietas y el alisado habitual se calculan arriba; esta sección es para trabajos especiales adicionales.</p>
+<label class="field">Eliminar gotelé y alisar paredes – superficie (m²)<input id="goteleArea" type="number" min="0" step="1" value="0"></label>
+<label class="field">Eliminación de gotelé – mano de obra (€/m²)<input id="goteleRate" type="number" min="0" step=".1" value="0"></label>
+<label class="field">Reparación de grietas grandes – superficie (m²)<input id="largeCrackArea" type="number" min="0" step="1" value="0"></label>
+<label class="field">Reparación de grietas grandes – mano de obra (€/m²)<input id="largeCrackRate" type="number" min="0" step=".1" value="0"></label>
+<label class="field">Alisado adicional de toda la superficie – superficie (m²)<input id="fullSkimArea" type="number" min="0" step="1" value="0"></label>
+<label class="field">Alisado adicional – mano de obra (€/m²)<input id="fullSkimRate" type="number" min="0" step=".1" value="0"></label>
+<label class="field">Retirar pintura vieja desconchada – superficie (m²)<input id="oldPaintArea" type="number" min="0" step="1" value="0"></label>
+<label class="field">Retirada de pintura vieja – mano de obra (€/m²)<input id="oldPaintRate" type="number" min="0" step=".1" value="0"></label>
+<label class="field">Tratamiento de superficies con moho – superficie (m²)<input id="moldArea" type="number" min="0" step="1" value="0"></label>
+<label class="field">Tratamiento antimoho – mano de obra (€/m²)<input id="moldRate" type="number" min="0" step=".1" value="0"></label>
+<label class="field">Reparación importante de yeso / enlucido – superficie (m²)<input id="plasterArea" type="number" min="0" step="1" value="0"></label>
+<label class="field">Reparación importante de yeso – mano de obra (€/m²)<input id="plasterRate" type="number" min="0" step=".1" value="0"></label>
+<label class="field full">Mover muebles grandes – precio fijo (€)<input id="furnitureMove" type="number" min="0" step=".01" value="0"></label>
+
+<label class="field">Precio de la pintura (€/litro)<input id="paintPrice" type="number" min="0" step=".1" value="5"></label>
+<label class="field">Rendimiento de la pintura (m²/litro/mano)<input id="coverage" type="number" min="1" step=".5" value="10"></label>
+<label class="field">Número de manos<input id="coats" type="number" min="1" max="5" step="1" value="2"></label>
+<label class="field">Margen adicional de material (%)<input id="waste" type="number" min="0" max="50" step="1" value="12"></label>
+<label class="field">Otros costes de materiales (€)<input id="otherMaterials" type="number" min="0" step=".01" value="0"></label>
+<label class="field">Otra mano de obra / extra (€)<input id="extra" type="number" min="0" step=".01" value="0"></label>
+<label class="field">Distancia de desplazamiento – solo ida (km)<input id="distance" type="number" min="0" step="1" value="10"></label>
+<label class="field">Coste de desplazamiento (€/km a partir de 10 km)<input id="travelRate" type="number" min="0" step=".05" value=".70"></label>
+<label class="field">Tipo de IVA<select id="vat"><option value="21" selected>21% – general</option><option value="10">10% – solo si se cumplen los requisitos legales</option></select><span class="hint">Consulta con tu gestor si puedes aplicar el tipo del 10% antes de emitir la factura.</span></label>
 </div>
 <div class="paint-result" aria-live="polite">
- <div><div class="paint-result-label">SZÜKSÉGES FESTÉKMENNYISÉG</div><div class="paint-result-number"><span id="paintLiters">42,3</span> <small>liter</small></div></div>
- <div style="text-align:right"><div class="paint-result-label">BECSÜLT FESTÉKÁR</div><strong id="paintCost" style="font-size:19px;color:#203d53;font-variant-numeric:tabular-nums">211,70 €</strong></div>
- <div class="paint-result-details"><span>Rétegek száma: <strong id="paintCoatsValue">2</strong></span><span>Fedőképesség: <strong id="paintCoverageValue">10 m²/liter</strong></span><span>15 literes vödrök: <strong id="paintBuckets">3 db</strong></span></div>
- <div class="paint-result-note">Becsült mennyiség a megadott festendő felület, fedőképesség, rétegszám és anyagráhagyás alapján. A tényleges fogyás a felület állapotától és a festéktől is függ.</div>
+ <div><div class="paint-result-label">CANTIDAD DE PINTURA NECESARIA</div><div class="paint-result-number"><span id="paintLiters">42,3</span> <small>litros</small></div></div>
+ <div style="text-align:right"><div class="paint-result-label">COSTE ESTIMADO DE LA PINTURA</div><strong id="paintCost" style="font-size:19px;color:#203d53;font-variant-numeric:tabular-nums">211,70 €</strong></div>
+ <div class="paint-result-details"><span>Número de manos: <strong id="paintCoatsValue">2</strong></span><span>Rendimiento: <strong id="paintCoverageValue">10 m²/litros</strong></span><span>Cubos de 15 litros: <strong id="paintBuckets">3 uds</strong></span></div>
+ <div class="paint-result-note">Estimación basada en la superficie indicada, el rendimiento, el número de manos y el margen adicional. El consumo real también depende del estado de la superficie y del producto.</div>
 </div>
 </div>
-<div class="section"><div class="section-title"><span class="num">03</span><h3>Ügyfél és ajánlat adatai</h3></div>
+<div class="section"><div class="section-title"><span class="num">03</span><h3>Datos del cliente y del presupuesto</h3></div>
 <div class="grid">
-<label class="field">Saját vállalkozás / név<input id="business" placeholder="Név vagy vállalkozás"></label>
-<label class="field">Telefon / e-mail<input id="contact" placeholder="+34 … / e-mail"></label>
-<label class="field">Ügyfél neve<input id="client" placeholder="Ügyfél neve"></label>
-<label class="field">Ajánlat dátuma<input id="date" type="date"></label>
-<label class="field full">Megjegyzés<textarea id="notes" rows="2" placeholder="Pl. a nagyobb vakolatjavítás külön árajánlat tárgya."></textarea></label>
+<label class="field">Tu empresa / nombre<input id="business" placeholder="Nombre o empresa"></label>
+<label class="field">Teléfono / correo electrónico<input id="contact" placeholder="+34 … / correo electrónico"></label>
+<label class="field">Nombre del cliente<input id="client" placeholder="Nombre del cliente"></label>
+<label class="field">Fecha del presupuesto<input id="date" type="date"></label>
+<label class="field full">Observaciones<textarea id="notes" rows="2" placeholder="Ej.: las reparaciones importantes del enlucido requieren presupuesto aparte."></textarea></label>
 </div></div>
-<div class="actions"><button class="btn secondary" id="clear">Adatok törlése</button><button class="btn primary" id="pdf">Árajánlat nyomtatása / PDF mentése ↓</button></div>
-<p class="hint" style="text-align:right;margin:10px 0 0">A nyomtatási ablakban válaszd a „Mentés PDF-ként” lehetőséget.</p>
+<div class="actions"><button class="btn secondary" id="clear">Borrar datos</button><button class="btn primary" id="pdf">Imprimir presupuesto / Guardar PDF ↓</button></div>
+<p class="hint" style="text-align:right;margin:10px 0 0">En la ventana de impresión, selecciona «Guardar como PDF».</p>
 </section>
 <aside class="panel preview">
-<div class="heading"><div><div class="kicker">ÉLŐ ELŐNÉZET</div><h2>Festési árajánlat</h2></div><span class="hint">Frissítve automatikusan</span></div>
+<div class="heading"><div><div class="kicker">VISTA PREVIA EN DIRECTO</div><h2>Presupuesto de pintura</h2></div><span class="hint">Actualización automática</span></div>
 <article class="quote" id="quote">
-<div class="quote-top"><span>FESTÉSI ÁRAJÁNLAT</span><span id="quoteDate">—</span></div>
-<div class="quote-title"><div><div class="quote-label">AJÁNLAT CÍMZETTJE</div><h3 id="qClient">Ügyfél neve</h3><p id="qLocation">Torrevieja</p></div><div class="datebox"><div class="quote-label">DÁTUM</div><strong id="qDate">—</strong></div></div>
-<div class="issuer"><strong id="qBusiness">MesterWeb – festési szolgáltatás</strong><span id="qContact"></span></div>
-<table class="breakdown"><thead><tr><th>Megnevezés</th><th>Mennyiség</th><th>Összeg</th></tr></thead><tbody id="lines"></tbody></table>
-<div class="totals"><div class="totalrow"><span>Nettó összeg</span><strong id="net">0,00 €</strong></div><div class="totalrow"><span>ÁFA (<span id="vatLabel">21</span>%)</span><strong id="tax">0,00 €</strong></div><div class="grand"><span>VÉGÖSSZEG</span><strong id="total">0,00 €</strong></div></div>
+<div class="quote-top"><span>PRESUPUESTO DE PINTURA</span><span id="quoteDate">—</span></div>
+<div class="quote-title"><div><div class="quote-label">PRESUPUESTO PARA</div><h3 id="qClient">Nombre del cliente</h3><p id="qLocation">Torrevieja</p></div><div class="datebox"><div class="quote-label">FECHA</div><strong id="qDate">—</strong></div></div>
+<div class="issuer"><strong id="qBusiness">MesterWeb – servicio de pintura</strong><span id="qContact"></span></div>
+<table class="breakdown"><thead><tr><th>Concepto</th><th>Cantidad</th><th>Importe</th></tr></thead><tbody id="lines"></tbody></table>
+<div class="totals"><div class="totalrow"><span>Importe neto</span><strong id="net">0,00 €</strong></div><div class="totalrow"><span>IVA (<span id="vatLabel">21</span>%)</span><strong id="tax">0,00 €</strong></div><div class="grand"><span>TOTAL</span><strong id="total">0,00 €</strong></div></div>
 <div class="notes" id="qNotes"></div>
-<div class="quote-footer"><span>Köszönjük a bizalmat!</span><strong>MesterWeb · lnkr.es</strong></div>
+<div class="quote-footer"><span>¡Gracias por tu confianza!</span><strong>MesterWeb · lnkr.es</strong></div>
 </article>
-<p class="hint" style="margin:12px 0 0">Tájékoztató kalkuláció. A végleges ár helyszíni felmérés után állapítható meg.</p>
+<p class="hint" style="margin:12px 0 0">Cálculo orientativo. El precio definitivo se confirma tras una visita al inmueble.</p>
 </aside>
 </div>
-<section class="privacy"><div style="font-size:23px">⌑</div><div><strong>Adatvédelem: az adatok a böngésződben maradnak</strong><p>A kalkuláció a telefonodon vagy számítógépeden, a böngészőben történik. Az adatokat nem küldjük szerverre, nem tároljuk adatbázisban és nem mentjük el. Az oldal újratöltésekor a megadott adatok elvesznek, ezért az ajánlatot előtte mentsd PDF-be.</p></div></section>
-</main><footer class="footer">Ingyenes MesterWeb-eszköz · <a href="https://lnkr.es/hu/">lnkr.es</a></footer>
+<section class="privacy"><div style="font-size:23px">⌑</div><div><strong>Privacidad: tus datos permanecen en el navegador</strong><p>El cálculo se realiza en el navegador de tu móvil u ordenador. Los datos no se envían a ningún servidor, no se guardan en una base de datos ni se almacenan. Al recargar la página se perderán los datos introducidos; guarda antes el presupuesto en PDF.</p></div></section>
+</main><footer class="footer">Herramienta gratuita de MesterWeb · <a href="https://lnkr.es/es/">lnkr.es</a></footer>
 <script>
 (()=>{'use strict';
+const T={"paintLine": "Mano de obra de pintura", "repairLine": "Reparación de grietas", "puttyLine": "Alisado", "primerLine": "Imprimación", "paintMaterialLine": "Pintura", "puttyMaterials": "Masilla, imprimación y consumibles", "otherMaterialsLine": "Otros costes de materiales", "travelLine": "Desplazamiento", "otherLabour": "Otra mano de obra / extra", "minimum": "Ajuste por importe mínimo", "customerDefault": "Nombre del cliente", "paintingService": "Servicio de pintura", "emptyPrompt": "Introduce los datos del trabajo.", "clearConfirm": "¿Quieres borrar todos los datos introducidos?", "resetConfirm": "¿Quieres restaurar los valores iniciales de la calculadora?", "paintEstimateNote": "Pintura estimada necesaria: {litres} litros. Precio final sujeto a visita al inmueble.", "specialGotele": "Eliminación del gotelé y alisado de paredes", "specialCracks": "Reparación de grietas grandes", "specialSkim": "Alisado adicional de toda la superficie", "specialOldPaint": "Retirada de pintura vieja desconchada", "specialMold": "Tratamiento de superficies con moho", "specialPlaster": "Reparación importante del enlucido", "furnitureMoveLine": "Movimiento de muebles grandes"};
 const $=id=>document.getElementById(id);
-const ids=['floorArea','paintArea','location','furniture','repairArea','puttyArea','puttyType','primer','paintRate','repairRate','puttyRate','primerRate','paintPrice','coverage','coats','waste','otherMaterials','extra','distance','travelRate','vat','business','contact','client','date','notes'];
+const ids=['floorArea','paintArea','location','furniture','repairArea','puttyArea','puttyType','goteleArea','goteleRate','largeCrackArea','largeCrackRate','fullSkimArea','fullSkimRate','oldPaintArea','oldPaintRate','moldArea','moldRate','plasterArea','plasterRate','furnitureMove','primer','paintRate','repairRate','puttyRate','primerRate','paintPrice','coverage','coats','waste','otherMaterials','extra','distance','travelRate','vat','business','contact','client','date','notes'];
 const num=id=>Math.max(0,Number(String($(id).value||'0').replace(',','.'))||0);
-const euro=n=>new Intl.NumberFormat('hu-HU',{style:'currency',currency:'EUR'}).format(n);
-const fmt=n=>new Intl.NumberFormat('hu-HU',{maximumFractionDigits:1}).format(n);
+const euro=n=>new Intl.NumberFormat('es-ES',{style:'currency',currency:'EUR'}).format(n);
+const fmt=n=>new Intl.NumberFormat('es-ES',{maximumFractionDigits:1}).format(n);
 function dateNow(){let d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
 function update(){
  const floor=num('floorArea');
@@ -113,11 +131,22 @@ function update(){
  const puttyMode=$('puttyType').value;let actualPutty=puttyMode==='none'?0:puttyMode==='full'?surface:putty;
  const primerMode=$('primer').value;let primerArea=primerMode==='full'?surface:primerMode==='repairs'?Math.min(surface,Math.max(repair,actualPutty)):0;
  const paintLab=surface*num('paintRate'),repairLab=repair*num('repairRate'),puttyLab=actualPutty*num('puttyRate'),primerLab=primerArea*num('primerRate');
- let labor=paintLab+repairLab+puttyLab+primerLab;
- if($('furniture').value==='furnished')labor*=1.15;
- const liters=num('coverage')>0?surface*num('coats')/num('coverage')*(1+num('waste')/100):0;
- const paintMat=liters*num('paintPrice');
- $('paintLiters').textContent=fmt(liters);$('paintCost').textContent=euro(paintMat);$('paintCoatsValue').textContent=fmt(num('coats'));$('paintCoverageValue').textContent=fmt(num('coverage'))+' m²/liter';$('paintBuckets').textContent=(liters>0?Math.ceil(liters/15):0)+' db';
+ const specialItems=[
+  [T.specialGotele,Math.min(num('goteleArea'),surface),num('goteleRate')],
+  [T.specialCracks,Math.min(num('largeCrackArea'),surface),num('largeCrackRate')],
+  [T.specialSkim,Math.min(num('fullSkimArea'),surface),num('fullSkimRate')],
+  [T.specialOldPaint,Math.min(num('oldPaintArea'),surface),num('oldPaintRate')],
+  [T.specialMold,Math.min(num('moldArea'),surface),num('moldRate')],
+  [T.specialPlaster,Math.min(num('plasterArea'),surface),num('plasterRate')]
+ ];
+ const specialCosts=specialItems.map(([label,area,rate])=>({label,area,cost:area*rate}));
+ const specialLabor=specialCosts.reduce((sum,item)=>sum+item.cost,0)+num('furnitureMove');
+ const baseLabor=paintLab+repairLab+puttyLab+primerLab+specialLabor;
+ const furnitureExtra=$('furniture').value==='furnished'?baseLabor*.15:0;
+ const labor=baseLabor+furnitureExtra;
+ const litross=num('coverage')>0?surface*num('coats')/num('coverage')*(1+num('waste')/100):0;
+ const paintMat=litross*num('paintPrice');
+ $('paintLiters').textContent=fmt(litross);$('paintCost').textContent=euro(paintMat);$('paintCoatsValue').textContent=fmt(num('coats'));$('paintCoverageValue').textContent=fmt(num('coverage'))+' m²/litros';$('paintBuckets').textContent=(litross>0?Math.ceil(litross/15):0)+' uds';
  const puttyMat=actualPutty*(puttyMode==='partial'?.65:puttyMode==='full'?1.3:puttyMode==='heavy'?2:0);
  const primerMat=primerArea*.35,consumables=surface*.30;
  const materials=paintMat+puttyMat+primerMat+consumables+num('otherMaterials');
@@ -128,34 +157,36 @@ function update(){
  const vat=net*num('vat')/100,total=net+vat;
  const rows=[
  ['Festési munkadíj',`${fmt(surface)} m²`,paintLab],
- ['Repedésjavítás',`${fmt(repair)} m²`,repairLab],
- ['Glettelés',`${fmt(actualPutty)} m²`,puttyLab],
- ['Alapozás',`${fmt(primerArea)} m²`,primerLab],
- ['Bútorozottsági felár',$('furniture').value==='furnished'?'15%':'—',$('furniture').value==='furnished'?(labor-(paintLab+repairLab+puttyLab+primerLab)):0],
- ['Festékanyag',`${fmt(liters)} liter`,paintMat],
- ['Glett, alapozó és fogyóanyag','becslés',puttyMat+primerMat+consumables],
- ['Egyéb anyagköltség','',num('otherMaterials')],
- ['Utazás',`${fmt(num('distance'))} km`,travel],
- ['Egyéb munkadíj / extra','',num('extra')],
- ['Minimumdíj-korrekció','',minimumAdjustment]
+ [T.repairLine,`${fmt(repair)} m²`,repairLab],
+ [T.puttyLine,`${fmt(actualPutty)} m²`,puttyLab],
+ ['Imprimación',`${fmt(primerArea)} m²`,primerLab],
+ ...specialCosts.map(item=>[item.label,`${fmt(item.area)} m²`,item.cost]),
+ [T.furnitureMoveLine,'fix díj',num('furnitureMove')],
+ ['Bútorozottsági felár',$('furniture').value==='furnished'?'15%':'—',furnitureExtra],
+ [T.paintMaterialLine,`${fmt(litross)} litros`,paintMat],
+ [T.puttyMaterials,'becslés',puttyMat+primerMat+consumables],
+ [T.otherMaterialsLine,'',num('otherMaterials')],
+ [T.travelLine,`${fmt(num('distance'))} km`,travel],
+ [T.otherLabour,'',num('extra')],
+ [T.minimum,'',minimumAdjustment]
  ];
  $('lines').innerHTML='';
  rows.filter(r=>r[2]>0).forEach(r=>{let tr=document.createElement('tr');r.forEach((v,i)=>{let td=document.createElement('td');td.textContent=i===2?euro(v):v;tr.appendChild(td)});$('lines').appendChild(tr)});
  if(!rows.some(r=>r[2]>0)){let tr=document.createElement('tr');tr.innerHTML='<td colspan="3">Add meg a munka adatait.</td>';$('lines').appendChild(tr)}
  $('net').textContent=euro(net);$('vat').textContent=euro(vat);$('total').textContent=euro(total);$('vatLabel').textContent=num('vat');
- $('qClient').textContent=$('client').value.trim()||'Ügyfél neve';$('qLocation').textContent=$('location').value.trim();
- $('qBusiness').textContent=$('business').value.trim()||'Festési szolgáltatás';$('qContact').textContent=$('contact').value.trim();
- $('qDate').textContent=$('date').value?new Intl.DateTimeFormat('hu-HU').format(new Date($('date').value+'T12:00:00')):'—';
+ $('qClient').textContent=$('client').value.trim()||'Nombre del cliente';$('qLocation').textContent=$('location').value.trim();
+ $('qBusiness').textContent=$('business').value.trim()||T.paintingService;$('qContact').textContent=$('contact').value.trim();
+ $('qDate').textContent=$('date').value?new Intl.DateTimeFormat('es-ES').format(new Date($('date').value+'T12:00:00')):'—';
  $('quoteDate').textContent=$('qDate').textContent;$('qNotes').textContent=$('notes').value.trim();
- $('qNotes').textContent+=`\nBecsült festékmennyiség: ${fmt(liters)} liter. A végleges ár helyszíni felmérés után állapítható meg.`;
+ $('qNotes').textContent+=`\n${T.paintEstimateNote.replace('{litres}',fmt(litross))}`;
 }
 $('floorArea').addEventListener('input',()=>{if(document.activeElement===$('floorArea'))$('paintArea').value=Math.round(num('floorArea')*2.7);update()});
 ids.forEach(id=>$(id).addEventListener('input',update));
 ids.forEach(id=>$(id).addEventListener('change',update));
 $('date').value=dateNow();
 $('pdf').addEventListener('click',()=>window.print());
-$('clear').addEventListener('click',()=>{if(!confirm('Törlöd az összes megadott adatot?'))return;ids.forEach(id=>{let el=$(id);if(el.tagName==='SELECT')el.selectedIndex=0;else el.value=''});$('floorArea').value=0;$('paintArea').value=0;$('date').value=dateNow();$('vat').value='21';update()});
-$('reset').addEventListener('click',()=>{if(!confirm('Visszaállítod az alapértelmezett kalkulációt?'))return;location.reload()});
+$('clear').addEventListener('click',()=>{if(!confirm(T.clearConfirm))return;ids.forEach(id=>{let el=$(id);if(el.tagName==='SELECT')el.selectedIndex=0;else el.value=''});$('floorArea').value=0;$('paintArea').value=0;$('date').value=dateNow();$('vat').value='21';update()});
+$('reset').addEventListener('click',()=>{if(!confirm(T.resetConfirm))return;location.reload()});
 update();
 })();
 </script>
