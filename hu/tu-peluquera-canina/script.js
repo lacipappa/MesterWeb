@@ -9,7 +9,9 @@ const BUSINESS = {"demoMode":true,"brandName":"Tu Peluquería Canina","phone":"+
   const cleanPhone = v => String(v || "").replace(/[^\d+]/g, "");
   const getStored = () => { try { return localStorage.getItem("grooming-demo-language"); } catch(e) { return null; } };
   const setStored = v => { try { localStorage.setItem("grooming-demo-language", v); } catch(e) {} };
-  let lang = supported.includes(getStored()) ? getStored() : "es";
+  const pathParts = window.location.pathname.split("/").filter(Boolean);
+  const pathLanguage = ["en", "hu"].includes(pathParts[0]) ? pathParts[0] : null;
+  let lang = pathLanguage || (supported.includes(getStored()) ? getStored() : "es");
 
   const FALLBACK_UI = {
     service_book: "Időpontot kérek →",

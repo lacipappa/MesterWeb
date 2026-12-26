@@ -31,3 +31,30 @@
 /* Sales demo refinements */
 .hero-stats b{white-space:nowrap}.review-grid footer span{float:none;color:#aaa79f;letter-spacing:0}.floating-card b{font-size:24px}.announcement [data-i18n="announcement"]{font-weight:700}
 @media(max-width:900px){.hero-stats b{font-size:20px}}
+
+
+/* Accessibility fix: readable dark header on the light page background */
+.header{
+  color:#27322b;
+  background:rgba(251,250,247,.98);
+  box-shadow:0 2px 14px rgba(39,50,43,.08);
+}
+.header .brand,
+.header .brand b,
+.header .brand small,
+.header .nav nav>a{
+  color:#27322b;
+}
+.header .nav-button{
+  color:#27322b;
+  border-color:rgba(39,50,43,.38);
+}
+.header .menu{color:#27322b}
+@media(max-width:850px){
+  .header .nav nav{color:#fff}
+  .header .nav nav>a{color:#fff}
+  .header .nav nav .nav-button{
+    color:#fff;
+    border-color:rgba(255,255,255,.6);
+  }
+}
