@@ -20,3 +20,7 @@ body .hero-image { align-self: start; position: relative; top: -22px; }
   body .hero-copy { padding-top: 42px; }
   body .hero-image { top: 0; }
 }
+
+
+/* Spanish masaje hero image framing: reveal more of the hand */
+.hero-image>img { object-position: center 100%; }
