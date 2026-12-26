@@ -1,2 +1,1 @@
-plugins:
-  - jekyll-redirect-from
+# No Jekyll redirect plugin is required for this static GitHub Pages site.

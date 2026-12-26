@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,follow">
+  <title>Page moved | MesterWeb</title>
+  <style>
+    body{font:16px/1.5 system-ui,sans-serif;max-width:680px;margin:12vh auto;padding:24px;color:#24312b}
+    a{color:#176b52}
+  </style>
+</head>
+<body>
+  <h1>Page moved</h1>
+  <p>This page has a new lowercase address. Redirecting…</p>
+  <p><a id="manual-link" href="/">Continue to MesterWeb</a></p>
+  <script>
+  (function () {
+    var map = {
+      "beauty": "beauty",
+      "cosmetic-studio": "cosmetic-studio",
+      "cosmetic-studio-hero": "cosmetic-studio-hero",
+      "tu_peluquera_canina": "tu-peluquera-canina",
+      "tu_peluquera_canina-hero": "tu-peluquera-canina-hero"
+    };
+    var parts = location.pathname.split("/").filter(Boolean);
+    var locale = "";
+    if (parts[0] === "en" || parts[0] === "hu") locale = parts.shift() + "/";
+    if (!parts.length) return;
+
+    var oldName = parts[0].toLowerCase();
+    var replacement = map[oldName];
+    if (!replacement) return;
+
+    parts[0] = replacement;
+    var target = "/" + locale + parts.join("/");
+    if (location.pathname.endsWith("/") && !target.endsWith("/")) target += "/";
+    target += location.search + location.hash;
+
+    document.getElementById("manual-link").href = target;
+    location.replace(target);
+  })();
+  </script>
+</body>
+</html>
