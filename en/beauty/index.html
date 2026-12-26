@@ -1,8 +1,3 @@
----
-redirect_from:
-  - /en/Beauty/
-  - /en/Beauty/index.html
----
 <!DOCTYPE html>
 
 <html lang="en">
@@ -20,32 +15,53 @@ redirect_from:
 
 
 
-<script data-mesterweb-language-routing="beauty">(function(){
-  var parts=location.pathname.split('/').filter(Boolean);
-  var prefix=(parts[0]==='en'||parts[0]==='hu')?parts.shift():'';
-  var forced=prefix||'es';
-  try{
-    var originalGet=Storage.prototype.getItem;
-    Storage.prototype.getItem=function(key){
-      if(/lang|language|idioma/i.test(String(key))) return forced;
-      return originalGet.call(this,key);
-    };
-  }catch(e){}
-  document.addEventListener('click',function(event){
-    var button=event.target&&event.target.closest?event.target.closest('[data-lang]'):null;
-    if(!button) return;
-    var selected=button.getAttribute('data-lang');
-    if(selected!=='es'&&selected!=='en'&&selected!=='hu') return;
+<script data-mesterweb-language-routing="stable">
+(function () {
+  "use strict";
+  var supported = ["es", "en", "hu"];
+
+  function setLanguagePreference(lang) {
+    try {
+      ["lumea_lang", "eureliaLang", "grooming-demo-language"].forEach(function (key) {
+        localStorage.setItem(key, lang);
+      });
+    } catch (e) {}
+  }
+
+  function switchLanguage(lang) {
+    if (supported.indexOf(lang) === -1) return;
+
+    var parts = window.location.pathname.split("/").filter(Boolean);
+    if (parts[0] === "en" || parts[0] === "hu") parts.shift();
+
+    var site = parts.shift();
+    if (!site) return;
+
+    var tail = parts.join("/");
+    var prefix = lang === "es" ? "" : lang + "/";
+    var target = "/" + prefix + site + "/";
+    if (tail) target += tail;
+
+    setLanguagePreference(lang);
+    window.location.assign(target + window.location.search + window.location.hash);
+  }
+
+  document.addEventListener("click", function (event) {
+    var button = event.target && event.target.closest
+      ? event.target.closest("[data-lang]")
+      : null;
+    if (!button) return;
+
+    var lang = button.getAttribute("data-lang");
+    if (supported.indexOf(lang) === -1) return;
+
     event.preventDefault();
-    event.stopImmediatePropagation();
-    var route=location.pathname.split('/').filter(Boolean);
-    if(route[0]==='en'||route[0]==='hu') route.shift();
-    var site=route.shift()||'beauty';
-    var tail=route.join('/');
-    var target='/' + (selected==='es'?'':selected+'/') + site + (tail ? '/' + tail : '/');
-    location.href=target+location.search+location.hash;
-  },true);
-})();</script>
+    event.stopPropagation();
+    if (event.stopImmediatePropagation) event.stopImmediatePropagation();
+    switchLanguage(lang);
+  }, true);
+})();
+</script>
 
 <meta property="og:title" content="LUMÉA Hair &amp; Beauty | Hair &amp; Beauty Salon"/>
 <meta property="og:type" content="website"/>
