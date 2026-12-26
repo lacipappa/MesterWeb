@@ -25,3 +25,15 @@
   color:var(--ink);
   border-color:#fff;
 }
+
+
+/* MesterWeb hero heading balance – target: maximum 2 lines */
+body .hero h1 {
+  width: 100%;
+  max-width: 34ch;
+  font-size: clamp(1.45rem, 4.1vw, 3.45rem);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+  overflow-wrap: normal;
+}

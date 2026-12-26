@@ -4,3 +4,15 @@
 @media(max-width:800px){html{scroll-padding-top:108px}body{padding-top:108px}.wrap{width:min(100% - 30px,600px)}.header{height:74px}.menu-toggle{display:block;margin-left:auto}nav{display:none;position:absolute;top:108px;left:0;right:0;background:white;padding:20px;box-shadow:0 12px 20px #0001;flex-direction:column;gap:20px}nav.open{display:flex}.herogrid,.introgrid,.featuregrid,.faqgrid,.contactbox,.mesterweb{grid-template-columns:1fr;gap:35px}.hero{padding:50px 0}.hero-image>img{height:390px;box-shadow:12px 12px 0 var(--orange)}.float-card{left:12px}.section{padding:65px 0}.tipsgrid{grid-template-columns:1fr}.tipsgrid img{height:220px}.mesterweb{padding:70px 6vw}.mesterweb>a{justify-self:start}.footerinner{flex-direction:column;align-items:flex-start;gap:8px}}
 @media(max-width:540px){.topinner>span:first-child{display:none}.topinner{justify-content:center}.brand img{display:none}.brand{font-size:13px}.lang{width:27px;height:27px}.hero h1{font-size:42px}.cards{grid-template-columns:1fr}.trust{display:grid}.hero-image>img{height:330px}.contact-actions{gap:8px}}
 .brand-icon{width:48px;height:48px;display:grid;place-items:center;background:var(--orange);color:var(--navy);font:800 16px Manrope;border-radius:4px;flex:0 0 auto}
+
+
+/* MesterWeb hero heading balance – target: maximum 3 lines */
+body .hero h1 {
+  width: 100%;
+  max-width: 30ch;
+  font-size: clamp(1.55rem, 4.7vw, 4.2rem);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+  overflow-wrap: normal;
+}

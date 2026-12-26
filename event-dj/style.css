@@ -7,3 +7,15 @@
 .mester-promo p{max-width:790px;margin:0 auto;color:#c5bfce;font-size:15px;line-height:1.9}
 .mester-promo-link{display:inline-flex;margin-top:28px;padding:15px 22px;background:#d9ff5b;color:#111;text-decoration:none;font-size:12px;font-weight:800;border-radius:5px;transition:.2s}
 .mester-promo-link:hover{transform:translateY(-3px);box-shadow:0 12px 30px #d9ff5b30}
+
+
+/* MesterWeb hero heading balance – target: maximum 2 lines */
+body .hero h1 {
+  width: 100%;
+  max-width: 34ch;
+  font-size: clamp(1.45rem, 4.1vw, 3.45rem);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+  overflow-wrap: normal;
+}

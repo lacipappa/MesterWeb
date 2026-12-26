@@ -77,3 +77,18 @@ input,textarea,select{min-width:0}
 .source-links a,.source-actions a{display:inline-flex;align-items:center;max-width:100%;padding:9px 12px;border-radius:8px;background:#1677d2;color:#fff;font-weight:800;font-size:13px}
 .source-card small{display:block;color:#667085;line-height:1.5}
 @media(max-width:700px){.source-card>img{height:220px}.source-card-body,.source-body,.source-content{padding:20px}}
+
+
+/* MesterWeb hero heading balance – target: maximum 3 lines */
+body .hero h1 {
+  width: 100%;
+  max-width: 30ch;
+  font-size: clamp(1.55rem, 4.7vw, 4.2rem);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+  overflow-wrap: normal;
+}
+
+/* Keep the three intentional headline phrases on three lines */
+body .hero h1 { max-width: 12ch; font-size: clamp(2.2rem, 6.2vw, 5.2rem); }

@@ -11,3 +11,15 @@
 .header .lang.active{background:var(--navy);color:#fff;border-color:var(--navy)}
 .header .menu-button span{background:var(--navy)}
 @media(max-width:920px){.header .nav{background:var(--navy)}.header .nav a{color:#fff}}
+
+
+/* MesterWeb hero heading balance – target: maximum 3 lines */
+body .hero h1 {
+  width: 100%;
+  max-width: 30ch;
+  font-size: clamp(1.55rem, 4.7vw, 4.2rem);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+  overflow-wrap: normal;
+}
