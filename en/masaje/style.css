@@ -15,7 +15,7 @@ body .hero h1 {
 /* Raise the hero copy and photograph slightly for a more balanced first view */
 body .hero { align-items: start; }
 body .hero-copy { align-self: start; padding-top: 6vw; }
-body .hero-image { align-self: start; position: relative; top: -22px; }
+body .hero-image { align-self: start; position: relative; top: -34px; }
 @media (max-width: 900px) {
   body .hero-copy { padding-top: 42px; }
   body .hero-image { top: 0; }
