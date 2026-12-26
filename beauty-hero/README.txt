@@ -2,7 +2,7 @@ LUMÉA HAIR & BEAUTY – EGYOLDALAS HERO
 ====================================
 
 Mappanév: beauty-hero
-Szerkezet: a fontaneria-Hero mintájához igazított, rövid, egyoldalas HERO.
+Szerkezet: a fontaneria-hero mintájához igazított, rövid, egyoldalas HERO.
 
 Fájlok:
 - index.html
