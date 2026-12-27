@@ -1,4 +1,4 @@
-const cache={};let current=localStorage.getItem("casabrasa_lang")||"es";
+const cache={};let current=(()=>{const p=location.pathname.split('/').filter(Boolean);return p[0]==='en'||p[0]==='hu'?p[0]:'es'})();
 async function setLang(lang){
   if(!cache[lang]){const r=await fetch(`lang/${lang}.json`,{cache:"no-store"});cache[lang]=await r.json();}
   const t=cache[lang];document.documentElement.lang=lang;

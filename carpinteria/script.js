@@ -18,4 +18,4 @@ navigation.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=
 const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(element=>observer.observe(element));
 document.getElementById('year').textContent=new Date().getFullYear();
-setLanguage(localStorage.getItem('carpinteria-lang')||'es');
+setLanguage((()=>{const p=location.pathname.split('/').filter(Boolean);return p[0]==='en'||p[0]==='hu'?p[0]:'es'})());

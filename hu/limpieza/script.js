@@ -1,5 +1,5 @@
 const cache = {};
-let currentLang = localStorage.getItem("tisztapont_lang") || "es";
+let currentLang = (()=>{const p=location.pathname.split('/').filter(Boolean);return p[0]==='en'||p[0]==='hu'?p[0]:'es'})();
 
 async function setLanguage(lang){
   try{

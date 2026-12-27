@@ -1,5 +1,5 @@
 const translations = {};
-let currentLang = localStorage.getItem("costaluz_lang") || "es";
+let currentLang = (()=>{const p=location.pathname.split('/').filter(Boolean);return p[0]==='en'||p[0]==='hu'?p[0]:'es'})();
 
 async function loadLanguage(lang){
   try{

@@ -17,4 +17,4 @@ langButtons.forEach(b=>b.addEventListener("click",()=>setLanguage(b.dataset.lang
 const header=document.querySelector(".site-header"),toggle=document.querySelector(".menu-toggle");
 toggle.addEventListener("click",()=>{const open=header.classList.toggle("menu-open");toggle.setAttribute("aria-expanded",String(open))});
 document.querySelectorAll(".main-nav a").forEach(a=>a.addEventListener("click",()=>{header.classList.remove("menu-open");toggle.setAttribute("aria-expanded","false")}));
-setLanguage(localStorage.getItem("nova-events-lang")||"hu");
+setLanguage((()=>{const p=location.pathname.split('/').filter(Boolean);return p[0]==='en'||p[0]==='hu'?p[0]:'es'})());
