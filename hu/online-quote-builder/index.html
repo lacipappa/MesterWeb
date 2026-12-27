@@ -258,6 +258,51 @@
 <link rel="stylesheet" href="/style.css?v=20261012-fix2">
 <link rel="stylesheet" href="/site-common.css?v=20261018-nyelv">
 <link rel="stylesheet" href="/free-tools/assets/free-tools.css?v=20261211-3">
+
+<style id="quote-builder-mobile-header-fix">
+/* Mobile header: keep the site menu visible and place language links beneath it. */
+@media (max-width: 1000px) {
+  html, body { width:100%; max-width:100%; min-width:0; overflow-x:clip; }
+  .header { width:100%; max-width:100%; overflow:visible; }
+  .header > .container.nav {
+    display:flex !important; flex-direction:row; flex-wrap:wrap !important;
+    align-items:center; justify-content:center; gap:5px 10px;
+    width:100% !important; max-width:100% !important; min-width:0;
+    min-height:0; margin:0; padding:10px 14px 12px !important;
+    box-sizing:border-box;
+  }
+  .header .nav > .logo {
+    order:1; flex:0 0 100%; width:100%; min-width:0;
+    display:block; text-align:center; white-space:normal;
+    font-size:clamp(21px, 6vw, 27px); line-height:1.2;
+  }
+  .header .nav > nav {
+    order:2; display:flex !important; flex:0 0 100%; width:100%;
+    min-width:0; max-width:100%; flex-wrap:nowrap !important;
+    align-items:center; justify-content:flex-start; gap:16px;
+    overflow-x:auto; overflow-y:hidden; white-space:nowrap;
+    padding:9px 2px 8px; margin:0; box-sizing:border-box;
+    scrollbar-width:none; -webkit-overflow-scrolling:touch;
+  }
+  .header .nav > nav::-webkit-scrollbar { display:none; }
+  .header .nav > nav a { flex:0 0 auto; white-space:nowrap; font-size:12px; }
+  .header .nav > .nav-right {
+    order:3; flex:0 0 100%; width:100%; min-width:0;
+    display:flex; justify-content:center; align-items:center;
+    margin:0 !important; gap:8px;
+  }
+  .header .nav > .nav-right .lang-switcher {
+    display:flex; flex:0 0 auto; max-width:100%; justify-content:center;
+  }
+  .header .nav > .nav-right .nav-cta { display:none !important; }
+}
+@media (max-width: 380px) {
+  .header > .container.nav { padding-left:10px !important; padding-right:10px !important; }
+  .header .nav > nav { gap:13px; }
+  .header .nav > nav a { font-size:11px; }
+}
+</style>
+
 </head>
 <body>
   <header class="header"><div class="container nav">
