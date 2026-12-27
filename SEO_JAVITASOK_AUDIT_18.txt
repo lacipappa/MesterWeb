@@ -1,0 +1,21 @@
+MesterWeb – SEO javítások az audit 18 alapján
+Dátum: 2026-12-27
+
+Elvégzett módosítások:
+1. 530 olyan <img> elemhez került tényleges width és/vagy height attribútum, amelynek pontos kép-URL-je a mellékelt image_dimensions.csv fájlban sikeresen lekérdezett mérettel rendelkezett.
+2. A 75 mint weboldal főoldala (25 sablon × 3 nyelv) noindex,follow beállítást kapott. A már noindex állapotú -hero és image-sources oldalakhoz nem nyúltunk.
+3. A fenti 75 noindex sablonoldalt eltávolítottuk a sitemap.xml fájlból.
+4. Az About és FAQ főoldalak mindhárom nyelven noindex állapotban maradtak.
+5. A Free Tools főoldalak és mind a 8 eszköz mindhárom nyelven indexelhető maradt; a sitemapben szerepelnek.
+6. A MesterFix főoldalak mindhárom nyelven indexelhetőek maradtak, és a sitemapben szerepelnek.
+
+Korlátozás:
+A CSV 76 képlinknél HTTP 401 Unauthorized hibát jelzett. Ezekhez nem írtunk be becsült vagy kitalált képméreteket. Ezeket a képeket külön kell ellenőrizni.
+
+Ellenőrzés:
+- Sikeresen méretezett egyedi képlink: 109
+- Módosított img elemek: 530
+- Noindexre állított sablon főoldalak: 75
+- Sitemapből eltávolított sablon URL-ek: 75
+- Sitemap URL-ek javítás előtt: 123
+- Sitemap URL-ek javítás után: 48

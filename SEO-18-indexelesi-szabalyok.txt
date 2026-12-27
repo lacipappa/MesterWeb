@@ -1,0 +1,11 @@
+MesterWeb SEO – indexelési szabályok javítása (18. audit)
+
+- Minden mintaweboldal közvetlen főoldala index,follow.
+- A mintaweboldalak aloldalai noindex,follow.
+- Minden HERO oldal noindex,follow.
+- Minden image-sources.html oldal noindex,follow.
+- About és FAQ oldalak mindhárom nyelven noindex,follow.
+- A MesterWeb főoldalak, menüoldalak, Free Tools és eszközei, valamint a MesterFix főoldalak indexelhetők.
+- A sitemap.xml az eredeti, 123 URL-es változatra lett visszaállítva; a benne lévő URL-ek indexelhető oldalak.
+
+Megjegyzés: a https://lnkr.es/hu/#contact egy URL-fragmentum, nem külön HTML-oldal. A robots noindex meta tag a teljes /hu/ dokumentumra vonatkozna, ezért a magyar főoldal indexelhetőségének megtartása mellett a #contact szakasz külön noindexelése technikailag nem lehetséges.
