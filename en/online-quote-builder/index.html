@@ -136,6 +136,107 @@
     overflow-wrap: anywhere;
   }
 }
+
+
+/* Final mobile width and Hungarian headline correction */
+@media (max-width: 650px) {
+  html, body {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: clip;
+  }
+  .topbar {
+    display: flex;
+    width: 100%;
+    min-width: 0;
+    padding-left: 10px;
+    padding-right: 10px;
+    gap: 6px;
+  }
+  .brand {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .brand img {
+    width: min(100%, 142px);
+    max-width: 100%;
+    height: auto;
+  }
+  .topbar-right {
+    flex: 0 0 auto;
+    min-width: 0;
+    gap: 4px;
+  }
+  .language-switch {
+    display: flex;
+    flex: 0 0 auto;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .lang-button {
+    padding: 6px 6px;
+    white-space: nowrap;
+  }
+  .page-shell, .intro, .workspace, .editor-panel, .preview-panel {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .intro {
+    padding-left: 2px;
+    padding-right: 2px;
+  }
+  .intro h1, h1 {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    font-size: clamp(29px, 8.2vw, 40px);
+    line-height: 1.08;
+    letter-spacing: -1.1px;
+    text-align: center;
+    white-space: normal;
+    word-break: normal;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .eyebrow {
+    max-width: 100%;
+    white-space: normal;
+    justify-content: center;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  .intro-copy {
+    width: 100%;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+  .privacy-pill {
+    display: flex;
+    width: 100%;
+    max-width: 100%;
+    justify-content: center;
+    white-space: normal;
+    text-align: center;
+    overflow-wrap: anywhere;
+    border-radius: 20px;
+  }
+  .workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .editor-panel, .preview-panel, .panel-heading, .preview-heading {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .panel-heading, .preview-heading {
+    flex-wrap: wrap;
+  }
+}
+
 </style>
 
 <meta property="og:type" content="website">
