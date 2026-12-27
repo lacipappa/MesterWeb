@@ -35,3 +35,74 @@ body .hero h1 {
   text-wrap: balance;
   overflow-wrap: normal;
 }
+
+
+/* Mobile overflow correction: TisztaPont header and page width */
+@media (max-width: 650px) {
+  html, body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+  .container {
+    width: calc(100% - 32px);
+    max-width: 100%;
+    min-width: 0;
+  }
+  .header {
+    width: 100%;
+    max-width: 100%;
+    overflow: clip;
+  }
+  .header .nav {
+    display: flex;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+  .header .brand {
+    flex: 0 1 auto;
+    min-width: 0;
+    font-size: clamp(1.05rem, 5vw, 1.35rem);
+    white-space: nowrap;
+  }
+  .header .nav nav {
+    display: none !important;
+  }
+  .header .nav-actions {
+    display: flex;
+    flex: 0 0 auto;
+    min-width: 0;
+    margin-left: auto;
+    gap: 6px;
+  }
+  .header .nav-actions .lang {
+    flex: 0 0 auto;
+    max-width: 100%;
+  }
+  .header .nav-actions .lang button {
+    padding: 5px 7px;
+    font-size: 10px;
+  }
+  .header .nav-actions .btn-small {
+    display: none !important;
+  }
+  .hero, .hero-grid, .section, .services-mosaic, .quote-grid,
+  .why-grid, .before-grid, .faq-grid, .footer-grid {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .hero-grid > *, .quote-grid > *, .why-grid > *,
+  .before-grid > *, .faq-grid > *, .footer-grid > * {
+    min-width: 0;
+  }
+  img, video, iframe {
+    max-width: 100%;
+  }
+}

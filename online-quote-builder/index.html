@@ -51,7 +51,92 @@
   .quote-sheet *{visibility:visible!important}
 }
 
-  </style>
+  
+/* Mobile overflow correction: quote builder panels stay within the viewport */
+@media (max-width: 650px) {
+  html, body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+  .topbar {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding-left: 12px;
+    padding-right: 12px;
+    gap: 8px;
+  }
+  .topbar > *, .topbar-right, .brand {
+    min-width: 0;
+  }
+  .brand {
+    flex: 0 1 auto;
+  }
+  .brand img {
+    display: block;
+    width: min(142px, 100%);
+    max-width: 100%;
+    height: auto;
+  }
+  .topbar-right {
+    flex: 0 1 auto;
+    gap: 6px;
+  }
+  .language-switch {
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 100%;
+  }
+  .lang-button {
+    padding: 6px 7px;
+    font-size: 10px;
+  }
+  .page-shell, .intro, .workspace, .editor-panel, .preview-panel,
+  .quote-sheet, .quote-sheet * {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  .page-shell {
+    width: 100%;
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+  .workspace {
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .editor-panel, .preview-panel {
+    width: 100%;
+    overflow: hidden;
+  }
+  .field-grid.two-col, .field-grid.three-col {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .field, .field input, .field select, .field textarea {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .items-table-wrap {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  .quote-sheet {
+    width: 100%;
+    overflow-wrap: anywhere;
+  }
+  .quote-title-row, .quote-title-row > div,
+  .issuer-block, .issuer-block span, .preview-terms,
+  .preview-notes {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+}
+</style>
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Laszlo-MesterWeb">
