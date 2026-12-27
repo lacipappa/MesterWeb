@@ -27,3 +27,40 @@ body .hero h1 {
   text-wrap: balance;
   overflow-wrap: normal;
 }
+
+
+/* Mobile header fit: brand and languages stay visible; nav scrolls on its own row. */
+@media (max-width: 650px) {
+  html, body { max-width: 100%; overflow-x: clip; }
+  .site-header {
+    width: 100%;
+    max-width: 100vw;
+    min-width: 0;
+    gap: 8px;
+    padding: 12px 4%;
+    overflow: hidden;
+  }
+  .site-header .brand { flex: 1 1 auto; min-width: 0; gap: 7px; }
+  .site-header .brand-mark { width: 32px; height: 32px; flex: 0 0 32px; font-size: 19px; }
+  .site-header .langs { flex: 0 0 auto; gap: 3px; margin: 0; }
+  .site-header .langs button { padding: 6px 7px; font-size: 9px; }
+  .site-header nav {
+    order: 3;
+    flex: 0 0 100%;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 22px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: nowrap;
+    padding: 5px 0 7px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .site-header nav::-webkit-scrollbar { display: none; }
+  .site-header nav a { flex: 0 0 auto; white-space: nowrap; }
+}

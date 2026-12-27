@@ -11,3 +11,45 @@ body .hero h1 {
   text-wrap: balance;
   overflow-wrap: normal;
 }
+
+
+/* Mobile header fit: compact brand, menu control and complete language selector. */
+@media (max-width: 760px) {
+  html, body { max-width: 100%; overflow-x: clip; }
+  .site-header {
+    width: 100%;
+    max-width: 100vw;
+    padding: 0 12px;
+    gap: 8px;
+    overflow: visible;
+  }
+  .site-header .brand {
+    flex: 1 1 auto;
+    min-width: 0;
+    gap: 6px;
+    font-size: 1rem;
+  }
+  .site-header .brand-mark {
+    width: 30px;
+    height: 30px;
+    flex: 0 0 30px;
+    font-size: .72rem;
+  }
+  .site-header .brand small { display: none; }
+  .site-header .menu-toggle {
+    display: block;
+    flex: 0 0 28px;
+    width: 28px;
+    margin: 0;
+    padding: 0;
+  }
+  .site-header .languages {
+    flex: 0 0 auto;
+    margin: 0;
+    gap: 0;
+  }
+  .site-header .lang {
+    padding: 4px 3px;
+    font-size: .62rem;
+  }
+}
