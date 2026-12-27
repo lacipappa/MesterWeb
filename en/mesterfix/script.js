@@ -1,10 +1,16 @@
 const LANGS = ['hu', 'en', 'es'];
-let currentLang = localStorage.getItem('mesterfix_lang') || 'es';
+// The URL is the source of truth: /mesterfix/ = ES, /en/mesterfix/ = EN, /hu/mesterfix/ = HU.
+const routeSegments = window.location.pathname.split('/').filter(Boolean);
+const currentRouteLang = routeSegments[0] === 'en' || routeSegments[0] === 'hu'
+  ? routeSegments[0]
+  : 'es';
+let currentLang = currentRouteLang;
 
 async function loadLanguage(lang) {
   if (!LANGS.includes(lang)) lang = 'es';
   try {
-    const response = await fetch(`lang/${lang}.json`, { cache: 'no-store' });
+    const languageUrl = new URL(`lang/${lang}.json`, document.baseURI);
+    const response = await fetch(languageUrl.href, { cache: 'no-store' });
     if (!response.ok) throw new Error('Language file not found');
     const translations = await response.json();
 
@@ -23,7 +29,6 @@ async function loadLanguage(lang) {
     document.querySelectorAll('[data-lang]').forEach((button) => {
       button.classList.toggle('active', button.dataset.lang === lang);
     });
-    localStorage.setItem('mesterfix_lang', lang);
     currentLang = lang;
   } catch (error) {
     console.warn('Language loading failed:', error);
