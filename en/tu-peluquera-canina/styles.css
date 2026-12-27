@@ -58,3 +58,49 @@
     border-color:rgba(255,255,255,.6);
   }
 }
+
+
+/* Mobile header and horizontal overflow correction (Dec 2026) */
+@media (max-width: 760px) {
+  html, body { width:100%; max-width:100%; overflow-x:hidden; }
+  main, section, .hero, .container { max-width:100%; min-width:0; }
+  img, video, iframe { max-width:100%; }
+  .header { width:100%; max-width:100%; box-sizing:border-box; top:0; padding:12px 0; }
+  .header .container.nav {
+    width:calc(100% - 24px);
+    max-width:calc(100% - 24px);
+    display:grid !important;
+    grid-template-columns:minmax(0,1fr) 42px;
+    align-items:center;
+    gap:8px;
+  }
+  .header .brand { min-width:0; max-width:100%; overflow:hidden; }
+  .header .brand b { display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .header .menu {
+    display:block !important;
+    grid-column:2;
+    grid-row:1;
+    width:40px;
+    height:40px;
+    margin:0;
+    padding:4px;
+  }
+  .header .container.nav > nav {
+    display:none !important;
+    position:absolute !important;
+    top:100% !important;
+    left:12px !important;
+    right:12px !important;
+    width:auto !important;
+    max-width:calc(100vw - 24px) !important;
+    margin:0 !important;
+    padding:12px 18px !important;
+    box-sizing:border-box;
+    flex-direction:column !important;
+    gap:0 !important;
+    z-index:1001;
+  }
+  .header .container.nav > nav.open { display:flex !important; }
+  .header .container.nav > nav a { display:block; width:100%; padding:10px 0; overflow-wrap:anywhere; }
+  .hero, .hero .container, .hero-content, .hero-copy { min-width:0; max-width:100%; }
+}

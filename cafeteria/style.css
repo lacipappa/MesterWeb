@@ -11,3 +11,114 @@ body .hero h1 {
   text-wrap: balance;
   overflow-wrap: normal;
 }
+
+
+/* Mobile overflow + complete header layout correction (Dec 2026) */
+@media (max-width: 760px) {
+  html, body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+  main, section, .hero, footer {
+    max-width: 100%;
+    min-width: 0;
+  }
+  img, video, iframe {
+    max-width: 100%;
+  }
+  .site-header {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    min-height: 72px;
+    padding: 9px 12px;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 36px auto;
+    align-items: center;
+    column-gap: 8px;
+    row-gap: 0;
+  }
+  .site-header > .brand {
+    grid-column: 1;
+    grid-row: 1;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+  }
+  .site-header > .brand > span:last-child {
+    min-width: 0;
+    overflow: hidden;
+  }
+  .site-header > .brand strong {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .site-header > .menu-toggle {
+    grid-column: 2;
+    grid-row: 1;
+    display: flex !important;
+    width: 36px;
+    min-width: 36px;
+    height: 40px;
+    margin: 0 !important;
+    padding: 5px;
+    align-items: center;
+    justify-content: center;
+  }
+  .site-header > .languages {
+    grid-column: 3;
+    grid-row: 1;
+    display: flex !important;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: flex-end;
+    min-width: 0;
+    max-width: 100%;
+    margin: 0 !important;
+    padding: 2px;
+    gap: 1px;
+  }
+  .site-header > .languages .lang {
+    flex: 0 0 27px;
+    width: 27px;
+    min-width: 27px;
+    height: 30px;
+    padding: 2px;
+    font-size: 11px;
+  }
+  .site-header > .nav {
+    display: none !important;
+    position: absolute !important;
+    top: 100% !important;
+    left: 10px !important;
+    right: 10px !important;
+    width: auto !important;
+    max-width: calc(100vw - 20px) !important;
+    margin: 0 !important;
+    padding: 14px 18px !important;
+    flex-direction: column !important;
+    gap: 0 !important;
+    z-index: 1000;
+    box-sizing: border-box;
+  }
+  .site-header > .nav.open {
+    display: flex !important;
+  }
+  .site-header > .nav a {
+    display: block;
+    width: 100%;
+    padding: 11px 0;
+    overflow-wrap: anywhere;
+  }
+  .site-header > .header-cta {
+    display: none !important;
+  }
+  .hero, .hero-content, .hero-copy, .hero-main, .hero-visual,
+  .intro, .story, .feature, .section, .container {
+    min-width: 0;
+    max-width: 100%;
+  }
+}

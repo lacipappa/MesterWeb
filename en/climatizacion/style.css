@@ -23,3 +23,52 @@ body .hero h1 {
   text-wrap: balance;
   overflow-wrap: normal;
 }
+
+
+/* Mobile overflow + header correction (Dec 2026) */
+@media (max-width: 620px) {
+  html, body { width:100%; max-width:100%; overflow-x:hidden; }
+  main, section, .hero, .footer { max-width:100%; min-width:0; }
+  img, video, iframe { max-width:100%; }
+  .header {
+    box-sizing:border-box;
+    width:100%;
+    max-width:100%;
+    height:auto;
+    min-height:72px;
+    padding:9px 12px;
+    display:grid !important;
+    grid-template-columns:minmax(0,1fr) 36px auto;
+    align-items:center;
+    gap:8px;
+  }
+  .header > .logo { grid-column:1; grid-row:1; min-width:0; max-width:100%; overflow:hidden; }
+  .header > .logo > span:last-child { min-width:0; overflow:hidden; }
+  .header > .logo strong { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .header > .menu-button {
+    grid-column:2; grid-row:1; display:block !important;
+    width:36px; height:40px; margin:0; padding:4px;
+  }
+  .header > .languages {
+    grid-column:3; grid-row:1; display:flex !important;
+    flex-wrap:nowrap; gap:1px; min-width:0; margin:0;
+  }
+  .header > .languages .lang {
+    flex:0 0 27px; width:27px; min-width:27px;
+    height:30px; padding:2px; font-size:11px;
+  }
+  .header > .nav {
+    display:none !important;
+    position:absolute !important; top:100% !important;
+    left:10px !important; right:10px !important;
+    width:auto !important; max-width:calc(100vw - 20px) !important;
+    margin:0 !important; padding:14px 18px !important;
+    flex-direction:column !important; gap:0 !important;
+    box-sizing:border-box; z-index:1000;
+  }
+  .header > .nav.open { display:flex !important; }
+  .header > .nav a { display:block; width:100%; padding:11px 0; overflow-wrap:anywhere; }
+  .hero, .hero-content, .hero-media, .intro, .feature, .section, .container {
+    min-width:0; max-width:100%;
+  }
+}
