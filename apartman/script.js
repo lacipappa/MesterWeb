@@ -4,7 +4,7 @@ let currentLang = (()=>{const p=location.pathname.split('/').filter(Boolean);ret
 async function loadLanguage(lang){
   try{
     if(!translations[lang]){
-      const res = await fetch(`/apartman/lang/${lang}.json`, {cache:"no-store"});
+      const res = await fetch(`/en/apartman/lang/${lang}.json`, {cache:"no-store"});
       translations[lang] = await res.json();
     }
     const t = translations[lang];
