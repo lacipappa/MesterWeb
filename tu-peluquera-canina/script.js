@@ -153,6 +153,13 @@ const BUSINESS = {"demoMode":true,"brandName":"Tu Peluquería Canina","phone":"+
     menu?.addEventListener("click",()=>{const open=nav.classList.toggle("open");menu.setAttribute("aria-expanded",open)}); nav?.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>nav.classList.remove("open")));
 
     const lb=document.getElementById("lightbox"), lbImg=document.getElementById("lightboxImg");
+    // The enlarged image is selected at runtime; use its intrinsic dimensions once loaded.
+    lbImg?.addEventListener("load",()=>{
+      if(lbImg.naturalWidth>0&&lbImg.naturalHeight>0){
+        lbImg.setAttribute("width",String(lbImg.naturalWidth));
+        lbImg.setAttribute("height",String(lbImg.naturalHeight));
+      }
+    });
     document.getElementById("galleryGrid")?.addEventListener("click",e=>{const b=e.target.closest("button[data-full]"); if(b&&lb&&lbImg){lbImg.src=b.dataset.full; lb.classList.add("open");}});
     lb?.addEventListener("click",e=>{if(e.target===lb)lb.classList.remove("open")}); lb?.querySelector("button")?.addEventListener("click",()=>lb.classList.remove("open"));
     document.addEventListener("keydown",e=>{if(e.key==="Escape")lb?.classList.remove("open")});

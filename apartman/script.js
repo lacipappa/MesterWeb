@@ -56,6 +56,13 @@ document.getElementById("bookingForm").addEventListener("submit",e=>{
 
 const lightbox = document.getElementById("lightbox");
 const lightboxImg = document.getElementById("lightboxImg");
+// The enlarged image is selected at runtime; use its intrinsic dimensions once loaded.
+lightboxImg.addEventListener("load", () => {
+  if (lightboxImg.naturalWidth > 0 && lightboxImg.naturalHeight > 0) {
+    lightboxImg.setAttribute("width", String(lightboxImg.naturalWidth));
+    lightboxImg.setAttribute("height", String(lightboxImg.naturalHeight));
+  }
+});
 document.querySelectorAll(".gallery-item img").forEach(img=>{
   img.addEventListener("click",()=>{
     lightboxImg.src = img.src.replace("w=1200","w=2000").replace("w=1600","w=2000");
